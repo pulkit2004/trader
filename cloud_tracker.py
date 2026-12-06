@@ -146,6 +146,10 @@ def evaluate(symbol, state):
     out["day_high"] = round(max(b["h"] for b in bars), 2)
     out["day_low"] = round(min(b["l"] for b in bars), 2)
     out["chart"] = day_chart([b["c"] for b in bars], or_high, or_low)
+    if hist:
+        prev_close = sessions[hist[-1]][-1]["c"]
+        if prev_close:
+            out["chg_pct"] = round((bars[-1]["c"] / prev_close - 1) * 100, 2)
     slot = entry = None
     for s in range(OR_BARS, len(bars)):
         if bars[s]["c"] > or_high:
@@ -221,6 +225,27 @@ def render(results, market_open):
     prio = {"BUY": 0, "watching": 1, "waiting": 2}
     results = sorted(results, key=lambda r: prio.get(
         r.get("verdict") or r.get("state"), 3))
+    n_buy = sum(1 for r in results if r.get("verdict") == "BUY")
+    n_watch = sum(1 for r in results if r.get("state") == "watching")
+    n_skip = sum(1 for r in results if r.get("verdict") == "SKIP")
+    best = max((r for r in results if r.get("state") == "breakout"),
+               key=lambda r: r.get("brain_pct", 0), default=None)
+    best_txt = (" · Strongest brain score: %s %d%%" % (best["symbol"], best["brain_pct"])
+                if best else "")
+    stats = ('<div class="sched"><b>Today:</b> %d BUY · %d WATCHING · %d SKIP%s</div>'
+             % (n_buy, n_watch, n_skip, best_txt))
+    opts = "".join('<option value="%s">%s — %s</option>'
+                   % (r["symbol"], r["symbol"], r["name"]) for r in
+                   sorted(results, key=lambda r: r["symbol"]))
+    controls = ('<div class="controls"><select id="picker">'
+                '<option value="ALL">All companies</option>%s</select>'
+                '<button id="themeBtn" type="button">🌙 Dark</button></div>'
+                '<div class="chips">'
+                '<button type="button" data-f="ALL" class="chip on">All</button>'
+                '<button type="button" data-f="BUY" class="chip">BUY</button>'
+                '<button type="button" data-f="WATCHING" class="chip">WATCHING</button>'
+                '<button type="button" data-f="SKIP" class="chip">SKIP</button></div>'
+                % opts)
     cards = ""
     for r in results:
         confbar = ""
@@ -256,10 +281,19 @@ def render(results, market_open):
                             r.get("target1", "—"), r.get("target2", "—")))
             det = ('<details><summary>Chart &amp; details — tap to open</summary>%s'
                    '<p>%s</p></details>' % (r["chart"], rows))
-        cards += ('<div class="card"%s><div class="sym">%s — %s</div>'
-                  '<div class="muted">Price Rs %s · %s</div>%s%s%s%s</div>'
-                  % (glow, r["symbol"], r["name"], r.get("price", "—"),
-                     r.get("date", ""), badge, confbar, extra, det))
+        chg = ""
+        if r.get("chg_pct") is not None:
+            chg = ' <span style="color:%s">(%s%.2f%%)</span>' % (
+                "#0a7a33" if r["chg_pct"] >= 0 else "#c0392b",
+                "+" if r["chg_pct"] >= 0 else "", r["chg_pct"])
+        vattr = r.get("verdict") or (
+            "WATCHING" if r.get("state") == "watching" else "WAITING")
+        cards += ('<div class="card" data-sym="%s" data-verdict="%s"%s>'
+                  '<div class="sym">%s — %s</div>'
+                  '<div class="muted">Price Rs %s%s · %s</div>%s%s%s%s</div>'
+                  % (r["symbol"], vattr, glow, r["symbol"], r["name"],
+                     r.get("price", "—"), chg, r.get("date", ""), badge,
+                     confbar, extra, det))
     # ---- plain-language action banner: what to do, and when ----
     buys = [r for r in results if r.get("verdict") == "BUY"]
     n = now_ist()
@@ -294,32 +328,41 @@ def render(results, market_open):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="120">
 <title>NSE Day Trader — Live</title>
+<script>try{var t=localStorage.getItem('nt-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
+:root{--bg1:#dfe9f3;--bg2:#eef1f4;--card:#ffffff;--text:#1a1a1a;--muted:#5a6b7a;--border:#dde3e8;--soft:#eef1f4;--softtext:#40536a;--bar:#e6ebef;--chartbg:#f7fafc;--chartborder:#e2e8f0;--link:#0b5cad;--waitbg:#fff7e0;--waitborder:#ecd28a;--waittext:#5c4a00}
+html.dark{--bg1:#0b1526;--bg2:#0e1a2e;--card:#16233a;--text:#e8eef5;--muted:#93a5b8;--border:#2a3c58;--soft:#1d2f4d;--softtext:#b8c7da;--bar:#24344f;--chartbg:#101c30;--chartborder:#2a3c58;--link:#6db3f2;--waitbg:#3a3013;--waitborder:#8a7433;--waittext:#f0d48a}
 *{box-sizing:border-box}
-body{font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#dfe9f3 0,#eef1f4 260px);margin:0;padding:16px;color:#1a1a1a}
+body{font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 260px);margin:0;padding:16px;color:var(--text)}
 .wrap{max-width:560px;margin:0 auto}
-h1{font-size:21px;margin:0 0 2px;color:#102a43}
-.muted{color:#5a6b7a;font-size:13px}
+h1{font-size:21px;margin:0 0 2px;color:var(--text)}
+.muted{color:var(--muted);font-size:13px}
 #clock{font-size:25px;font-weight:800;background:linear-gradient(135deg,#102a43,#0b5cad);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;margin:10px 0 14px;box-shadow:0 4px 14px rgba(16,42,67,.25);letter-spacing:.4px}
-.card{background:#fff;border:1px solid #dde3e8;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.08);animation:fadeUp .45s ease both}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.08);animation:fadeUp .45s ease both}
 .sym{font-size:18px;font-weight:700;margin-bottom:2px}
 .badge{border-radius:9px;padding:10px;font-weight:800;font-size:20px;text-align:center;margin:10px 0 8px;color:#fff}
 .badge.buy{background:linear-gradient(180deg,#0d9440,#0a7a33)}
 .badge.skip{background:linear-gradient(180deg,#cf8500,#b26a00)}
-.badge.watch{background:#eef1f4;color:#40536a}
-.confbar{height:12px;background:#e6ebef;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.badge.watch{background:var(--soft);color:var(--softtext)}
+.confbar{height:12px;background:var(--bar);border-radius:6px;overflow:hidden;margin:8px 0 4px}
 .conffill{height:100%;border-radius:6px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,122,51,.45)}70%{box-shadow:0 0 0 16px rgba(10,122,51,0)}100%{box-shadow:0 0 0 0 rgba(10,122,51,0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 p{margin:6px 0;font-size:14px;line-height:1.5}
 .action{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55;margin-bottom:10px}
 .action.go{background:linear-gradient(180deg,#0d9440,#0a7a33);color:#fff;font-size:16px}
-.action.wait{background:#fff7e0;border:1px solid #ecd28a;color:#5c4a00}
-.sched{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;color:#40536a;margin-bottom:12px}
+.action.wait{background:var(--waitbg);border:1px solid var(--waitborder);color:var(--waittext)}
+.sched{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;color:var(--softtext);margin-bottom:12px}
+.controls{display:flex;gap:8px;margin-bottom:8px}
+.controls select{flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+.controls button{padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--softtext);font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:#0b5cad;color:#fff;border-color:#0b5cad}
 details{margin-top:8px}
-summary{cursor:pointer;color:#0b5cad;font-weight:600;font-size:14px;padding:4px 0}
-svg{width:100%;height:auto;background:#f7fafc;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px}
-.foot{color:#777;font-size:12px;margin-top:4px}
+summary{cursor:pointer;color:var(--link);font-weight:600;font-size:14px;padding:4px 0}
+svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--chartborder);border-radius:8px;margin-top:6px}
+.foot{color:var(--muted);font-size:12px;margin-top:4px}
 </style></head>
 <body><div class="wrap">
 <h1>NSE Day Trader — Live Tracker</h1>
@@ -332,12 +375,43 @@ tick();setInterval(tick,1000);
 </script>
 __ACTION__
 __SCHEDULE__
+__STATS__
+__CONTROLS__
+<div id="nocards" class="sched" style="display:none">No company matches this filter.</div>
 __CARDS__
 <div class="foot">Paper analysis only — this page never places orders.
 Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
-</div></body></html>"""
+</div>
+<script>
+var chipF='ALL';
+function applyFilter(){
+  var sym=document.getElementById('picker').value, shown=0;
+  document.querySelectorAll('.card').forEach(function(c){
+    var ok=(sym==='ALL'||c.dataset.sym===sym)&&(chipF==='ALL'||c.dataset.verdict===chipF);
+    c.style.display=ok?'':'none'; if(ok)shown++;
+  });
+  document.getElementById('nocards').style.display=shown?'none':'';
+}
+document.getElementById('picker').addEventListener('change',applyFilter);
+document.querySelectorAll('.chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    ch.classList.add('on'); chipF=ch.dataset.f; applyFilter();
+  });
+});
+var tb=document.getElementById('themeBtn');
+function themeLabel(){tb.textContent=document.documentElement.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
+tb.addEventListener('click',function(){
+  var d=document.documentElement.classList.toggle('dark');
+  try{localStorage.setItem('nt-theme',d?'dark':'light')}catch(e){}
+  themeLabel();
+});
+themeLabel();
+</script>
+</body></html>"""
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
             .replace("__ACTION__", action).replace("__SCHEDULE__", schedule)
+            .replace("__STATS__", stats).replace("__CONTROLS__", controls)
             .replace("__CARDS__", cards))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
