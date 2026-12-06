@@ -227,17 +227,19 @@ p{margin:6px 0;font-size:14px;line-height:1.5}
 </style></head>
 <body><div class="wrap">
 <h1>NSE Day Trader — Live Tracker</h1>
-<div class="muted">%s<br>Updated: %s · page auto-refreshes every 2 minutes</div>
+<div class="muted">__STATUS__<br>Updated: __TS__ · page auto-refreshes every 2 minutes</div>
 <div id="clock">--:--:--</div>
 <script>
 function tick(){try{document.getElementById('clock').textContent=
 new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}}
 tick();setInterval(tick,1000);
 </script>
-%s
+__CARDS__
 <div class="foot">Paper analysis only — this page never places orders.
-Brain v2: picks hit target 54.6%% in honest walk-forward tests. Skipping is a valid result.</div>
-</div></body></html>""" % (status, ts, cards)
+Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
+</div></body></html>"""
+    html = (html.replace("__STATUS__", status).replace("__TS__", ts)
+            .replace("__CARDS__", cards))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
         fh.write(html)
