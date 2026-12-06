@@ -50,7 +50,7 @@ svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--char
 </style></head>
 <body><div class="wrap">
 <h1>NSE Day Trader — Live Tracker</h1>
-<div class="muted">Market closed — showing the last session · 50 companies tracked<br>Updated: 06 Dec 2026, 05:15 PM IST · page auto-refreshes every 2 minutes</div>
+<div class="muted">Market closed — showing the last session · 50 companies tracked<br>Updated: 06 Dec 2026, 05:24 PM IST · page auto-refreshes every 2 minutes</div>
 <div id="clock">--:--:--</div>
 <script>
 function tick(){try{document.getElementById('clock').textContent=
@@ -171,8 +171,6 @@ document.querySelectorAll('svg.chart').forEach(function(svg){
   svg.style.touchAction='pan-y';
   svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(err){} ev(e);});
   svg.addEventListener('pointermove',function(e){if(e.buttons>0)ev(e);});
-  svg.addEventListener('pointerup',hide);
-  svg.addEventListener('pointercancel',hide);
 });
 </script>
 </body></html>
