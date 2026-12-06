@@ -225,10 +225,11 @@ def render(results, market_open):
                      % (r["entry"], r["stop"], r["target1"], r["target2"]))
         elif r.get("state") == "breakout":
             badge = '<div class="badge skip">SKIP</div>'
-            extra = "<p>%s</p>" % r.get("msg", "")
+            extra = "<p><b>Do nothing.</b> %s</p>" % r.get("msg", "")
         elif r.get("state") == "watching":
             badge = '<div class="badge watch">WATCHING</div>'
-            extra = "<p>No breakout yet. Opening-range high: Rs %s</p>" % r.get("or_high", "—")
+            extra = ("<p><b>Do nothing yet.</b> No breakout — a buy can only appear "
+                     "if the price crosses Rs %s.</p>" % r.get("or_high", "—"))
         else:
             badge = '<div class="badge watch">WAITING</div>'
             extra = "<p>%s</p>" % r.get("msg", "")
@@ -248,6 +249,34 @@ def render(results, market_open):
                   '<div class="muted">Price Rs %s · %s</div>%s%s%s%s</div>'
                   % (glow, r["symbol"], r["name"], r.get("price", "—"),
                      r.get("date", ""), badge, confbar, extra, det))
+    # ---- plain-language action banner: what to do, and when ----
+    buys = [r for r in results if r.get("verdict") == "BUY"]
+    n = now_ist()
+    mins = n.hour * 60 + n.minute
+    if buys:
+        lines = "".join(
+            "<br>BUY <b>%s</b> near Rs %s · Stop Rs %s · Targets Rs %s / %s"
+            % (r["symbol"], r.get("entry", "—"), r.get("stop", "—"),
+               r.get("target1", "—"), r.get("target2", "—")) for r in buys)
+        action = ('<div class="action go">✅ ACTION NOW:%s<br>'
+                  '<b>Sell everything by 3:15 PM — no overnight holding.</b></div>' % lines)
+    elif market_open:
+        action = ('<div class="action wait">⏳ <b>No buy right now — do nothing.</b> '
+                  'Verdicts refresh every 5 minutes. A BUY appears only when a breakout '
+                  'clears the brain\'s 60% bar.</div>')
+    elif n.weekday() < 5 and mins < OPEN_MIN:
+        action = ('<div class="action wait">⏳ <b>Do nothing now.</b> Market opens 9:15 AM today — '
+                  'first verdicts come at 9:30 AM, after the opening range forms.</div>')
+    else:
+        d = n.date() + datetime.timedelta(days=1)
+        while d.weekday() >= 5:
+            d += datetime.timedelta(days=1)
+        action = ('<div class="action wait">🌙 <b>Market closed — nothing to do.</b> '
+                  'Next session: %s, 9:15 AM. Open this page at 9:30 AM for the first verdicts.</div>'
+                  % d.strftime("%A %d %b"))
+    schedule = ('<div class="sched"><b>Your day:</b> 9:15 market opens (nothing to do) · '
+                '9:30 first verdicts · 9:30–3:00 act only on a green BUY card · '
+                '3:15 sell everything · 3:30 day closes and gets graded</div>')
     status = "🟢 Market OPEN — live tracking" if market_open else "Market closed — showing the last session"
     html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -271,6 +300,10 @@ h1{font-size:21px;margin:0 0 2px;color:#102a43}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,122,51,.45)}70%{box-shadow:0 0 0 16px rgba(10,122,51,0)}100%{box-shadow:0 0 0 0 rgba(10,122,51,0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 p{margin:6px 0;font-size:14px;line-height:1.5}
+.action{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55;margin-bottom:10px}
+.action.go{background:linear-gradient(180deg,#0d9440,#0a7a33);color:#fff;font-size:16px}
+.action.wait{background:#fff7e0;border:1px solid #ecd28a;color:#5c4a00}
+.sched{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;color:#40536a;margin-bottom:12px}
 details{margin-top:8px}
 summary{cursor:pointer;color:#0b5cad;font-weight:600;font-size:14px;padding:4px 0}
 svg{width:100%;height:auto;background:#f7fafc;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px}
@@ -285,11 +318,14 @@ function tick(){try{document.getElementById('clock').textContent=
 new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}}
 tick();setInterval(tick,1000);
 </script>
+__ACTION__
+__SCHEDULE__
 __CARDS__
 <div class="foot">Paper analysis only — this page never places orders.
 Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
 </div></body></html>"""
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
+            .replace("__ACTION__", action).replace("__SCHEDULE__", schedule)
             .replace("__CARDS__", cards))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
