@@ -1,1 +1,13 @@
-IyBOU0UgRGF5IFRyYWRlciDigJQgTGl2ZSBUcmFja2VyIChjbG91ZCkKClJ1bnMgaXRzZWxmIG9uIEdpdEh1YiBBY3Rpb25zIGV2ZXJ5IDUgbWludXRlcyBkdXJpbmcgTlNFIG1hcmtldCBob3VycwooMDk6MTXigJMxNTozMCBJU1QsIE1vbuKAk0ZyaSkuIE5vIFBDIG5lZWRzIHRvIGJlIG9uLgoKLSBXYXRjaGVzIDYgdmVyaWZpZWQgc2hhcmVzOiBSZWxpYW5jZSwgSERGQyBCYW5rLCBJQ0lDSSBCYW5rLCBUQ1MsIEluZm9zeXMsIFNCSQotIE9wZW5pbmctcmFuZ2UgYnJlYWtvdXQgKyBjYW5kbGUtYm9keSBmaWx0ZXIgKyBNTCBicmFpbiAodjIsIHdhbGstZm9yd2FyZAogIHRlc3RlZDogNTQuNiUgaGl0IHJhdGUgb24gaXRzIHBpY2tzLCArMC4xNFIgcGVyIHRyYWRlKQotIExpdmUgcGFnZSAoR2l0SHViIFBhZ2VzKTogdmVyZGljdCBwZXIgc2hhcmUsIHVwZGF0ZWQgZXZlcnkgfjUgbWludXRlcwotIFBlcm1hbmVudCBqb3VybmFsIGluIGBqb3VybmFsL2AsIHNpZ25hbHMgcmVtZW1iZXJlZCBpbiBgc3RhdGUuanNvbmAsCiAgZXZlcnkgc2lnbmFsIGdyYWRlZCBhZnRlciBtYXJrZXQgY2xvc2UgKHRhcmdldCAvIHN0b3AgLyBuZWl0aGVyKQoKUGFwZXIgYW5hbHlzaXMgb25seSDigJQgbmV2ZXIgcGxhY2VzIG9yZGVycy4K
+# NSE Day Trader — Live Tracker (cloud)
+
+Runs itself on GitHub Actions every 5 minutes during NSE market hours
+(09:15–15:30 IST, Mon–Fri). No PC needs to be on.
+
+- Watches 6 verified shares: Reliance, HDFC Bank, ICICI Bank, TCS, Infosys, SBI
+- Opening-range breakout + candle-body filter + ML brain (v2, walk-forward
+  tested: 54.6% hit rate on its picks, +0.14R per trade)
+- Live page (GitHub Pages): verdict per share, updated every ~5 minutes
+- Permanent journal in `journal/`, signals remembered in `state.json`,
+  every signal graded after market close (target / stop / neither)
+
+Paper analysis only — never places orders.
