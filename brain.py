@@ -1,1 +1,47 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJUaGUgYnJhaW4ncyBwb3J0YWJsZSBzY29yZXIg4oCUIHB1cmUgc3RkbGliLCBubyBza2xlYXJuIG5lZWRlZCBhdCBydW50aW1lLgoKTG9hZHMgYnJhaW5fbW9kZWwuanNvbiAoYSBncmFkaWVudC1ib29zdGluZyBlbnNlbWJsZSBleHBvcnRlZCBieQp0cmFpbl9leHBvcnQucHkpIGFuZCByZXR1cm5zIFAodHJhZGUgaGl0cyBpdHMgMVIgdGFyZ2V0KSBmb3IgYSBmZWF0dXJlCmRpY3QuIFJ1bnMgYW55d2hlcmUgUHl0aG9uIDMgcnVucywgaW5jbHVkaW5nIHRoZSB1c2VyJ3MgTWFjIHdpdGggbm8gcGlwCmluc3RhbGxzLiBEZWNpc2lvbiBydWxlIHVzZWQgYnkgdGhlIGRhc2hib2FyZDogcHJvYiA+PSAwLjYwIC0+IFRBS0UuCiIiIgppbXBvcnQganNvbgppbXBvcnQgbWF0aAppbXBvcnQgb3MKCl9IRVJFID0gb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpCl9tb2RlbCA9IE5vbmUKCkZFQVRVUkVTID0gWyJib2R5X3BjdCIsICJyZWx2b2xfb3BlbiIsICJyZWx2b2xfYmFyIiwgImdhcF9hdHIiLCAib3J3aWR0aF9hdHIiLAogICAgICAgICAgICAiZW50cnlfbWluIiwgInByZXZfcmV0IiwgIm5yNyIsICJkaXN0X2Fib3ZlX29yX3BjdCJdClRBS0VfVEhSRVNIT0xEID0gMC42MAoKCmRlZiBfbG9hZCgpOgogICAgZ2xvYmFsIF9tb2RlbAogICAgaWYgX21vZGVsIGlzIE5vbmU6CiAgICAgICAgd2l0aCBvcGVuKG9zLnBhdGguam9pbihfSEVSRSwgImJyYWluX21vZGVsLmpzb24iKSkgYXMgZmg6CiAgICAgICAgICAgIF9tb2RlbCA9IGpzb24ubG9hZChmaCkKICAgIHJldHVybiBfbW9kZWwKCgpkZWYgX3RyZWVfdmFsdWUobm9kZSwgeCk6CiAgICB3aGlsZSAibGVhZiIgbm90IGluIG5vZGU6CiAgICAgICAgbm9kZSA9IG5vZGVbImxlZnQiXSBpZiB4W25vZGVbImYiXV0gPD0gbm9kZVsidCJdIGVsc2Ugbm9kZVsicmlnaHQiXQogICAgcmV0dXJuIG5vZGVbImxlYWYiXQoKCmRlZiBicmFpbl9wcm9iYWJpbGl0eShmZWF0dXJlcyk6CiAgICAiIiJmZWF0dXJlczogZGljdCB3aXRoIHRoZSBGRUFUVVJFUyBrZXlzLiBSZXR1cm5zIHByb2JhYmlsaXR5IDAuLjEuIiIiCiAgICBtID0gX2xvYWQoKQogICAgeCA9IFtmbG9hdChmZWF0dXJlc1tmXSkgZm9yIGYgaW4gRkVBVFVSRVNdCiAgICByYXcgPSBtWyJpbml0X2xvZ19vZGRzIl0gKyBtWyJsZWFybmluZ19yYXRlIl0gKiBzdW0oCiAgICAgICAgX3RyZWVfdmFsdWUodCwgeCkgZm9yIHQgaW4gbVsidHJlZXMiXSkKICAgIHJldHVybiAxLjAgLyAoMS4wICsgbWF0aC5leHAoLXJhdykpCgoKZGVmIGJyYWluX2RlY2lzaW9uKGZlYXR1cmVzKToKICAgIHAgPSBicmFpbl9wcm9iYWJpbGl0eShmZWF0dXJlcykKICAgIHJldHVybiB7InByb2JhYmlsaXR5Ijogcm91bmQocCwgMyksICJ0YWtlIjogcCA+PSBUQUtFX1RIUkVTSE9MRCwKICAgICAgICAgICAgInRocmVzaG9sZCI6IFRBS0VfVEhSRVNIT0xEfQo=
+#!/usr/bin/env python3
+"""The brain's portable scorer — pure stdlib, no sklearn needed at runtime.
+
+Loads brain_model.json (a gradient-boosting ensemble exported by
+train_export.py) and returns P(trade hits its 1R target) for a feature
+dict. Runs anywhere Python 3 runs, including the user's Mac with no pip
+installs. Decision rule used by the dashboard: prob >= 0.60 -> TAKE.
+"""
+import json
+import math
+import os
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_model = None
+
+FEATURES = ["body_pct", "relvol_open", "relvol_bar", "gap_atr", "orwidth_atr",
+            "entry_min", "prev_ret", "nr7", "dist_above_or_pct"]
+TAKE_THRESHOLD = 0.60
+
+
+def _load():
+    global _model
+    if _model is None:
+        with open(os.path.join(_HERE, "brain_model.json")) as fh:
+            _model = json.load(fh)
+    return _model
+
+
+def _tree_value(node, x):
+    while "leaf" not in node:
+        node = node["left"] if x[node["f"]] <= node["t"] else node["right"]
+    return node["leaf"]
+
+
+def brain_probability(features):
+    """features: dict with the FEATURES keys. Returns probability 0..1."""
+    m = _load()
+    x = [float(features[f]) for f in FEATURES]
+    raw = m["init_log_odds"] + m["learning_rate"] * sum(
+        _tree_value(t, x) for t in m["trees"])
+    return 1.0 / (1.0 + math.exp(-raw))
+
+
+def brain_decision(features):
+    p = brain_probability(features)
+    return {"probability": round(p, 3), "take": p >= TAKE_THRESHOLD,
+            "threshold": TAKE_THRESHOLD}
