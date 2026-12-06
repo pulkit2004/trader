@@ -71,7 +71,7 @@ NIFTY50 = [
     ("POWERGRID", "Power Grid Corporation"), ("RELIANCE", "Reliance Industries"),
     ("SBILIFE", "SBI Life Insurance"), ("SBIN", "State Bank of India"),
     ("SHRIRAMFIN", "Shriram Finance"), ("SUNPHARMA", "Sun Pharmaceutical"),
-    ("TATACONSUM", "Tata Consumer Products"), ("TATAMOTORS", "Tata Motors"),
+    ("TATACONSUM", "Tata Consumer Products"), ("TMPV", "Tata Motors Passenger Vehicles"),
     ("TCS", "Tata Consultancy Services"), ("TECHM", "Tech Mahindra"),
     ("TITAN", "Titan Company"), ("TRENT", "Trent"),
     ("ULTRACEMCO", "UltraTech Cement"), ("WIPRO", "Wipro"),
