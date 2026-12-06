@@ -30,6 +30,7 @@ jobs:
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker@users.noreply.github.com"
+          mkdir -p journal
           git add docs journal state.json
           git diff --cached --quiet || git commit -m "tracker update"
           git push
