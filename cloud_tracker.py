@@ -521,8 +521,6 @@ document.querySelectorAll('svg.chart').forEach(function(svg){
   svg.style.touchAction='pan-y';
   svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(err){} ev(e);});
   svg.addEventListener('pointermove',function(e){if(e.buttons>0)ev(e);});
-  svg.addEventListener('pointerup',hide);
-  svg.addEventListener('pointercancel',hide);
 });
 </script>
 </body></html>"""
