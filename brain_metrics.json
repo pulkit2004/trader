@@ -1,1 +1,12 @@
-ewogInZlcnNpb24iOiAidjIiLAogImNvbmZpZyI6ICJnYl9kM19scjA1X24zMDAiLAogInRyYWRlcyI6IDY4MzUsCiAiZm9sZHMiOiB7CiAgInRha2VuIjogMTk0LAogICJoaXQiOiA1NC42MzkxNzUyNTc3MzE5NiwKICAiZXhwIjogMC4xMzU1MzI5MzUyOTgyOTEwMgogfSwKICJ0aHJlc2hvbGQiOiAwLjYsCiAidHJhaW5lZF9vbiI6ICIyMDI2LTEyLTA0Igp9
+{
+ "version": "v2",
+ "config": "gb_d3_lr05_n300",
+ "trades": 6835,
+ "folds": {
+  "taken": 194,
+  "hit": 54.63917525773196,
+  "exp": 0.13553293529829102
+ },
+ "threshold": 0.6,
+ "trained_on": "2026-12-04"
+}
