@@ -1,1 +1,268 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJDbG91ZCB0cmFja2VyIOKAlCBvbmUtc2hvdCBydW4gaW5zaWRlIEdpdEh1YiBBY3Rpb25zIGV2ZXJ5IDUgbWludXRlcy4KCkV2YWx1YXRlcyB0aGUgNiB2ZXJpZmllZCBzaGFyZXMgd2l0aCB0aGUgTUwgYnJhaW4sIHdyaXRlcyBhIHBob25lLWZyaWVuZGx5CnBhZ2UgKGRvY3MvaW5kZXguaHRtbCArIGRvY3Mvc3RhdHVzLmpzb24pLCBrZWVwcyBhIHBlcm1hbmVudCBqb3VybmFsIGluIHRoZQpyZXBvLCByZW1lbWJlcnMgZmlyZWQgc2lnbmFscyBpbiBzdGF0ZS5qc29uLCBhbmQgZ3JhZGVzIHRoZW0gYWZ0ZXIgY2xvc2UuClN0ZGxpYiBvbmx5LiBQYXBlciBhbmFseXNpcyDigJQgbmV2ZXIgcGxhY2VzIG9yZGVycy4KIiIiCmltcG9ydCBkYXRldGltZQppbXBvcnQganNvbgppbXBvcnQgb3MKaW1wb3J0IHN5cwppbXBvcnQgdXJsbGliLnBhcnNlCgpzeXMucGF0aC5pbnNlcnQoMCwgb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpKQoKIyBUaGUgYnJhaW4gbW9kZWwgc2hpcHMgaW4gMyBwYXJ0cyAodXBsb2FkIHNpemUgbGltaXRzKTsgcmVqb2luIGlmIG5lZWRlZC4KX0hFUkUwID0gb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpCl9qb2luZWQgPSBvcy5wYXRoLmpvaW4oX0hFUkUwLCAiYnJhaW5fbW9kZWwuanNvbiIpCmlmIG5vdCBvcy5wYXRoLmV4aXN0cyhfam9pbmVkKToKICAgIF9wYXJ0cyA9IFtvcy5wYXRoLmpvaW4oX0hFUkUwLCAiYnJhaW5fbW9kZWxfcCVkLmpzb24iICUgaSkgZm9yIGkgaW4gKDEsIDIsIDMpXQogICAgaWYgYWxsKG9zLnBhdGguZXhpc3RzKHApIGZvciBwIGluIF9wYXJ0cyk6CiAgICAgICAgd2l0aCBvcGVuKF9qb2luZWQsICJ3YiIpIGFzIF9vdXQ6CiAgICAgICAgICAgIGZvciBfcCBpbiBfcGFydHM6CiAgICAgICAgICAgICAgICB3aXRoIG9wZW4oX3AsICJyYiIpIGFzIF9maDoKICAgICAgICAgICAgICAgICAgICBfb3V0LndyaXRlKF9maC5yZWFkKCkpCgpmcm9tIHNlcnZlciBpbXBvcnQgKGh0dHBfZ2V0LCBmZXRjaF9jaGFydCwgb3BlbmluZ19yYW5nZSwgY2FuZGxlX2JvZHlfcGN0LAogICAgICAgICAgICAgICAgICAgIHRyYWRlX2ZlYXR1cmVzLCBJU1QsIE9QRU5fTUlOLCBTRVNTSU9OX0JBUlMsIE9SX0JBUlMsIE5BTUVTKQppbXBvcnQgYnJhaW4gYXMgYnJhaW5fbW9kCgpIRVJFID0gb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguYWJzcGF0aChfX2ZpbGVfXykpClZFUklGSUVEID0gWyJSRUxJQU5DRSIsICJIREZDQkFOSyIsICJJQ0lDSUJBTksiLCAiVENTIiwgIklORlkiLCAiU0JJTiJdCkJPRFlfTUlOID0gNTAuMApTVEFURV9QQVRIID0gb3MucGF0aC5qb2luKEhFUkUsICJzdGF0ZS5qc29uIikKRE9DUyA9IG9zLnBhdGguam9pbihIRVJFLCAiZG9jcyIpCkpPVVJOQUxfRElSID0gb3MucGF0aC5qb2luKEhFUkUsICJqb3VybmFsIikKCgpkZWYgbm93X2lzdCgpOgogICAgcmV0dXJuIGRhdGV0aW1lLmRhdGV0aW1lLm5vdyhJU1QpCgoKZGVmIGxvYWRfc3RhdGUoKToKICAgIGlmIG9zLnBhdGguZXhpc3RzKFNUQVRFX1BBVEgpOgogICAgICAgIHdpdGggb3BlbihTVEFURV9QQVRIKSBhcyBmaDoKICAgICAgICAgICAgcmV0dXJuIGpzb24ubG9hZChmaCkKICAgIHJldHVybiB7ImZpcmVkIjoge30sICJncmFkZWRfZGF0ZXMiOiBbXX0KCgpkZWYgc2F2ZV9zdGF0ZShzdCk6CiAgICB3aXRoIG9wZW4oU1RBVEVfUEFUSCwgInciKSBhcyBmaDoKICAgICAgICBqc29uLmR1bXAoc3QsIGZoLCBpbmRlbnQ9MSkKCgpkZWYgam91cm5hbChldik6CiAgICBvcy5tYWtlZGlycyhKT1VSTkFMX0RJUiwgZXhpc3Rfb2s9VHJ1ZSkKICAgIGV2ID0gZGljdChldikKICAgIGV2WyJ0cyJdID0gbm93X2lzdCgpLmlzb2Zvcm1hdCh0aW1lc3BlYz0ic2Vjb25kcyIpCiAgICBwYXRoID0gb3MucGF0aC5qb2luKEpPVVJOQUxfRElSLCAiJXMuanNvbmwiICUgbm93X2lzdCgpLmRhdGUoKS5pc29mb3JtYXQoKSkKICAgIHdpdGggb3BlbihwYXRoLCAiYSIpIGFzIGZoOgogICAgICAgIGZoLndyaXRlKGpzb24uZHVtcHMoZXYpICsgIlxuIikKCgpkZWYgZmV0Y2hfdG9kYXkoc3ltYm9sKToKICAgIHlzeW0gPSB1cmxsaWIucGFyc2UucXVvdGUoc3ltYm9sICsgIi5OUyIsIHNhZmU9IiIpCiAgICByYXcgPSBodHRwX2dldCgiaHR0cHM6Ly9xdWVyeTIuZmluYW5jZS55YWhvby5jb20vdjgvZmluYW5jZS9jaGFydC8lcyIKICAgICAgICAgICAgICAgICAgICI/cmFuZ2U9NWQmaW50ZXJ2YWw9NW0iICUgeXN5bSkKICAgIHJlcyA9IGpzb24ubG9hZHMocmF3KVsiY2hhcnQiXVsicmVzdWx0Il1bMF0KICAgIHEgPSByZXNbImluZGljYXRvcnMiXVsicXVvdGUiXVswXQogICAgdHMgPSByZXMuZ2V0KCJ0aW1lc3RhbXAiKSBvciBbXQogICAgdm9scyA9IHEuZ2V0KCJ2b2x1bWUiKSBvciBbTm9uZV0gKiBsZW4odHMpCiAgICBieV9kYXkgPSB7fQogICAgZm9yIGksIHQgaW4gZW51bWVyYXRlKHRzKToKICAgICAgICBkdCA9IGRhdGV0aW1lLmRhdGV0aW1lLmZyb210aW1lc3RhbXAodCwgSVNUKQogICAgICAgIG1pbnMgPSBkdC5ob3VyICogNjAgKyBkdC5taW51dGUKICAgICAgICBpZiBPUEVOX01JTiA8PSBtaW5zIDwgT1BFTl9NSU4gKyBTRVNTSU9OX0JBUlMgKiA1IGFuZCBxWyJjbG9zZSJdW2ldIGlzIG5vdCBOb25lOgogICAgICAgICAgICBzbG90ID0gKG1pbnMgLSBPUEVOX01JTikgLy8gNQogICAgICAgICAgICBieV9kYXkuc2V0ZGVmYXVsdChkdC5kYXRlKCksIHt9KVtzbG90XSA9IHsKICAgICAgICAgICAgICAgICJvIjogcVsib3BlbiJdW2ldIG9yIHFbImNsb3NlIl1baV0sICJoIjogcVsiaGlnaCJdW2ldIG9yIHFbImNsb3NlIl1baV0sCiAgICAgICAgICAgICAgICAibCI6IHFbImxvdyJdW2ldIG9yIHFbImNsb3NlIl1baV0sICJjIjogcVsiY2xvc2UiXVtpXSwKICAgICAgICAgICAgICAgICJ2IjogMCBpZiB2b2xzW2ldIGlzIE5vbmUgZWxzZSB2b2xzW2ldfQogICAgaWYgbm90IGJ5X2RheToKICAgICAgICByZXR1cm4gTm9uZSwgW10KICAgIGRheSA9IG1heChieV9kYXkpCiAgICBzbG90cyA9IGJ5X2RheVtkYXldCiAgICByZXR1cm4gZGF5LCBbc2xvdHNbc10gZm9yIHMgaW4gc29ydGVkKHNsb3RzKV0KCgpkZWYgZXZhbHVhdGUoc3ltYm9sLCBzdGF0ZSk6CiAgICBfLCBzZXNzaW9ucyA9IGZldGNoX2NoYXJ0KHN5bWJvbCkKICAgIGRhdGVzID0gc29ydGVkKHNlc3Npb25zKQogICAgZGF5LCBiYXJzID0gZmV0Y2hfdG9kYXkoc3ltYm9sKQogICAgb3V0ID0geyJzeW1ib2wiOiBzeW1ib2wsICJuYW1lIjogTkFNRVMuZ2V0KHN5bWJvbCwgc3ltYm9sKX0KICAgIGlmIGRheSBpcyBOb25lIG9yIGxlbihiYXJzKSA8PSBPUl9CQVJTOgogICAgICAgIG91dC51cGRhdGUoeyJzdGF0ZSI6ICJ3YWl0aW5nIiwgIm1zZyI6ICJOb3QgZW5vdWdoIGJhcnMgeWV0IHRvZGF5In0pCiAgICAgICAgcmV0dXJuIG91dAogICAgaGlzdCA9IFtkIGZvciBkIGluIGRhdGVzIGlmIGQgPCBkYXldCiAgICBhbGxfYmFycyA9IFtzZXNzaW9uc1tkXSBmb3IgZCBpbiBoaXN0XSArIFtiYXJzXQogICAgaWR4ID0gbGVuKGFsbF9iYXJzKSAtIDEKICAgIG9yX2xvdywgb3JfaGlnaCA9IG9wZW5pbmdfcmFuZ2UoYmFycykKICAgIG91dC51cGRhdGUoeyJkYXRlIjogZGF5Lmlzb2Zvcm1hdCgpLCAicHJpY2UiOiByb3VuZChiYXJzWy0xXVsiYyJdLCAyKSwKICAgICAgICAgICAgICAgICJvcl9oaWdoIjogcm91bmQob3JfaGlnaCwgMiksICJiYXJzX3NlZW4iOiBsZW4oYmFycyl9KQogICAgc2xvdCA9IGVudHJ5ID0gTm9uZQogICAgZm9yIHMgaW4gcmFuZ2UoT1JfQkFSUywgbGVuKGJhcnMpKToKICAgICAgICBpZiBiYXJzW3NdWyJjIl0gPiBvcl9oaWdoOgogICAgICAgICAgICBzbG90LCBlbnRyeSA9IHMsIGJhcnNbc11bImMiXQogICAgICAgICAgICBicmVhawogICAgaWYgZW50cnkgaXMgTm9uZToKICAgICAgICBvdXQudXBkYXRlKHsic3RhdGUiOiAid2F0Y2hpbmciLCAibXNnIjogIkluc2lkZSBvcGVuaW5nIHJhbmdlIOKAlCBubyBicmVha291dCB5ZXQifSkKICAgICAgICByZXR1cm4gb3V0CiAgICBib2R5ID0gY2FuZGxlX2JvZHlfcGN0KGJhcnNbc2xvdF0pCiAgICBmZWF0cyA9IHRyYWRlX2ZlYXR1cmVzKGJhcnMsIGlkeCwgYWxsX2JhcnMsIHNsb3QsIGVudHJ5KQogICAgZmVhdHNbIm5pZnR5X2FsaWduIl0gPSAwLjAKICAgIGZlYXRzWyJ2aXhfcHJldiJdID0gMTMuMAogICAgZmVhdHNbImRvdyJdID0gZmxvYXQoZGF5LndlZWtkYXkoKSkKICAgIGJkID0gYnJhaW5fbW9kLmJyYWluX2RlY2lzaW9uKGZlYXRzKQogICAgc3RvcCA9IG9yX2xvdyArIChvcl9oaWdoIC0gb3JfbG93KSAvIDIuMAogICAgcmlzayA9IGVudHJ5IC0gc3RvcAogICAgb3V0LnVwZGF0ZSh7InN0YXRlIjogImJyZWFrb3V0IiwgImVudHJ5Ijogcm91bmQoZW50cnksIDIpLAogICAgICAgICAgICAgICAgImJvZHlfcGN0Ijogcm91bmQoYm9keSwgMSksICJicmFpbl9wY3QiOiByb3VuZChiZFsicHJvYmFiaWxpdHkiXSAqIDEwMCksCiAgICAgICAgICAgICAgICAic3RvcCI6IHJvdW5kKHN0b3AsIDIpLCAidGFyZ2V0MSI6IHJvdW5kKGVudHJ5ICsgcmlzaywgMiksCiAgICAgICAgICAgICAgICAidGFyZ2V0MiI6IHJvdW5kKGVudHJ5ICsgMiAqIHJpc2ssIDIpfSkKICAgIGtleSA9ICIlczolcyIgJSAoc3ltYm9sLCBkYXkuaXNvZm9ybWF0KCkpCiAgICBsaXZlID0gKGRheSA9PSBub3dfaXN0KCkuZGF0ZSgpKQogICAgaWYgYm9keSA+PSBCT0RZX01JTiBhbmQgYmRbInRha2UiXToKICAgICAgICBvdXRbInZlcmRpY3QiXSA9ICJCVVkiCiAgICAgICAgaWYgbGl2ZSBhbmQga2V5IG5vdCBpbiBzdGF0ZVsiZmlyZWQiXToKICAgICAgICAgICAgc3RhdGVbImZpcmVkIl1ba2V5XSA9IHsic3ltYm9sIjogc3ltYm9sLCAiZGF0ZSI6IGRheS5pc29mb3JtYXQoKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgImVudHJ5Ijogcm91bmQoZW50cnksIDIpLCAiZW50cnlfc2xvdCI6IHNsb3QsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJzdG9wIjogcm91bmQoc3RvcCwgMiksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJ0YXJnZXQxIjogcm91bmQoZW50cnkgKyByaXNrLCAyKX0KICAgICAgICAgICAgam91cm5hbCh7InR5cGUiOiAiQlVZX1NJR05BTCIsICoqc3RhdGVbImZpcmVkIl1ba2V5XX0pCiAgICBlbHNlOgogICAgICAgIG91dFsidmVyZGljdCJdID0gIlNLSVAiCiAgICAgICAgb3V0WyJtc2ciXSA9ICJCcmVha291dCByZWplY3RlZCDigJQgY2FuZGxlIGJvZHkgJS4wZiUlLCBicmFpbiAlZCUlIChuZWVkcyA2MCUlKSIgJSAoCiAgICAgICAgICAgIGJvZHksIG91dFsiYnJhaW5fcGN0Il0pCiAgICAgICAgaWYgbGl2ZToKICAgICAgICAgICAgam91cm5hbCh7InR5cGUiOiAic2lnbmFsX2NoZWNrIiwgKipvdXR9KQogICAgcmV0dXJuIG91dAoKCmRlZiBncmFkZShzdGF0ZSk6CiAgICB0b2RheSA9IG5vd19pc3QoKS5kYXRlKCkKICAgIGlmIHRvZGF5Lmlzb2Zvcm1hdCgpIGluIHN0YXRlWyJncmFkZWRfZGF0ZXMiXToKICAgICAgICByZXR1cm4KICAgIHBlbmRpbmcgPSBbdiBmb3IgdiBpbiBzdGF0ZVsiZmlyZWQiXS52YWx1ZXMoKSBpZiB2WyJkYXRlIl0gPT0gdG9kYXkuaXNvZm9ybWF0KCldCiAgICBpZiBub3QgcGVuZGluZzoKICAgICAgICBzdGF0ZVsiZ3JhZGVkX2RhdGVzIl0uYXBwZW5kKHRvZGF5Lmlzb2Zvcm1hdCgpKQogICAgICAgIHJldHVybgogICAgZm9yIGV2IGluIHBlbmRpbmc6CiAgICAgICAgdHJ5OgogICAgICAgICAgICBfLCBzZXNzaW9ucyA9IGZldGNoX2NoYXJ0KGV2WyJzeW1ib2wiXSkKICAgICAgICAgICAgYmFycyA9IHNlc3Npb25zLmdldCh0b2RheSkKICAgICAgICAgICAgaWYgbm90IGJhcnM6CiAgICAgICAgICAgICAgICByZXR1cm4gICMgc2Vzc2lvbiBub3QgY29tcGxldGUgeWV0OyByZXRyeSBuZXh0IHJ1bgogICAgICAgICAgICBvdXRjb21lID0gIm5laXRoZXIiCiAgICAgICAgICAgIGZvciBiIGluIGJhcnNbZXZbImVudHJ5X3Nsb3QiXSArIDE6XToKICAgICAgICAgICAgICAgIGlmIGJbImwiXSA8PSBldlsic3RvcCJdOgogICAgICAgICAgICAgICAgICAgIG91dGNvbWUgPSAic3RvcCIKICAgICAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICAgICAgaWYgYlsiaCJdID49IGV2WyJ0YXJnZXQxIl06CiAgICAgICAgICAgICAgICAgICAgb3V0Y29tZSA9ICJ0YXJnZXQiCiAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgam91cm5hbCh7InR5cGUiOiAic2lnbmFsX291dGNvbWUiLCAic3ltYm9sIjogZXZbInN5bWJvbCJdLAogICAgICAgICAgICAgICAgICAgICAiZGF0ZSI6IHRvZGF5Lmlzb2Zvcm1hdCgpLCAib3V0Y29tZSI6IG91dGNvbWV9KQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIHJldHVybgogICAgc3RhdGVbImdyYWRlZF9kYXRlcyJdLmFwcGVuZCh0b2RheS5pc29mb3JtYXQoKSkKICAgIGpvdXJuYWwoeyJ0eXBlIjogImRheV9ncmFkZWQiLCAiZGF0ZSI6IHRvZGF5Lmlzb2Zvcm1hdCgpLAogICAgICAgICAgICAgInNpZ25hbHMiOiBsZW4ocGVuZGluZyl9KQoKCmRlZiByZW5kZXIocmVzdWx0cywgbWFya2V0X29wZW4pOgogICAgdHMgPSBub3dfaXN0KCkuc3RyZnRpbWUoIiVkICViICVZLCAlSTolTSAlcCBJU1QiKQogICAgY2FyZHMgPSAiIgogICAgZm9yIHIgaW4gcmVzdWx0czoKICAgICAgICBjb25mYmFyID0gIiIKICAgICAgICBpZiByLmdldCgic3RhdGUiKSA9PSAiYnJlYWtvdXQiOgogICAgICAgICAgICBjb25mYmFyID0gKCc8ZGl2IGNsYXNzPSJjb25mYmFyIj48ZGl2IGNsYXNzPSJjb25mZmlsbCIgc3R5bGU9IndpZHRoOiVkJSU7YmFja2dyb3VuZDolcyI+PC9kaXY+PC9kaXY+JwogICAgICAgICAgICAgICAgICAgICAgICc8ZGl2IGNsYXNzPSJtdXRlZCI+QnJhaW4gY29uZmlkZW5jZSAlZCUlIChuZWVkcyA2MCUlIHRvIGJ1eSk8L2Rpdj4nCiAgICAgICAgICAgICAgICAgICAgICAgJSAoclsiYnJhaW5fcGN0Il0sICIjMGE3YTMzIiBpZiByLmdldCgidmVyZGljdCIpID09ICJCVVkiIGVsc2UgIiNiMjZhMDAiLAogICAgICAgICAgICAgICAgICAgICAgICAgIHJbImJyYWluX3BjdCJdKSkKICAgICAgICBpZiByLmdldCgidmVyZGljdCIpID09ICJCVVkiOgogICAgICAgICAgICBiYWRnZSA9ICc8ZGl2IGNsYXNzPSJiYWRnZSBidXkiPkJVWTwvZGl2PicKICAgICAgICAgICAgZXh0cmEgPSAoIjxwPkJ1eSBuZWFyIDxiPlJzICVzPC9iPiDCtyBTdG9wIDxiPlJzICVzPC9iPiDCtyBUYXJnZXRzIDxiPlJzICVzIC8gJXM8L2I+PGJyPiIKICAgICAgICAgICAgICAgICAgICAgIlNlbGwgZXZlcnl0aGluZyBieSAzOjE1IFBNPC9wPiIKICAgICAgICAgICAgICAgICAgICAgJSAoclsiZW50cnkiXSwgclsic3RvcCJdLCByWyJ0YXJnZXQxIl0sIHJbInRhcmdldDIiXSkpCiAgICAgICAgZWxpZiByLmdldCgic3RhdGUiKSA9PSAiYnJlYWtvdXQiOgogICAgICAgICAgICBiYWRnZSA9ICc8ZGl2IGNsYXNzPSJiYWRnZSBza2lwIj5TS0lQPC9kaXY+JwogICAgICAgICAgICBleHRyYSA9ICI8cD4lczwvcD4iICUgci5nZXQoIm1zZyIsICIiKQogICAgICAgIGVsaWYgci5nZXQoInN0YXRlIikgPT0gIndhdGNoaW5nIjoKICAgICAgICAgICAgYmFkZ2UgPSAnPGRpdiBjbGFzcz0iYmFkZ2Ugd2F0Y2giPldBVENISU5HPC9kaXY+JwogICAgICAgICAgICBleHRyYSA9ICI8cD5ObyBicmVha291dCB5ZXQuIE9wZW5pbmctcmFuZ2UgaGlnaDogUnMgJXM8L3A+IiAlIHIuZ2V0KCJvcl9oaWdoIiwgIuKAlCIpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgYmFkZ2UgPSAnPGRpdiBjbGFzcz0iYmFkZ2Ugd2F0Y2giPldBSVRJTkc8L2Rpdj4nCiAgICAgICAgICAgIGV4dHJhID0gIjxwPiVzPC9wPiIgJSByLmdldCgibXNnIiwgIiIpCiAgICAgICAgZ2xvdyA9ICcgc3R5bGU9ImFuaW1hdGlvbjpwdWxzZSAxLjhzIGluZmluaXRlIicgaWYgci5nZXQoInZlcmRpY3QiKSA9PSAiQlVZIiBlbHNlICIiCiAgICAgICAgY2FyZHMgKz0gKCc8ZGl2IGNsYXNzPSJjYXJkIiVzPjxkaXYgY2xhc3M9InN5bSI+JXMg4oCUICVzPC9kaXY+JwogICAgICAgICAgICAgICAgICAnPGRpdiBjbGFzcz0ibXV0ZWQiPlByaWNlIFJzICVzIMK3ICVzPC9kaXY+JXMlcyVzPC9kaXY+JwogICAgICAgICAgICAgICAgICAlIChnbG93LCByWyJzeW1ib2wiXSwgclsibmFtZSJdLCByLmdldCgicHJpY2UiLCAi4oCUIiksCiAgICAgICAgICAgICAgICAgICAgIHIuZ2V0KCJkYXRlIiwgIiIpLCBiYWRnZSwgY29uZmJhciwgZXh0cmEpKQogICAgc3RhdHVzID0gIvCfn6IgTWFya2V0IE9QRU4g4oCUIGxpdmUgdHJhY2tpbmciIGlmIG1hcmtldF9vcGVuIGVsc2UgIk1hcmtldCBjbG9zZWQg4oCUIHNob3dpbmcgdGhlIGxhc3Qgc2Vzc2lvbiIKICAgIGh0bWwgPSAiIiI8IURPQ1RZUEUgaHRtbD48aHRtbCBsYW5nPSJlbiI+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEiPgo8bWV0YSBodHRwLWVxdWl2PSJyZWZyZXNoIiBjb250ZW50PSIxMjAiPgo8dGl0bGU+TlNFIERheSBUcmFkZXIg4oCUIExpdmU8L3RpdGxlPgo8c3R5bGU+Cip7Ym94LXNpemluZzpib3JkZXItYm94fQpib2R5e2ZvbnQtZmFtaWx5OlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWY7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCNkZmU5ZjMgMCwjZWVmMWY0IDI2MHB4KTttYXJnaW46MDtwYWRkaW5nOjE2cHg7Y29sb3I6IzFhMWExYX0KLndyYXB7bWF4LXdpZHRoOjU2MHB4O21hcmdpbjowIGF1dG99Cmgxe2ZvbnQtc2l6ZToyMXB4O21hcmdpbjowIDAgMnB4O2NvbG9yOiMxMDJhNDN9Ci5tdXRlZHtjb2xvcjojNWE2YjdhO2ZvbnQtc2l6ZToxM3B4fQojY2xvY2t7Zm9udC1zaXplOjI1cHg7Zm9udC13ZWlnaHQ6ODAwO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDEzNWRlZywjMTAyYTQzLCMwYjVjYWQpO2NvbG9yOiNmZmY7Ym9yZGVyLXJhZGl1czoxMnB4O3BhZGRpbmc6MTJweCAxNHB4O3RleHQtYWxpZ246Y2VudGVyO21hcmdpbjoxMHB4IDAgMTRweDtib3gtc2hhZG93OjAgNHB4IDE0cHggcmdiYSgxNiw0Miw2NywuMjUpO2xldHRlci1zcGFjaW5nOi40cHh9Ci5jYXJke2JhY2tncm91bmQ6I2ZmZjtib3JkZXI6MXB4IHNvbGlkICNkZGUzZTg7Ym9yZGVyLXJhZGl1czoxNHB4O3BhZGRpbmc6MTRweDttYXJnaW4tYm90dG9tOjEycHg7Ym94LXNoYWRvdzowIDRweCAxNHB4IHJnYmEoMTYsNDIsNjcsLjA4KTthbmltYXRpb246ZmFkZVVwIC40NXMgZWFzZSBib3RofQouc3lte2ZvbnQtc2l6ZToxOHB4O2ZvbnQtd2VpZ2h0OjcwMDttYXJnaW4tYm90dG9tOjJweH0KLmJhZGdle2JvcmRlci1yYWRpdXM6OXB4O3BhZGRpbmc6MTBweDtmb250LXdlaWdodDo4MDA7Zm9udC1zaXplOjIwcHg7dGV4dC1hbGlnbjpjZW50ZXI7bWFyZ2luOjEwcHggMCA4cHg7Y29sb3I6I2ZmZn0KLmJhZGdlLmJ1eXtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxODBkZWcsIzBkOTQ0MCwjMGE3YTMzKX0KLmJhZGdlLnNraXB7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCNjZjg1MDAsI2IyNmEwMCl9Ci5iYWRnZS53YXRjaHtiYWNrZ3JvdW5kOiNlZWYxZjQ7Y29sb3I6IzQwNTM2YX0KLmNvbmZiYXJ7aGVpZ2h0OjEycHg7YmFja2dyb3VuZDojZTZlYmVmO2JvcmRlci1yYWRpdXM6NnB4O292ZXJmbG93OmhpZGRlbjttYXJnaW46OHB4IDAgNHB4fQouY29uZmZpbGx7aGVpZ2h0OjEwMCU7Ym9yZGVyLXJhZGl1czo2cHh9CkBrZXlmcmFtZXMgcHVsc2V7MCV7Ym94LXNoYWRvdzowIDAgMCAwIHJnYmEoMTAsMTIyLDUxLC40NSl9NzAle2JveC1zaGFkb3c6MCAwIDAgMTZweCByZ2JhKDEwLDEyMiw1MSwwKX0xMDAle2JveC1zaGFkb3c6MCAwIDAgMCByZ2JhKDEwLDEyMiw1MSwwKX19CkBrZXlmcmFtZXMgZmFkZVVwe2Zyb217b3BhY2l0eTowO3RyYW5zZm9ybTp0cmFuc2xhdGVZKDhweCl9dG97b3BhY2l0eToxO3RyYW5zZm9ybTpub25lfX0KcHttYXJnaW46NnB4IDA7Zm9udC1zaXplOjE0cHg7bGluZS1oZWlnaHQ6MS41fQouZm9vdHtjb2xvcjojNzc3O2ZvbnQtc2l6ZToxMnB4O21hcmdpbi10b3A6NHB4fQo8L3N0eWxlPjwvaGVhZD4KPGJvZHk+PGRpdiBjbGFzcz0id3JhcCI+CjxoMT5OU0UgRGF5IFRyYWRlciDigJQgTGl2ZSBUcmFja2VyPC9oMT4KPGRpdiBjbGFzcz0ibXV0ZWQiPiVzPGJyPlVwZGF0ZWQ6ICVzIMK3IHBhZ2UgYXV0by1yZWZyZXNoZXMgZXZlcnkgMiBtaW51dGVzPC9kaXY+CjxkaXYgaWQ9ImNsb2NrIj4tLTotLTotLTwvZGl2Pgo8c2NyaXB0PgpmdW5jdGlvbiB0aWNrKCl7dHJ5e2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjbG9jaycpLnRleHRDb250ZW50PQpuZXcgRGF0ZSgpLnRvTG9jYWxlU3RyaW5nKCdlbi1JTicse3RpbWVab25lOidBc2lhL0tvbGthdGEnLHdlZWtkYXk6J3Nob3J0JyxkYXk6JzItZGlnaXQnLG1vbnRoOidzaG9ydCcsaG91cjonMi1kaWdpdCcsbWludXRlOicyLWRpZ2l0JyxzZWNvbmQ6JzItZGlnaXQnLGhvdXIxMjp0cnVlfSkrJyBJU1QnO31jYXRjaChlKXt9fQp0aWNrKCk7c2V0SW50ZXJ2YWwodGljaywxMDAwKTsKPC9zY3JpcHQ+CiVzCjxkaXYgY2xhc3M9ImZvb3QiPlBhcGVyIGFuYWx5c2lzIG9ubHkg4oCUIHRoaXMgcGFnZSBuZXZlciBwbGFjZXMgb3JkZXJzLgpCcmFpbiB2MjogcGlja3MgaGl0IHRhcmdldCA1NC42JSUgaW4gaG9uZXN0IHdhbGstZm9yd2FyZCB0ZXN0cy4gU2tpcHBpbmcgaXMgYSB2YWxpZCByZXN1bHQuPC9kaXY+CjwvZGl2PjwvYm9keT48L2h0bWw+IiIiICUgKHN0YXR1cywgdHMsIGNhcmRzKQogICAgb3MubWFrZWRpcnMoRE9DUywgZXhpc3Rfb2s9VHJ1ZSkKICAgIHdpdGggb3Blbihvcy5wYXRoLmpvaW4oRE9DUywgImluZGV4Lmh0bWwiKSwgInciKSBhcyBmaDoKICAgICAgICBmaC53cml0ZShodG1sKQogICAgd2l0aCBvcGVuKG9zLnBhdGguam9pbihET0NTLCAic3RhdHVzLmpzb24iKSwgInciKSBhcyBmaDoKICAgICAgICBqc29uLmR1bXAoeyJ1cGRhdGVkIjogdHMsICJtYXJrZXRfb3BlbiI6IG1hcmtldF9vcGVuLCAicmVzdWx0cyI6IHJlc3VsdHN9LCBmaCwgaW5kZW50PTEpCgoKZGVmIG1haW4oKToKICAgIG4gPSBub3dfaXN0KCkKICAgIG1pbnMgPSBuLmhvdXIgKiA2MCArIG4ubWludXRlCiAgICBtYXJrZXRfb3BlbiA9IG4ud2Vla2RheSgpIDwgNSBhbmQgT1BFTl9NSU4gPD0gbWlucyA8IE9QRU5fTUlOICsgU0VTU0lPTl9CQVJTICogNQogICAgc3RhdGUgPSBsb2FkX3N0YXRlKCkKICAgIHJlc3VsdHMgPSBbXQogICAgZm9yIHN5bWJvbCBpbiBWRVJJRklFRDoKICAgICAgICB0cnk6CiAgICAgICAgICAgIHJlc3VsdHMuYXBwZW5kKGV2YWx1YXRlKHN5bWJvbCwgc3RhdGUpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICAgICAgcmVzdWx0cy5hcHBlbmQoeyJzeW1ib2wiOiBzeW1ib2wsICJuYW1lIjogTkFNRVMuZ2V0KHN5bWJvbCwgc3ltYm9sKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICJzdGF0ZSI6ICJlcnJvciIsICJtc2ciOiBzdHIoZSl9KQogICAgaWYgbi53ZWVrZGF5KCkgPCA1IGFuZCBtaW5zID49IE9QRU5fTUlOICsgU0VTU0lPTl9CQVJTICogNToKICAgICAgICBncmFkZShzdGF0ZSkKICAgIHNhdmVfc3RhdGUoc3RhdGUpCiAgICByZW5kZXIocmVzdWx0cywgbWFya2V0X29wZW4pCiAgICBwcmludCgiZG9uZToiLCBbKHJbInN5bWJvbCJdLCByLmdldCgic3RhdGUiKSwgci5nZXQoInZlcmRpY3QiKSkgZm9yIHIgaW4gcmVzdWx0c10pCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHN5cy5leGl0KG1haW4oKSkK
+#!/usr/bin/env python3
+"""Cloud tracker — one-shot run inside GitHub Actions every 5 minutes.
+
+Evaluates the 6 verified shares with the ML brain, writes a phone-friendly
+page (docs/index.html + docs/status.json), keeps a permanent journal in the
+repo, remembers fired signals in state.json, and grades them after close.
+Stdlib only. Paper analysis — never places orders.
+"""
+import datetime
+import json
+import os
+import sys
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# The brain model ships in 3 parts (upload size limits); rejoin if needed.
+_HERE0 = os.path.dirname(os.path.abspath(__file__))
+_joined = os.path.join(_HERE0, "brain_model.json")
+if not os.path.exists(_joined):
+    _parts = [os.path.join(_HERE0, "brain_model_p%d.json" % i) for i in (1, 2, 3)]
+    if all(os.path.exists(p) for p in _parts):
+        with open(_joined, "wb") as _out:
+            for _p in _parts:
+                with open(_p, "rb") as _fh:
+                    _out.write(_fh.read())
+
+from server import (http_get, fetch_chart, opening_range, candle_body_pct,
+                    trade_features, IST, OPEN_MIN, SESSION_BARS, OR_BARS, NAMES)
+import brain as brain_mod
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VERIFIED = ["RELIANCE", "HDFCBANK", "ICICIBANK", "TCS", "INFY", "SBIN"]
+BODY_MIN = 50.0
+STATE_PATH = os.path.join(HERE, "state.json")
+DOCS = os.path.join(HERE, "docs")
+JOURNAL_DIR = os.path.join(HERE, "journal")
+
+
+def now_ist():
+    return datetime.datetime.now(IST)
+
+
+def load_state():
+    if os.path.exists(STATE_PATH):
+        with open(STATE_PATH) as fh:
+            return json.load(fh)
+    return {"fired": {}, "graded_dates": []}
+
+
+def save_state(st):
+    with open(STATE_PATH, "w") as fh:
+        json.dump(st, fh, indent=1)
+
+
+def journal(ev):
+    os.makedirs(JOURNAL_DIR, exist_ok=True)
+    ev = dict(ev)
+    ev["ts"] = now_ist().isoformat(timespec="seconds")
+    path = os.path.join(JOURNAL_DIR, "%s.jsonl" % now_ist().date().isoformat())
+    with open(path, "a") as fh:
+        fh.write(json.dumps(ev) + "\n")
+
+
+def fetch_today(symbol):
+    ysym = urllib.parse.quote(symbol + ".NS", safe="")
+    raw = http_get("https://query2.finance.yahoo.com/v8/finance/chart/%s"
+                   "?range=5d&interval=5m" % ysym)
+    res = json.loads(raw)["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    ts = res.get("timestamp") or []
+    vols = q.get("volume") or [None] * len(ts)
+    by_day = {}
+    for i, t in enumerate(ts):
+        dt = datetime.datetime.fromtimestamp(t, IST)
+        mins = dt.hour * 60 + dt.minute
+        if OPEN_MIN <= mins < OPEN_MIN + SESSION_BARS * 5 and q["close"][i] is not None:
+            slot = (mins - OPEN_MIN) // 5
+            by_day.setdefault(dt.date(), {})[slot] = {
+                "o": q["open"][i] or q["close"][i], "h": q["high"][i] or q["close"][i],
+                "l": q["low"][i] or q["close"][i], "c": q["close"][i],
+                "v": 0 if vols[i] is None else vols[i]}
+    if not by_day:
+        return None, []
+    day = max(by_day)
+    slots = by_day[day]
+    return day, [slots[s] for s in sorted(slots)]
+
+
+def evaluate(symbol, state):
+    _, sessions = fetch_chart(symbol)
+    dates = sorted(sessions)
+    day, bars = fetch_today(symbol)
+    out = {"symbol": symbol, "name": NAMES.get(symbol, symbol)}
+    if day is None or len(bars) <= OR_BARS:
+        out.update({"state": "waiting", "msg": "Not enough bars yet today"})
+        return out
+    hist = [d for d in dates if d < day]
+    all_bars = [sessions[d] for d in hist] + [bars]
+    idx = len(all_bars) - 1
+    or_low, or_high = opening_range(bars)
+    out.update({"date": day.isoformat(), "price": round(bars[-1]["c"], 2),
+                "or_high": round(or_high, 2), "bars_seen": len(bars)})
+    slot = entry = None
+    for s in range(OR_BARS, len(bars)):
+        if bars[s]["c"] > or_high:
+            slot, entry = s, bars[s]["c"]
+            break
+    if entry is None:
+        out.update({"state": "watching", "msg": "Inside opening range — no breakout yet"})
+        return out
+    body = candle_body_pct(bars[slot])
+    feats = trade_features(bars, idx, all_bars, slot, entry)
+    feats["nifty_align"] = 0.0
+    feats["vix_prev"] = 13.0
+    feats["dow"] = float(day.weekday())
+    bd = brain_mod.brain_decision(feats)
+    stop = or_low + (or_high - or_low) / 2.0
+    risk = entry - stop
+    out.update({"state": "breakout", "entry": round(entry, 2),
+                "body_pct": round(body, 1), "brain_pct": round(bd["probability"] * 100),
+                "stop": round(stop, 2), "target1": round(entry + risk, 2),
+                "target2": round(entry + 2 * risk, 2)})
+    key = "%s:%s" % (symbol, day.isoformat())
+    live = (day == now_ist().date())
+    if body >= BODY_MIN and bd["take"]:
+        out["verdict"] = "BUY"
+        if live and key not in state["fired"]:
+            state["fired"][key] = {"symbol": symbol, "date": day.isoformat(),
+                                    "entry": round(entry, 2), "entry_slot": slot,
+                                    "stop": round(stop, 2),
+                                    "target1": round(entry + risk, 2)}
+            journal({"type": "BUY_SIGNAL", **state["fired"][key]})
+    else:
+        out["verdict"] = "SKIP"
+        out["msg"] = "Breakout rejected — candle body %.0f%%, brain %d%% (needs 60%%)" % (
+            body, out["brain_pct"])
+        if live:
+            journal({"type": "signal_check", **out})
+    return out
+
+
+def grade(state):
+    today = now_ist().date()
+    if today.isoformat() in state["graded_dates"]:
+        return
+    pending = [v for v in state["fired"].values() if v["date"] == today.isoformat()]
+    if not pending:
+        state["graded_dates"].append(today.isoformat())
+        return
+    for ev in pending:
+        try:
+            _, sessions = fetch_chart(ev["symbol"])
+            bars = sessions.get(today)
+            if not bars:
+                return  # session not complete yet; retry next run
+            outcome = "neither"
+            for b in bars[ev["entry_slot"] + 1:]:
+                if b["l"] <= ev["stop"]:
+                    outcome = "stop"
+                    break
+                if b["h"] >= ev["target1"]:
+                    outcome = "target"
+                    break
+            journal({"type": "signal_outcome", "symbol": ev["symbol"],
+                     "date": today.isoformat(), "outcome": outcome})
+        except Exception:
+            return
+    state["graded_dates"].append(today.isoformat())
+    journal({"type": "day_graded", "date": today.isoformat(),
+             "signals": len(pending)})
+
+
+def render(results, market_open):
+    ts = now_ist().strftime("%d %b %Y, %I:%M %p IST")
+    cards = ""
+    for r in results:
+        confbar = ""
+        if r.get("state") == "breakout":
+            confbar = ('<div class="confbar"><div class="conffill" style="width:%d%%;background:%s"></div></div>'
+                       '<div class="muted">Brain confidence %d%% (needs 60%% to buy)</div>'
+                       % (r["brain_pct"], "#0a7a33" if r.get("verdict") == "BUY" else "#b26a00",
+                          r["brain_pct"]))
+        if r.get("verdict") == "BUY":
+            badge = '<div class="badge buy">BUY</div>'
+            extra = ("<p>Buy near <b>Rs %s</b> · Stop <b>Rs %s</b> · Targets <b>Rs %s / %s</b><br>"
+                     "Sell everything by 3:15 PM</p>"
+                     % (r["entry"], r["stop"], r["target1"], r["target2"]))
+        elif r.get("state") == "breakout":
+            badge = '<div class="badge skip">SKIP</div>'
+            extra = "<p>%s</p>" % r.get("msg", "")
+        elif r.get("state") == "watching":
+            badge = '<div class="badge watch">WATCHING</div>'
+            extra = "<p>No breakout yet. Opening-range high: Rs %s</p>" % r.get("or_high", "—")
+        else:
+            badge = '<div class="badge watch">WAITING</div>'
+            extra = "<p>%s</p>" % r.get("msg", "")
+        glow = ' style="animation:pulse 1.8s infinite"' if r.get("verdict") == "BUY" else ""
+        cards += ('<div class="card"%s><div class="sym">%s — %s</div>'
+                  '<div class="muted">Price Rs %s · %s</div>%s%s%s</div>'
+                  % (glow, r["symbol"], r["name"], r.get("price", "—"),
+                     r.get("date", ""), badge, confbar, extra))
+    status = "🟢 Market OPEN — live tracking" if market_open else "Market closed — showing the last session"
+    html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="120">
+<title>NSE Day Trader — Live</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#dfe9f3 0,#eef1f4 260px);margin:0;padding:16px;color:#1a1a1a}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:21px;margin:0 0 2px;color:#102a43}
+.muted{color:#5a6b7a;font-size:13px}
+#clock{font-size:25px;font-weight:800;background:linear-gradient(135deg,#102a43,#0b5cad);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;margin:10px 0 14px;box-shadow:0 4px 14px rgba(16,42,67,.25);letter-spacing:.4px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.08);animation:fadeUp .45s ease both}
+.sym{font-size:18px;font-weight:700;margin-bottom:2px}
+.badge{border-radius:9px;padding:10px;font-weight:800;font-size:20px;text-align:center;margin:10px 0 8px;color:#fff}
+.badge.buy{background:linear-gradient(180deg,#0d9440,#0a7a33)}
+.badge.skip{background:linear-gradient(180deg,#cf8500,#b26a00)}
+.badge.watch{background:#eef1f4;color:#40536a}
+.confbar{height:12px;background:#e6ebef;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.conffill{height:100%;border-radius:6px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,122,51,.45)}70%{box-shadow:0 0 0 16px rgba(10,122,51,0)}100%{box-shadow:0 0 0 0 rgba(10,122,51,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+p{margin:6px 0;font-size:14px;line-height:1.5}
+.foot{color:#777;font-size:12px;margin-top:4px}
+</style></head>
+<body><div class="wrap">
+<h1>NSE Day Trader — Live Tracker</h1>
+<div class="muted">%s<br>Updated: %s · page auto-refreshes every 2 minutes</div>
+<div id="clock">--:--:--</div>
+<script>
+function tick(){try{document.getElementById('clock').textContent=
+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}}
+tick();setInterval(tick,1000);
+</script>
+%s
+<div class="foot">Paper analysis only — this page never places orders.
+Brain v2: picks hit target 54.6%% in honest walk-forward tests. Skipping is a valid result.</div>
+</div></body></html>""" % (status, ts, cards)
+    os.makedirs(DOCS, exist_ok=True)
+    with open(os.path.join(DOCS, "index.html"), "w") as fh:
+        fh.write(html)
+    with open(os.path.join(DOCS, "status.json"), "w") as fh:
+        json.dump({"updated": ts, "market_open": market_open, "results": results}, fh, indent=1)
+
+
+def main():
+    n = now_ist()
+    mins = n.hour * 60 + n.minute
+    market_open = n.weekday() < 5 and OPEN_MIN <= mins < OPEN_MIN + SESSION_BARS * 5
+    state = load_state()
+    results = []
+    for symbol in VERIFIED:
+        try:
+            results.append(evaluate(symbol, state))
+        except Exception as e:
+            results.append({"symbol": symbol, "name": NAMES.get(symbol, symbol),
+                            "state": "error", "msg": str(e)})
+    if n.weekday() < 5 and mins >= OPEN_MIN + SESSION_BARS * 5:
+        grade(state)
+    save_state(state)
+    render(results, market_open)
+    print("done:", [(r["symbol"], r.get("state"), r.get("verdict")) for r in results])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
