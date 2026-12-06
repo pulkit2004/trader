@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cloud tracker — one-shot run inside GitHub Actions every 5 minutes.
 
-Evaluates the 6 verified shares with the ML brain, writes a phone-friendly
+Evaluates the full NIFTY 50 with the ML brain, writes a phone-friendly
 page (docs/index.html + docs/status.json), keeps a permanent journal in the
 repo, remembers fired signals in state.json, and grades them after close.
 Stdlib only. Paper analysis — never places orders.
@@ -30,7 +30,15 @@ from server import (http_get, fetch_chart, opening_range, candle_body_pct,
 import brain as brain_mod
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERIFIED = ["RELIANCE", "HDFCBANK", "ICICIBANK", "TCS", "INFY", "SBIN"]
+VERIFIED = ['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK',
+            'BAJAJ-AUTO', 'BAJFINANCE', 'BAJAJFINSV', 'BEL', 'BHARTIARTL',
+            'CIPLA', 'COALINDIA', 'DRREDDY', 'EICHERMOT', 'ETERNAL', 'GRASIM',
+            'HCLTECH', 'HDFCBANK', 'HDFCLIFE', 'HEROMOTOCO', 'HINDALCO',
+            'HINDUNILVR', 'ICICIBANK', 'INDUSINDBK', 'INFY', 'ITC', 'JIOFIN',
+            'JSWSTEEL', 'KOTAKBANK', 'LT', 'M&M', 'MARUTI', 'MAXHEALTH',
+            'NESTLEIND', 'NTPC', 'ONGC', 'POWERGRID', 'RELIANCE', 'SBILIFE',
+            'SBIN', 'SHRIRAMFIN', 'SUNPHARMA', 'TATACONSUM', 'TMPV', 'TCS',
+            'TECHM', 'TITAN', 'TRENT', 'ULTRACEMCO', 'WIPRO']
 BODY_MIN = 50.0
 STATE_PATH = os.path.join(HERE, "state.json")
 DOCS = os.path.join(HERE, "docs")
@@ -210,6 +218,9 @@ def grade(state):
 
 def render(results, market_open):
     ts = now_ist().strftime("%d %b %Y, %I:%M %p IST")
+    prio = {"BUY": 0, "watching": 1, "waiting": 2}
+    results = sorted(results, key=lambda r: prio.get(
+        r.get("verdict") or r.get("state"), 3))
     cards = ""
     for r in results:
         confbar = ""
@@ -277,7 +288,8 @@ def render(results, market_open):
     schedule = ('<div class="sched"><b>Your day:</b> 9:15 market opens (nothing to do) · '
                 '9:30 first verdicts · 9:30–3:00 act only on a green BUY card · '
                 '3:15 sell everything · 3:30 day closes and gets graded</div>')
-    status = "🟢 Market OPEN — live tracking" if market_open else "Market closed — showing the last session"
+    status = ("🟢 Market OPEN — live tracking" if market_open else
+              "Market closed — showing the last session") + " · %d companies tracked" % len(results)
     html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="120">
