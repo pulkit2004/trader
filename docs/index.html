@@ -1,18 +1,37 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="120">
-<title>NSE Day Trader — Live</title></head>
-<body style="font-family:Segoe UI,Arial,sans-serif;background:#eef1f4;margin:0;padding:16px">
-<div style="max-width:560px;margin:0 auto">
-<h1 style="font-size:21px;margin:0 0 2px">NSE Day Trader — Live Tracker</h1>
-<div style="color:#555;margin-bottom:12px">Market closed — showing the last session<br>Updated: 05 Dec 2026, 07:22 PM IST · auto-refreshes</div>
-<div id="clock" style="font-size:26px;font-weight:800;background:#102a43;color:#fff;border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:14px">--:--:--</div>
+<title>NSE Day Trader — Live</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#dfe9f3 0,#eef1f4 260px);margin:0;padding:16px;color:#1a1a1a}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:21px;margin:0 0 2px;color:#102a43}
+.muted{color:#5a6b7a;font-size:13px}
+#clock{font-size:25px;font-weight:800;background:linear-gradient(135deg,#102a43,#0b5cad);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;margin:10px 0 14px;box-shadow:0 4px 14px rgba(16,42,67,.25);letter-spacing:.4px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.08);animation:fadeUp .45s ease both}
+.sym{font-size:18px;font-weight:700;margin-bottom:2px}
+.badge{border-radius:9px;padding:10px;font-weight:800;font-size:20px;text-align:center;margin:10px 0 8px;color:#fff}
+.badge.buy{background:linear-gradient(180deg,#0d9440,#0a7a33)}
+.badge.skip{background:linear-gradient(180deg,#cf8500,#b26a00)}
+.badge.watch{background:#eef1f4;color:#40536a}
+.confbar{height:12px;background:#e6ebef;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.conffill{height:100%;border-radius:6px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,122,51,.45)}70%{box-shadow:0 0 0 16px rgba(10,122,51,0)}100%{box-shadow:0 0 0 0 rgba(10,122,51,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+p{margin:6px 0;font-size:14px;line-height:1.5}
+.foot{color:#777;font-size:12px;margin-top:4px}
+</style></head>
+<body><div class="wrap">
+<h1>NSE Day Trader — Live Tracker</h1>
+<div class="muted">Market closed — showing the last session<br>Updated: 06 Dec 2026, 01:02 PM IST · page auto-refreshes every 2 minutes</div>
+<div id="clock">--:--:--</div>
 <script>
 function tick(){try{document.getElementById('clock').textContent=
 new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}}
 tick();setInterval(tick,1000);
 </script>
-<div style="background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:18px;font-weight:700">RELIANCE — Reliance Industries</div><div style="color:#555;margin:4px 0 10px">Price Rs 1341.6 · 2026-12-04</div><div style="background:#b26a00;color:#fff;border-radius:8px;padding:10px;font-weight:800;font-size:20px">SKIP</div><p>Breakout rejected — candle body 78%, brain 40% (needs 60%)</p></div><div style="background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:18px;font-weight:700">HDFCBANK — HDFC Bank</div><div style="color:#555;margin:4px 0 10px">Price Rs 862.1 · 2026-12-04</div><div style="background:#b26a00;color:#fff;border-radius:8px;padding:10px;font-weight:800;font-size:20px">SKIP</div><p>Breakout rejected — candle body 89%, brain 31% (needs 60%)</p></div><div style="background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:18px;font-weight:700">ICICIBANK — ICICI Bank</div><div style="color:#555;margin:4px 0 10px">Price Rs 1663.0 · 2026-12-04</div><div style="background:#b26a00;color:#fff;border-radius:8px;padding:10px;font-weight:800;font-size:20px">SKIP</div><p>Breakout rejected — candle body 76%, brain 42% (needs 60%)</p></div><div style="background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:18px;font-weight:700">TCS — Tata Consultancy Services</div><div style="color:#555;margin:4px 0 10px">Price Rs 2546.0 · 2026-12-04</div><div style="background:#b26a00;color:#fff;border-radius:8px;padding:10px;font-weight:800;font-size:20px">SKIP</div><p>Breakout rejected — candle body 80%, brain 46% (needs 60%)</p></div><div style="background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:18px;font-weight:700">INFY — Infosys</div><div style="color:#555;margin:4px 0 10px">Price Rs 1171.3 · 2026-12-04</div><div style="background:#eef1f4;border-radius:8px;padding:10px;font-weight:700;font-size:17px">WATCHING</div><p>No breakout yet. Opening-range high: Rs 1180.9</p></div><div style="background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:14px;margin-bottom:12px"><div style="font-size:18px;font-weight:700">SBIN — State Bank of India</div><div style="color:#555;margin:4px 0 10px">Price Rs 1126.9 · 2026-12-04</div><div style="background:#b26a00;color:#fff;border-radius:8px;padding:10px;font-weight:800;font-size:20px">SKIP</div><p>Breakout rejected — candle body 65%, brain 51% (needs 60%)</p></div>
-<div style="color:#777;font-size:12px">Paper analysis only — this page never places orders.
+<div class="card"><div class="sym">RELIANCE — Reliance Industries</div><div class="muted">Price Rs 1341.6 · 2026-12-04</div><div class="badge skip">SKIP</div><div class="confbar"><div class="conffill" style="width:40%;background:#b26a00"></div></div><div class="muted">Brain confidence 40% (needs 60% to buy)</div><p>Breakout rejected — candle body 78%, brain 40% (needs 60%)</p></div><div class="card"><div class="sym">HDFCBANK — HDFC Bank</div><div class="muted">Price Rs 862.1 · 2026-12-04</div><div class="badge skip">SKIP</div><div class="confbar"><div class="conffill" style="width:31%;background:#b26a00"></div></div><div class="muted">Brain confidence 31% (needs 60% to buy)</div><p>Breakout rejected — candle body 89%, brain 31% (needs 60%)</p></div><div class="card"><div class="sym">ICICIBANK — ICICI Bank</div><div class="muted">Price Rs 1663.0 · 2026-12-04</div><div class="badge skip">SKIP</div><div class="confbar"><div class="conffill" style="width:42%;background:#b26a00"></div></div><div class="muted">Brain confidence 42% (needs 60% to buy)</div><p>Breakout rejected — candle body 76%, brain 42% (needs 60%)</p></div><div class="card"><div class="sym">TCS — Tata Consultancy Services</div><div class="muted">Price Rs 2546.0 · 2026-12-04</div><div class="badge skip">SKIP</div><div class="confbar"><div class="conffill" style="width:46%;background:#b26a00"></div></div><div class="muted">Brain confidence 46% (needs 60% to buy)</div><p>Breakout rejected — candle body 80%, brain 46% (needs 60%)</p></div><div class="card"><div class="sym">INFY — Infosys</div><div class="muted">Price Rs 1171.3 · 2026-12-04</div><div class="badge watch">WATCHING</div><p>No breakout yet. Opening-range high: Rs 1180.9</p></div><div class="card"><div class="sym">SBIN — State Bank of India</div><div class="muted">Price Rs 1126.9 · 2026-12-04</div><div class="badge skip">SKIP</div><div class="confbar"><div class="conffill" style="width:51%;background:#b26a00"></div></div><div class="muted">Brain confidence 51% (needs 60% to buy)</div><p>Breakout rejected — candle body 65%, brain 51% (needs 60%)</p></div>
+<div class="foot">Paper analysis only — this page never places orders.
 Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
 </div></body></html>
