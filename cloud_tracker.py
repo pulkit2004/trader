@@ -87,6 +87,38 @@ def fetch_today(symbol):
     return day, [slots[s] for s in sorted(slots)]
 
 
+def day_chart(closes, or_high, or_low, w=330, h=120, pad=6):
+    """Inline SVG of the day's 5-minute price path with opening-range lines."""
+    if len(closes) < 2:
+        return ""
+    lo = min(min(closes), or_low)
+    hi = max(max(closes), or_high)
+    if hi <= lo:
+        hi = lo + 1.0
+
+    def X(i):
+        return pad + i * (w - 2 * pad) / (len(closes) - 1)
+
+    def Y(p):
+        return h - pad - (p - lo) / (hi - lo) * (h - 2 * pad)
+
+    pts = " ".join("%.1f,%.1f" % (X(i), Y(p)) for i, p in enumerate(closes))
+    area = "%s %.1f,%.1f %.1f,%.1f" % (pts, X(len(closes) - 1), h - pad, X(0), h - pad)
+    lines = ""
+    for val, col, lab in ((or_high, "#0a7a33", "OR high"), (or_low, "#c0392b", "OR low")):
+        y = Y(val)
+        lines += ('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1" '
+                  'stroke-dasharray="4 3"/><text x="%.1f" y="%.1f" font-size="8" fill="%s">%s %.0f</text>'
+                  % (pad, w - pad, y, y, col, w - pad - 62,
+                     (y - 2 if y > 12 else y + 9), col, lab, val))
+    return ('<svg viewBox="0 0 %d %d" preserveAspectRatio="none">'
+            '<polygon points="%s" fill="rgba(11,92,173,.10)"/>'
+            '<polyline points="%s" fill="none" stroke="#0b5cad" stroke-width="1.6"/>%s'
+            '<text x="%d" y="10" font-size="8" fill="#5a6b7a">High %.0f</text>'
+            '<text x="%d" y="%d" font-size="8" fill="#5a6b7a">Low %.0f</text></svg>'
+            % (w, h, area, pts, lines, pad, max(closes), pad, h - 3, min(closes)))
+
+
 def evaluate(symbol, state):
     _, sessions = fetch_chart(symbol)
     dates = sorted(sessions)
@@ -101,6 +133,11 @@ def evaluate(symbol, state):
     or_low, or_high = opening_range(bars)
     out.update({"date": day.isoformat(), "price": round(bars[-1]["c"], 2),
                 "or_high": round(or_high, 2), "bars_seen": len(bars)})
+    out["or_low"] = round(or_low, 2)
+    out["day_open"] = round(bars[0]["o"], 2)
+    out["day_high"] = round(max(b["h"] for b in bars), 2)
+    out["day_low"] = round(min(b["l"] for b in bars), 2)
+    out["chart"] = day_chart([b["c"] for b in bars], or_high, or_low)
     slot = entry = None
     for s in range(OR_BARS, len(bars)):
         if bars[s]["c"] > or_high:
@@ -196,10 +233,21 @@ def render(results, market_open):
             badge = '<div class="badge watch">WAITING</div>'
             extra = "<p>%s</p>" % r.get("msg", "")
         glow = ' style="animation:pulse 1.8s infinite"' if r.get("verdict") == "BUY" else ""
+        det = ""
+        if r.get("chart"):
+            rows = ("Open Rs %s · High Rs %s · Low Rs %s<br>Opening range: Rs %s – %s"
+                    % (r.get("day_open", "—"), r.get("day_high", "—"),
+                       r.get("day_low", "—"), r.get("or_low", "—"), r.get("or_high", "—")))
+            if r.get("state") == "breakout":
+                rows += ("<br>Breakout entry Rs %s · Stop Rs %s · Targets Rs %s / %s"
+                         % (r.get("entry", "—"), r.get("stop", "—"),
+                            r.get("target1", "—"), r.get("target2", "—")))
+            det = ('<details><summary>Chart &amp; details — tap to open</summary>%s'
+                   '<p>%s</p></details>' % (r["chart"], rows))
         cards += ('<div class="card"%s><div class="sym">%s — %s</div>'
-                  '<div class="muted">Price Rs %s · %s</div>%s%s%s</div>'
+                  '<div class="muted">Price Rs %s · %s</div>%s%s%s%s</div>'
                   % (glow, r["symbol"], r["name"], r.get("price", "—"),
-                     r.get("date", ""), badge, confbar, extra))
+                     r.get("date", ""), badge, confbar, extra, det))
     status = "🟢 Market OPEN — live tracking" if market_open else "Market closed — showing the last session"
     html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -223,6 +271,9 @@ h1{font-size:21px;margin:0 0 2px;color:#102a43}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,122,51,.45)}70%{box-shadow:0 0 0 16px rgba(10,122,51,0)}100%{box-shadow:0 0 0 0 rgba(10,122,51,0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 p{margin:6px 0;font-size:14px;line-height:1.5}
+details{margin-top:8px}
+summary{cursor:pointer;color:#0b5cad;font-weight:600;font-size:14px;padding:4px 0}
+svg{width:100%;height:auto;background:#f7fafc;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px}
 .foot{color:#777;font-size:12px;margin-top:4px}
 </style></head>
 <body><div class="wrap">
