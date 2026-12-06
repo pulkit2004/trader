@@ -85,6 +85,7 @@ def fetch_today(symbol):
         if OPEN_MIN <= mins < OPEN_MIN + SESSION_BARS * 5 and q["close"][i] is not None:
             slot = (mins - OPEN_MIN) // 5
             by_day.setdefault(dt.date(), {})[slot] = {
+                "slot": slot,
                 "o": q["open"][i] or q["close"][i], "h": q["high"][i] or q["close"][i],
                 "l": q["low"][i] or q["close"][i], "c": q["close"][i],
                 "v": 0 if vols[i] is None else vols[i]}
@@ -95,36 +96,50 @@ def fetch_today(symbol):
     return day, [slots[s] for s in sorted(slots)]
 
 
-def day_chart(closes, or_high, or_low, w=330, h=120, pad=6):
-    """Inline SVG of the day's 5-minute price path with opening-range lines."""
-    if len(closes) < 2:
+def slot_time(slot):
+    mins = OPEN_MIN + slot * 5
+    hh, mm = divmod(mins, 60)
+    return "%d:%02d %s" % (hh % 12 or 12, mm, "AM" if hh < 12 else "PM")
+
+
+def day_chart(points, or_high, or_low, day_high, day_low, w=330, h=120, pad=6):
+    """Interactive inline SVG: the day's 5-minute price path with
+    opening-range lines and a draggable dot (touch/drag shows the value)."""
+    if len(points) < 2:
         return ""
+    closes = [c for _, c in points]
     lo = min(min(closes), or_low)
     hi = max(max(closes), or_high)
     if hi <= lo:
         hi = lo + 1.0
 
     def X(i):
-        return pad + i * (w - 2 * pad) / (len(closes) - 1)
+        return pad + i * (w - 2 * pad) / (len(points) - 1)
 
     def Y(p):
         return h - pad - (p - lo) / (hi - lo) * (h - 2 * pad)
 
-    pts = " ".join("%.1f,%.1f" % (X(i), Y(p)) for i, p in enumerate(closes))
+    pts = " ".join("%.1f,%.1f" % (X(i), Y(c)) for i, c in enumerate(closes))
     area = "%s %.1f,%.1f %.1f,%.1f" % (pts, X(len(closes) - 1), h - pad, X(0), h - pad)
     lines = ""
     for val, col, lab in ((or_high, "#0a7a33", "OR high"), (or_low, "#c0392b", "OR low")):
         y = Y(val)
         lines += ('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1" '
-                  'stroke-dasharray="4 3"/><text x="%.1f" y="%.1f" font-size="8" fill="%s">%s %.0f</text>'
-                  % (pad, w - pad, y, y, col, w - pad - 62,
+                  'stroke-dasharray="4 3"/><text x="%.1f" y="%.1f" font-size="8" fill="%s">%s %.1f</text>'
+                  % (pad, w - pad, y, y, col, w - pad - 66,
                      (y - 2 if y > 12 else y + 9), col, lab, val))
-    return ('<svg viewBox="0 0 %d %d" preserveAspectRatio="none">'
-            '<polygon points="%s" fill="rgba(11,92,173,.10)"/>'
-            '<polyline points="%s" fill="none" stroke="#0b5cad" stroke-width="1.6"/>%s'
-            '<text x="%d" y="10" font-size="8" fill="#5a6b7a">High %.0f</text>'
-            '<text x="%d" y="%d" font-size="8" fill="#5a6b7a">Low %.0f</text></svg>'
-            % (w, h, area, pts, lines, pad, max(closes), pad, h - 3, min(closes)))
+    data = ",".join("%.2f|%s" % (c, slot_time(s)) for s, c in points)
+    svg = ('<svg class="chart" viewBox="0 0 %d %d" preserveAspectRatio="none" '
+           'data-lo="%.2f" data-hi="%.2f" data-pts="%s">'
+           '<polygon points="%s" fill="rgba(11,92,173,.10)"/>'
+           '<polyline points="%s" fill="none" stroke="#0b5cad" stroke-width="1.6"/>%s'
+           '<line class="vline" y1="0" y2="%d" stroke="#0b5cad" stroke-width="1" opacity=".45" style="display:none"/>'
+           '<circle class="dot" r="4.5" fill="#0b5cad" stroke="#ffffff" stroke-width="1.5" style="display:none"/>'
+           '<text x="%d" y="10" font-size="8" fill="#5a6b7a">High %.1f</text>'
+           '<text x="%d" y="%d" font-size="8" fill="#5a6b7a">Low %.1f</text></svg>'
+           % (w, h, lo, hi, data, area, pts, lines, h, pad, day_high, pad, h - 3, day_low))
+    return ('<div class="chartwrap"><div class="readout">Last Rs %.2f — touch or drag '
+            'on the chart to see any point</div>%s</div>' % (closes[-1], svg))
 
 
 def evaluate(symbol, state):
@@ -145,7 +160,8 @@ def evaluate(symbol, state):
     out["day_open"] = round(bars[0]["o"], 2)
     out["day_high"] = round(max(b["h"] for b in bars), 2)
     out["day_low"] = round(min(b["l"] for b in bars), 2)
-    out["chart"] = day_chart([b["c"] for b in bars], or_high, or_low)
+    out["chart"] = day_chart([(b["slot"], b["c"]) for b in bars], or_high, or_low,
+                             out["day_high"], out["day_low"])
     if hist:
         prev_close = sessions[hist[-1]][-1]["c"]
         if prev_close:
@@ -234,6 +250,13 @@ def render(results, market_open):
                 if best else "")
     stats = ('<div class="sched"><b>Today:</b> %d BUY · %d WATCHING · %d SKIP%s</div>'
              % (n_buy, n_watch, n_skip, best_txt))
+    detail = {}
+    for r in results:
+        detail[r["symbol"]] = {k: r.get(k) for k in (
+            "name", "price", "chg_pct", "date", "state", "verdict", "brain_pct",
+            "body_pct", "entry", "stop", "target1", "target2", "or_high",
+            "or_low", "day_open", "day_high", "day_low", "bars_seen", "msg")}
+    cdata = json.dumps(detail)
     opts = "".join('<option value="%s">%s — %s</option>'
                    % (r["symbol"], r["symbol"], r["name"]) for r in
                    sorted(results, key=lambda r: r["symbol"]))
@@ -290,10 +313,11 @@ def render(results, market_open):
             "WATCHING" if r.get("state") == "watching" else "WAITING")
         cards += ('<div class="card" data-sym="%s" data-verdict="%s"%s>'
                   '<div class="sym">%s — %s</div>'
+                  '<button type="button" class="fullbtn" data-open="%s">Full dashboard →</button>'
                   '<div class="muted">Price Rs %s%s · %s</div>%s%s%s%s</div>'
                   % (r["symbol"], vattr, glow, r["symbol"], r["name"],
-                     r.get("price", "—"), chg, r.get("date", ""), badge,
-                     confbar, extra, det))
+                     r["symbol"], r.get("price", "—"), chg, r.get("date", ""),
+                     badge, confbar, extra, det))
     # ---- plain-language action banner: what to do, and when ----
     buys = [r for r in results if r.get("verdict") == "BUY"]
     n = now_ist()
@@ -363,6 +387,16 @@ details{margin-top:8px}
 summary{cursor:pointer;color:var(--link);font-weight:600;font-size:14px;padding:4px 0}
 svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--chartborder);border-radius:8px;margin-top:6px}
 .foot{color:var(--muted);font-size:12px;margin-top:4px}
+.readout{font-size:13px;color:var(--softtext);background:var(--soft);border-radius:8px;padding:6px 9px;margin-top:6px}
+.fullbtn{margin:2px 0 6px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--soft);color:var(--link);font-size:13px;font-weight:600;cursor:pointer}
+#detail{position:fixed;inset:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));overflow-y:auto;z-index:60;padding:16px}
+.dwrap{max-width:560px;margin:0 auto}
+#dbtn{padding:9px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:12px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.stat span{color:var(--muted);font-size:12px;display:block}
+.stat b{font-size:16px}
+#dchart svg{height:190px}
 </style></head>
 <body><div class="wrap">
 <h1>NSE Day Trader — Live Tracker</h1>
@@ -382,6 +416,14 @@ __CARDS__
 <div class="foot">Paper analysis only — this page never places orders.
 Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
 </div>
+<div id="detail" style="display:none"><div class="dwrap">
+<button id="dbtn" type="button">← All companies</button>
+<div id="dtitle"></div>
+<div id="dbadge"></div>
+<div id="dchart"></div>
+<div id="dstats" class="statgrid"></div>
+</div></div>
+<script type="application/json" id="cdata">__CDATA__</script>
 <script>
 var chipF='ALL';
 function applyFilter(){
@@ -392,7 +434,10 @@ function applyFilter(){
   });
   document.getElementById('nocards').style.display=shown?'none':'';
 }
-document.getElementById('picker').addEventListener('change',applyFilter);
+document.getElementById('picker').addEventListener('change',function(){
+  if(this.value==='ALL'){closeDetail(); applyFilter();}
+  else{openDetail(this.value);}
+});
 document.querySelectorAll('.chip').forEach(function(ch){
   ch.addEventListener('click',function(){
     document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
@@ -407,12 +452,84 @@ tb.addEventListener('click',function(){
   themeLabel();
 });
 themeLabel();
+var CDATA=JSON.parse(document.getElementById('cdata').textContent);
+var moved=null;
+function fmt(v){return (v===null||v===undefined)?'—':v}
+function openDetail(sym){
+  var d=CDATA[sym]; if(!d)return;
+  var chg=(d.chg_pct===null||d.chg_pct===undefined)?'':' ('+(d.chg_pct>=0?'+':'')+Number(d.chg_pct).toFixed(2)+'%)';
+  document.getElementById('dtitle').innerHTML='<div class="sym" style="font-size:22px">'+sym+' — '+d.name+'</div><div class="muted">Price Rs '+fmt(d.price)+chg+' · '+fmt(d.date)+'</div>';
+  var verdict=d.verdict||(d.state==='watching'?'WATCHING':'WAITING');
+  var cls=verdict==='BUY'?'buy':(verdict==='SKIP'?'skip':'watch');
+  var note='';
+  if(verdict==='BUY'){note='<p>Buy near <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>Sell everything by 3:15 PM</p>';}
+  else if(d.state==='breakout'){note='<p><b>Do nothing.</b> '+fmt(d.msg)+'</p>';}
+  else if(d.state==='watching'){note='<p><b>Do nothing yet.</b> No breakout — a buy can only appear if the price crosses Rs '+fmt(d.or_high)+'.</p>';}
+  else{note='<p>'+fmt(d.msg)+'</p>';}
+  document.getElementById('dbadge').innerHTML='<div class="badge '+cls+'">'+verdict+'</div>'+note;
+  var stats=[['Open','Rs '+fmt(d.day_open)],['Day high','Rs '+fmt(d.day_high)],['Day low','Rs '+fmt(d.day_low)],['Opening range','Rs '+fmt(d.or_low)+' – '+fmt(d.or_high)]];
+  if(d.state==='breakout'){stats.push(['Brain confidence',fmt(d.brain_pct)+'% (needs 60%)'],['Candle body',fmt(d.body_pct)+'%'],['Breakout entry','Rs '+fmt(d.entry)],['Stop loss','Rs '+fmt(d.stop)],['Target 1','Rs '+fmt(d.target1)],['Target 2','Rs '+fmt(d.target2)]);}
+  stats.push(['Bars today',fmt(d.bars_seen)]);
+  document.getElementById('dstats').innerHTML=stats.map(function(s){return '<div class="stat"><span>'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join('');
+  var card=document.querySelector('.card[data-sym="'+sym+'"]');
+  var wrap=card?card.querySelector('.chartwrap'):null;
+  var slot=document.getElementById('dchart');
+  slot.innerHTML='';
+  if(wrap){moved={node:wrap,parent:wrap.parentElement,next:wrap.nextSibling}; slot.appendChild(wrap);}
+  else{slot.innerHTML='<p class="muted">Chart not available yet.</p>';}
+  var det=document.getElementById('detail');
+  det.style.display='block'; det.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  if(moved){
+    if(moved.next){moved.parent.insertBefore(moved.node,moved.next);}
+    else{moved.parent.appendChild(moved.node);}
+    moved=null;
+  }
+  document.getElementById('detail').style.display='none';
+  document.body.style.overflow='';
+}
+document.getElementById('dbtn').addEventListener('click',function(){
+  document.getElementById('picker').value='ALL'; closeDetail(); applyFilter();
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-open]');
+  if(b){openDetail(b.dataset.open);}
+});
+document.querySelectorAll('svg.chart').forEach(function(svg){
+  var pts=svg.dataset.pts.split(',').map(function(p){var a=p.split('|');return{v:parseFloat(a[0]),t:a[1]}});
+  var lo=parseFloat(svg.dataset.lo),hi=parseFloat(svg.dataset.hi),W=330,H=120,PAD=6;
+  var dot=svg.querySelector('.dot'),vl=svg.querySelector('.vline');
+  var wrap=svg.closest('.chartwrap');
+  var readout=wrap?wrap.querySelector('.readout'):null;
+  var lastTxt=readout?readout.textContent:'';
+  function pos(i){return{x:PAD+i*(W-2*PAD)/(pts.length-1),y:H-PAD-(pts[i].v-lo)/(hi-lo)*(H-2*PAD)}}
+  function show(i){
+    var p=pos(i);
+    dot.setAttribute('cx',p.x.toFixed(1)); dot.setAttribute('cy',p.y.toFixed(1)); dot.style.display='';
+    vl.setAttribute('x1',p.x.toFixed(1)); vl.setAttribute('x2',p.x.toFixed(1)); vl.style.display='';
+    if(readout)readout.innerHTML='<b>Rs '+pts[i].v.toFixed(2)+'</b> · '+pts[i].t;
+  }
+  function hide(){dot.style.display='none'; vl.style.display='none'; if(readout)readout.textContent=lastTxt;}
+  function ev(e){
+    var r=svg.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*W;
+    var i=Math.round((x-PAD)/((W-2*PAD)/(pts.length-1)));
+    i=Math.max(0,Math.min(pts.length-1,i)); show(i);
+  }
+  svg.style.touchAction='pan-y';
+  svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(err){} ev(e);});
+  svg.addEventListener('pointermove',function(e){if(e.buttons>0)ev(e);});
+  svg.addEventListener('pointerup',hide);
+  svg.addEventListener('pointercancel',hide);
+});
 </script>
 </body></html>"""
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
             .replace("__ACTION__", action).replace("__SCHEDULE__", schedule)
             .replace("__STATS__", stats).replace("__CONTROLS__", controls)
-            .replace("__CARDS__", cards))
+            .replace("__CARDS__", cards).replace("__CDATA__", cdata))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
         fh.write(html)
