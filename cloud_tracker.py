@@ -236,7 +236,53 @@ def grade(state):
              "signals": len(pending)})
 
 
-def render(results, market_open):
+def fetch_nifty():
+    """NIFTY 50 index level + day change % (best effort; None on failure)."""
+    try:
+        raw = http_get("https://query2.finance.yahoo.com/v8/finance/chart/"
+                       "%5ENSEI?range=5d&interval=1d")
+        res = json.loads(raw)["chart"]["result"][0]
+        closes = [c for c in res["indicators"]["quote"][0]["close"]
+                  if c is not None]
+        if len(closes) >= 2 and closes[-2]:
+            return {"level": round(closes[-1], 2),
+                    "chg_pct": round((closes[-1] / closes[-2] - 1) * 100, 2)}
+        if closes:
+            return {"level": round(closes[-1], 2), "chg_pct": None}
+    except Exception:
+        pass
+    return None
+
+
+def history_data():
+    """Per-day BUY counts + graded outcomes from the repo journal."""
+    rows = []
+    if os.path.isdir(JOURNAL_DIR):
+        for fn in sorted(os.listdir(JOURNAL_DIR), reverse=True):
+            if not fn.endswith(".jsonl"):
+                continue
+            buys = 0
+            outcomes = {"target": 0, "stop": 0, "neither": 0}
+            try:
+                with open(os.path.join(JOURNAL_DIR, fn)) as fh:
+                    for line in fh:
+                        try:
+                            ev = json.loads(line)
+                        except Exception:
+                            continue
+                        if ev.get("type") == "BUY_SIGNAL":
+                            buys += 1
+                        elif ev.get("type") == "signal_outcome":
+                            o = ev.get("outcome")
+                            if o in outcomes:
+                                outcomes[o] += 1
+            except Exception:
+                continue
+            rows.append((fn[:-6], buys, outcomes))
+    return rows[:7]
+
+
+def render(results, market_open, nifty=None):
     ts = now_ist().strftime("%d %b %Y, %I:%M %p IST")
     prio = {"BUY": 0, "watching": 1, "waiting": 2}
     results = sorted(results, key=lambda r: prio.get(
@@ -250,6 +296,84 @@ def render(results, market_open):
                 if best else "")
     stats = ('<div class="sched"><b>Today:</b> %d BUY · %d WATCHING · %d SKIP%s</div>'
              % (n_buy, n_watch, n_skip, best_txt))
+    # ---- hero stat tiles ----
+    vals = [r for r in results if r.get("chg_pct") is not None]
+    adv = sum(1 for r in vals if r["chg_pct"] > 0)
+    dec = sum(1 for r in vals if r["chg_pct"] < 0)
+    top = max(vals, key=lambda r: r["chg_pct"], default=None)
+    tiles = '<div class="tiles">'
+    if nifty:
+        nchg = ""
+        if nifty.get("chg_pct") is not None:
+            nchg = ('<small style="color:%s">%s%.2f%% today</small>'
+                    % ("#0a7a33" if nifty["chg_pct"] >= 0 else "#c0392b",
+                       "+" if nifty["chg_pct"] >= 0 else "", nifty["chg_pct"]))
+        tiles += ('<div class="tile"><span>NIFTY 50</span><b>%s</b>%s</div>'
+                  % (format(nifty["level"], ",.2f"), nchg))
+    tiles += ('<div class="tile"><span>BUY today</span><b>%d</b>'
+              '<small>signals fired</small></div>' % n_buy)
+    tiles += ('<div class="tile"><span>WATCHING</span><b>%d</b>'
+              '<small>no breakout yet</small></div>' % n_watch)
+    tiles += ('<div class="tile"><span>SKIP</span><b>%d</b>'
+              '<small>breakouts rejected</small></div>' % n_skip)
+    tiles += ('<div class="tile"><span>Breadth</span><b>%d ↑ / %d ↓</b>'
+              '<small>advancers / decliners</small></div>' % (adv, dec))
+    if top:
+        tiles += ('<div class="tile"><span>Top gainer</span><b>%s</b>'
+                  '<small style="color:#0a7a33">+%.2f%% today</small></div>'
+                  % (top["symbol"], top["chg_pct"]))
+    tiles += '</div>'
+    # ---- All Companies compact rows ----
+    arows = ""
+    for r in sorted(results, key=lambda r: r["symbol"]):
+        v = r.get("verdict") or ("WATCHING" if r.get("state") == "watching"
+                                 else "WAITING")
+        cls = {"BUY": "buy", "SKIP": "skip"}.get(v, "watch")
+        if r.get("chg_pct") is not None:
+            c2 = ('<span class="chg" style="color:%s">%s%.2f%%</span>'
+                  % ("#0a7a33" if r["chg_pct"] >= 0 else "#c0392b",
+                     "+" if r["chg_pct"] >= 0 else "", r["chg_pct"]))
+        else:
+            c2 = '<span class="chg muted">—</span>'
+        price = ("Rs %s" % r["price"]) if r.get("price") is not None else "—"
+        arows += ('<div class="arow" data-open="%s"><span class="asym">%s</span>'
+                  '<span class="aname">%s</span><span class="aprice">%s</span>%s'
+                  '<span class="sbadge %s">%s</span></div>'
+                  % (r["symbol"], r["symbol"], r["name"], price, c2, cls, v))
+    # ---- Near misses (breakouts the brain almost passed) ----
+    near = [r for r in results if r.get("state") == "breakout"
+            and 55 <= (r.get("brain_pct") or 0) <= 59]
+    if near:
+        nm = "".join("%s — brain %d%% · body %s%%<br>"
+                     % (r["symbol"], r["brain_pct"], r.get("body_pct", "—"))
+                     for r in near)
+        near_html = ('<div class="sched"><b>Near misses</b> — brain 55–59%%, '
+                     'almost fired:<br>%s</div>' % nm)
+    else:
+        near_html = ('<div class="sched"><b>Near misses</b> — none today '
+                     '(no breakout scored brain 55–59%).</div>')
+    # ---- History from the journal ----
+    hist = history_data()
+    if hist:
+        hrows = ""
+        for date_s, buys_n, oc in hist:
+            try:
+                dlabel = datetime.datetime.strptime(
+                    date_s, "%Y-%m-%d").strftime("%a %d %b %Y")
+            except Exception:
+                dlabel = date_s
+            if oc["target"] + oc["stop"] + oc["neither"]:
+                oline = ("✅ %d target · 🛑 %d stop · ➖ %d neither"
+                         % (oc["target"], oc["stop"], oc["neither"]))
+            else:
+                oline = "not graded yet"
+            hrows += ('<div class="hrow"><b>%s</b><span>%d BUY signal%s</span>'
+                      '<span class="muted">%s</span></div>'
+                      % (dlabel, buys_n, "" if buys_n == 1 else "s", oline))
+        history_html = hrows
+    else:
+        history_html = ('<div class="sched">No graded days yet — grading '
+                        'starts with today\'s session.</div>')
     detail = {}
     for r in results:
         detail[r["symbol"]] = {k: r.get(k) for k in (
@@ -261,8 +385,7 @@ def render(results, market_open):
                    % (r["symbol"], r["symbol"], r["name"]) for r in
                    sorted(results, key=lambda r: r["symbol"]))
     controls = ('<div class="controls"><select id="picker">'
-                '<option value="ALL">All companies</option>%s</select>'
-                '<button id="themeBtn" type="button">🌙 Dark</button></div>'
+                '<option value="ALL">All companies</option>%s</select></div>'
                 '<div class="chips">'
                 '<button type="button" data-f="ALL" class="chip on">All</button>'
                 '<button type="button" data-f="BUY" class="chip">BUY</button>'
@@ -270,6 +393,7 @@ def render(results, market_open):
                 '<button type="button" data-f="SKIP" class="chip">SKIP</button></div>'
                 % opts)
     cards = ""
+    sig_cards = ""
     for r in results:
         confbar = ""
         if r.get("state") == "breakout":
@@ -311,13 +435,21 @@ def render(results, market_open):
                 "+" if r["chg_pct"] >= 0 else "", r["chg_pct"])
         vattr = r.get("verdict") or (
             "WATCHING" if r.get("state") == "watching" else "WAITING")
-        cards += ('<div class="card" data-sym="%s" data-verdict="%s"%s>'
+        card_html = ('<div class="card" data-sym="%s" data-verdict="%s"%s>'
                   '<div class="sym">%s — %s</div>'
                   '<button type="button" class="fullbtn" data-open="%s">Full dashboard →</button>'
                   '<div class="muted">Price Rs %s%s · %s</div>%s%s%s%s</div>'
                   % (r["symbol"], vattr, glow, r["symbol"], r["name"],
                      r["symbol"], r.get("price", "—"), chg, r.get("date", ""),
                      badge, confbar, extra, det))
+        cards += card_html
+        if r.get("state") == "breakout":
+            sig_cards += card_html
+    if sig_cards:
+        signals_html = sig_cards
+    else:
+        signals_html = ('<div class="sched">No breakouts yet — signals appear '
+                        'here once a price crosses its opening range.</div>')
     # ---- plain-language action banner: what to do, and when ----
     buys = [r for r in results if r.get("verdict") == "BUY"]
     n = now_ist()
@@ -346,8 +478,11 @@ def render(results, market_open):
     schedule = ('<div class="sched"><b>Your day:</b> 9:15 market opens (nothing to do) · '
                 '9:30 first verdicts · 9:30–3:00 act only on a green BUY card · '
                 '3:15 sell everything · 3:30 day closes and gets graded</div>')
-    status = ("🟢 Market OPEN — live tracking" if market_open else
-              "Market closed — showing the last session") + " · %d companies tracked" % len(results)
+    status = ('<span class="pill %s">● %s</span> %s · %d companies tracked'
+              % ("open" if market_open else "closed",
+                 "OPEN" if market_open else "CLOSED",
+                 "Live tracking" if market_open else "Showing the last session",
+                 len(results)))
     html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="120">
@@ -397,16 +532,53 @@ svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--char
 .stat span{color:var(--muted);font-size:12px;display:block}
 .stat b{font-size:16px}
 #dchart svg{height:190px}
+.sticky{position:sticky;top:8px;z-index:50;background:linear-gradient(180deg,var(--bg1),var(--bg2));border-radius:16px;padding:10px;box-shadow:0 6px 18px rgba(16,42,67,.12);margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#102a43,#0b5cad);border-radius:12px;padding:12px 14px;color:#fff;box-shadow:0 4px 14px rgba(16,42,67,.25)}
+.hero h1{color:#fff;font-size:20px}
+.titlerow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#themeBtn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap}
+.herosub{color:rgba(255,255,255,.88);font-size:12.5px;margin-top:3px;line-height:1.65}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800;font-size:11px;color:#fff}
+.pill.open{background:#0d9440}
+.pill.closed{background:#7c8a99}
+#clock{font-size:23px;font-weight:800;color:#fff;background:none;box-shadow:none;border-radius:0;padding:6px 0 1px;margin:0;text-align:center;letter-spacing:.4px}
+.tabbar{display:flex;gap:6px;margin-top:8px}
+.tabbtn{flex:1;padding:9px 2px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--softtext);font-weight:700;font-size:13px;cursor:pointer}
+.tabbtn.on{background:#0b5cad;color:#fff;border-color:#0b5cad}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(16,42,67,.08)}
+.tile span{color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.6px;display:block;text-transform:uppercase}
+.tile b{font-size:18px;display:block;margin:2px 0 1px}
+.tile small{font-size:11.5px;color:var(--muted);display:block}
+section{animation:fadeUp .35s ease both}
+.sechead{font-size:16px;margin:2px 0 10px}
+.arow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.asym{font-weight:700;font-size:13.5px;min-width:86px}
+.aname{flex:1;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aprice{font-weight:700;font-size:13.5px;white-space:nowrap}
+.arow .chg{font-size:12px;white-space:nowrap;min-width:58px;text-align:right}
+.sbadge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;color:#fff;white-space:nowrap}
+.sbadge.buy{background:#0a7a33}
+.sbadge.skip{background:#b26a00}
+.sbadge.watch{background:var(--soft);color:var(--softtext)}
+.hrow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:13.5px}
 </style></head>
 <body><div class="wrap">
-<h1>NSE Day Trader — Live Tracker</h1>
-<div class="muted">__STATUS__<br>Updated: __TS__ · page auto-refreshes every 2 minutes</div>
+<div class="sticky">
+<div class="hero">
+<div class="titlerow"><h1>NSE Day Trader</h1><button id="themeBtn" type="button">🌙 Dark</button></div>
+<div class="herosub">__STATUS__<br>Updated: __TS__ · page auto-refreshes every 2 minutes</div>
 <div id="clock">--:--:--</div>
+</div>
+<div class="tabbar"><button type="button" class="tabbtn on" data-tab="today">Today</button><button type="button" class="tabbtn" data-tab="signals">Signals</button><button type="button" class="tabbtn" data-tab="all">All Companies</button><button type="button" class="tabbtn" data-tab="history">History</button></div>
+</div>
 <script>
 function tick(){try{document.getElementById('clock').textContent=
 new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}}
 tick();setInterval(tick,1000);
 </script>
+__TILES__
+<section id="tab-today">
 __ACTION__
 __SCHEDULE__
 __STATS__
@@ -415,6 +587,20 @@ __CONTROLS__
 __CARDS__
 <div class="foot">Paper analysis only — this page never places orders.
 Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
+</section>
+<section id="tab-signals" style="display:none">
+<h2 class="sechead">Today's breakouts</h2>
+__SIGNALS__
+__NEAR__
+</section>
+<section id="tab-all" style="display:none">
+<h2 class="sechead">All companies</h2>
+__ALLROWS__
+</section>
+<section id="tab-history" style="display:none">
+<h2 class="sechead">Recent days</h2>
+__HISTORY__
+</section>
 </div>
 <div id="detail" style="display:none"><div class="dwrap">
 <button id="dbtn" type="button">← All companies</button>
@@ -428,7 +614,7 @@ Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a val
 var chipF='ALL';
 function applyFilter(){
   var sym=document.getElementById('picker').value, shown=0;
-  document.querySelectorAll('.card').forEach(function(c){
+  document.querySelectorAll('#tab-today .card').forEach(function(c){
     var ok=(sym==='ALL'||c.dataset.sym===sym)&&(chipF==='ALL'||c.dataset.verdict===chipF);
     c.style.display=ok?'':'none'; if(ok)shown++;
   });
@@ -452,6 +638,16 @@ tb.addEventListener('click',function(){
   themeLabel();
 });
 themeLabel();
+function showTab(name){
+  ['today','signals','all','history'].forEach(function(t){
+    document.getElementById('tab-'+t).style.display=(t===name)?'':'none';
+  });
+  document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.tabbtn').forEach(function(b){
+  b.addEventListener('click',function(){showTab(b.dataset.tab)});
+});
 var CDATA=JSON.parse(document.getElementById('cdata').textContent);
 var moved=null;
 function fmt(v){return (v===null||v===undefined)?'—':v}
@@ -525,9 +721,13 @@ document.querySelectorAll('svg.chart').forEach(function(svg){
 </script>
 </body></html>"""
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
+            .replace("__TILES__", tiles)
             .replace("__ACTION__", action).replace("__SCHEDULE__", schedule)
             .replace("__STATS__", stats).replace("__CONTROLS__", controls)
-            .replace("__CARDS__", cards).replace("__CDATA__", cdata))
+            .replace("__CARDS__", cards).replace("__SIGNALS__", signals_html)
+            .replace("__NEAR__", near_html).replace("__ALLROWS__", arows)
+            .replace("__HISTORY__", history_html)
+            .replace("__CDATA__", cdata))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
         fh.write(html)
@@ -550,7 +750,7 @@ def main():
     if n.weekday() < 5 and mins >= OPEN_MIN + SESSION_BARS * 5:
         grade(state)
     save_state(state)
-    render(results, market_open)
+    render(results, market_open, fetch_nifty())
     print("done:", [(r["symbol"], r.get("state"), r.get("verdict")) for r in results])
 
 
