@@ -281,6 +281,52 @@ def trade_features(bars, idx, all_bars, slot, entry):
             "mom5": mom5}
 
 
+def add_v4_features(feats, bars, idx, all_bars, slot, idx_bars):
+    """The 6 extra features brain v5 (SVM) needs — mirrors
+    train_v4.features4 exactly, including its fallback defaults.
+    idx_bars: the NIFTY index session bars for the same day (or None)."""
+    eb = bars[slot]
+    or_low = min(b["l"] for b in bars[:OR_BARS])
+    or_high = max(b["h"] for b in bars[:OR_BARS])
+    if idx >= 1:
+        pc = all_bars[idx - 1][-1]["c"]
+        feats["gap_pct"] = 100.0 * (bars[0]["o"] - pc) / pc if pc else 0.0
+    else:
+        feats["gap_pct"] = 0.0
+    feats["orwidth_pct"] = 100.0 * (or_high - or_low) / or_high if or_high else 0.0
+    widths = []
+    for j in range(max(0, idx - 14), idx):
+        pb = all_bars[j]
+        widths.append(max(b["h"] for b in pb[:OR_BARS])
+                      - min(b["l"] for b in pb[:OR_BARS]))
+    avg_w = sum(widths) / len(widths) if widths else 0.0
+    feats["orwidth_vs_avg"] = (or_high - or_low) / avg_w if avg_w > 0 else 1.0
+    feats["delay_bars"] = float(slot - OR_BARS)
+    rs = 0.5
+    if idx_bars and len(idx_bars) > slot:
+        ihi = max(b["h"] for b in idx_bars[:OR_BARS])
+        ilo = min(b["l"] for b in idx_bars[:OR_BARS])
+        if ihi > ilo:
+            rs = (idx_bars[slot]["c"] - ilo) / (ihi - ilo)
+    feats["nifty_rs"] = float(rs)
+    priors = [all_bars[j][slot]["v"] for j in range(max(0, idx - 20), idx)
+              if len(all_bars[j]) > slot]
+    feats["relvol_slot20"] = (eb["v"] / (sum(priors) / len(priors))
+                              if priors and sum(priors) else 1.0)
+    return feats
+
+
+def v4_feature_defaults(feats, slot):
+    """Training-identical fallbacks if add_v4_features could not run."""
+    feats.setdefault("gap_pct", 0.0)
+    feats.setdefault("orwidth_pct", 0.0)
+    feats.setdefault("orwidth_vs_avg", 1.0)
+    feats.setdefault("delay_bars", float(slot - OR_BARS))
+    feats.setdefault("nifty_rs", 0.5)
+    feats.setdefault("relvol_slot20", 1.0)
+    return feats
+
+
 def historical_replay(sessions_list):
     fired = target = stop = neither = 0
     f_fired = f_target = f_stop = f_neither = 0
