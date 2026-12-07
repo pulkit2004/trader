@@ -1,4 +1,13 @@
 {
- "fired": {},
+ "fired": {
+  "TRENT:2026-12-07": {
+   "symbol": "TRENT",
+   "date": "2026-12-07",
+   "entry": 3357.2,
+   "entry_slot": 3,
+   "stop": 3337.8,
+   "target1": 3376.6
+  }
+ },
  "graded_dates": []
 }
