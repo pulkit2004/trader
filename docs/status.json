@@ -1,29 +1,7 @@
 {
- "updated": "07 Dec 2026, 04:27 PM IST",
+ "updated": "07 Dec 2026, 10:31 PM IST",
  "market_open": false,
  "results": [
-  {
-   "symbol": "TRENT",
-   "name": "Trent",
-   "date": "2026-12-07",
-   "price": 3305.8,
-   "or_high": 3351.5,
-   "bars_seen": 75,
-   "or_low": 3324.1,
-   "day_open": 3349.3,
-   "day_high": 3373.3,
-   "day_low": 3300.0,
-   "chart": "<div class=\"chartwrap\"><div class=\"readout\">Last Rs 3305.80 \u2014 touch or drag on the chart to see any point</div><svg class=\"chart\" viewBox=\"0 0 330 120\" preserveAspectRatio=\"none\" data-lo=\"3303.60\" data-hi=\"3370.00\" data-pts=\"3336.60|9:15 AM,3331.10|9:20 AM,3336.10|9:25 AM,3357.20|9:30 AM,3365.30|9:35 AM,3370.00|9:40 AM,3365.30|9:45 AM,3367.80|9:50 AM,3354.20|9:55 AM,3344.10|10:00 AM,3346.10|10:05 AM,3340.00|10:10 AM,3339.00|10:15 AM,3339.90|10:20 AM,3340.80|10:25 AM,3340.00|10:30 AM,3328.90|10:35 AM,3330.00|10:40 AM,3328.40|10:45 AM,3318.00|10:50 AM,3325.00|10:55 AM,3324.30|11:00 AM,3328.90|11:05 AM,3327.90|11:10 AM,3334.70|11:15 AM,3326.80|11:20 AM,3323.00|11:25 AM,3326.70|11:30 AM,3324.20|11:35 AM,3324.30|11:40 AM,3323.60|11:45 AM,3321.90|11:50 AM,3321.60|11:55 AM,3321.40|12:00 PM,3322.00|12:05 PM,3320.60|12:10 PM,3314.50|12:15 PM,3317.50|12:20 PM,3324.40|12:25 PM,3325.60|12:30 PM,3325.00|12:35 PM,3327.60|12:40 PM,3323.60|12:45 PM,3325.90|12:50 PM,3324.80|12:55 PM,3325.30|1:00 PM,3322.90|1:05 PM,3323.20|1:10 PM,3327.00|1:15 PM,3326.00|1:20 PM,3324.60|1:25 PM,3327.10|1:30 PM,3320.50|1:35 PM,3313.20|1:40 PM,3309.70|1:45 PM,3308.90|1:50 PM,3308.70|1:55 PM,3305.30|2:00 PM,3304.10|2:05 PM,3311.80|2:10 PM,3308.10|2:15 PM,3307.80|2:20 PM,3308.20|2:25 PM,3303.60|2:30 PM,3304.00|2:35 PM,3304.50|2:40 PM,3308.50|2:45 PM,3307.00|2:50 PM,3312.80|2:55 PM,3309.60|3:00 PM,3309.90|3:05 PM,3309.90|3:10 PM,3308.40|3:15 PM,3305.40|3:20 PM,3305.80|3:25 PM\"><polygon points=\"6.0,60.3 10.3,69.3 14.6,61.1 18.9,26.8 23.2,13.6 27.5,6.0 31.8,13.6 36.1,9.6 40.4,31.7 44.7,48.1 49.0,44.9 53.3,54.8 57.6,56.4 61.9,55.0 66.2,53.5 70.5,54.8 74.8,72.8 79.1,71.1 83.4,73.7 87.6,90.6 91.9,79.2 96.2,80.3 100.5,72.8 104.8,74.5 109.1,63.4 113.4,76.3 117.7,82.4 122.0,76.4 126.3,80.5 130.6,80.3 134.9,81.5 139.2,84.2 143.5,84.7 147.8,85.0 152.1,84.1 156.4,86.3 160.7,96.3 165.0,91.4 169.3,80.2 173.6,78.2 177.9,79.2 182.2,75.0 186.5,81.5 190.8,77.7 195.1,79.5 199.4,78.7 203.7,82.6 208.0,82.1 212.3,75.9 216.6,77.6 220.9,79.8 225.2,75.8 229.5,86.5 233.8,98.4 238.1,104.1 242.4,105.4 246.6,105.7 250.9,111.2 255.2,113.2 259.5,100.7 263.8,106.7 268.1,107.2 272.4,106.5 276.7,114.0 281.0,113.3 285.3,112.5 289.6,106.0 293.9,108.5 298.2,99.0 302.5,104.2 306.8,103.8 311.1,103.8 315.4,106.2 319.7,111.1 324.0,110.4 324.0,114.0 6.0,114.0\" fill=\"rgba(11,92,173,.10)\"/><polyline points=\"6.0,60.3 10.3,69.3 14.6,61.1 18.9,26.8 23.2,13.6 27.5,6.0 31.8,13.6 36.1,9.6 40.4,31.7 44.7,48.1 49.0,44.9 53.3,54.8 57.6,56.4 61.9,55.0 66.2,53.5 70.5,54.8 74.8,72.8 79.1,71.1 83.4,73.7 87.6,90.6 91.9,79.2 96.2,80.3 100.5,72.8 104.8,74.5 109.1,63.4 113.4,76.3 117.7,82.4 122.0,76.4 126.3,80.5 130.6,80.3 134.9,81.5 139.2,84.2 143.5,84.7 147.8,85.0 152.1,84.1 156.4,86.3 160.7,96.3 165.0,91.4 169.3,80.2 173.6,78.2 177.9,79.2 182.2,75.0 186.5,81.5 190.8,77.7 195.1,79.5 199.4,78.7 203.7,82.6 208.0,82.1 212.3,75.9 216.6,77.6 220.9,79.8 225.2,75.8 229.5,86.5 233.8,98.4 238.1,104.1 242.4,105.4 246.6,105.7 250.9,111.2 255.2,113.2 259.5,100.7 263.8,106.7 268.1,107.2 272.4,106.5 276.7,114.0 281.0,113.3 285.3,112.5 289.6,106.0 293.9,108.5 298.2,99.0 302.5,104.2 306.8,103.8 311.1,103.8 315.4,106.2 319.7,111.1 324.0,110.4\" fill=\"none\" stroke=\"#0b5cad\" stroke-width=\"1.6\"/><line x1=\"6\" x2=\"324\" y1=\"36.1\" y2=\"36.1\" stroke=\"#0a7a33\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"258.0\" y=\"34.1\" font-size=\"8\" fill=\"#0a7a33\">OR high 3351.5</text><line x1=\"6\" x2=\"324\" y1=\"80.7\" y2=\"80.7\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"258.0\" y=\"78.7\" font-size=\"8\" fill=\"#c0392b\">OR low 3324.1</text><line class=\"vline\" y1=\"0\" y2=\"120\" stroke=\"#0b5cad\" stroke-width=\"1\" opacity=\".45\" style=\"display:none\"/><circle class=\"dot\" r=\"4.5\" fill=\"#0b5cad\" stroke=\"#ffffff\" stroke-width=\"1.5\" style=\"display:none\"/><text x=\"6\" y=\"10\" font-size=\"8\" fill=\"#5a6b7a\">High 3373.3</text><text x=\"6\" y=\"117\" font-size=\"8\" fill=\"#5a6b7a\">Low 3300.0</text></svg></div>",
-   "chg_pct": -1.45,
-   "state": "breakout",
-   "entry": 3357.2,
-   "body_pct": 92.0,
-   "brain_pct": 61,
-   "stop": 3337.8,
-   "target1": 3376.6,
-   "target2": 3396.0,
-   "verdict": "BUY"
-  },
   {
    "symbol": "ADANIENT",
    "name": "Adani Enterprises",
@@ -248,12 +226,12 @@
    "state": "breakout",
    "entry": 9275.5,
    "body_pct": 51.0,
-   "brain_pct": 46,
+   "brain_pct": 45,
    "stop": 9248.25,
    "target1": 9302.75,
    "target2": 9330.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 51%, brain 46% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 51%, brain 45% (needs 60%)"
   },
   {
    "symbol": "AXISBANK",
@@ -271,12 +249,12 @@
    "state": "breakout",
    "entry": 1444.7,
    "body_pct": 81.5,
-   "brain_pct": 42,
+   "brain_pct": 39,
    "stop": 1440.45,
    "target1": 1448.95,
    "target2": 1453.2,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 81%, brain 42% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 81%, brain 39% (needs 60%)"
   },
   {
    "symbol": "BAJAJ-AUTO",
@@ -294,12 +272,12 @@
    "state": "breakout",
    "entry": 10152.0,
    "body_pct": 54.2,
-   "brain_pct": 43,
+   "brain_pct": 51,
    "stop": 10080.5,
    "target1": 10223.5,
    "target2": 10295.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 54%, brain 43% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 54%, brain 51% (needs 60%)"
   },
   {
    "symbol": "BAJFINANCE",
@@ -317,12 +295,12 @@
    "state": "breakout",
    "entry": 1078.7,
    "body_pct": 95.2,
-   "brain_pct": 36,
+   "brain_pct": 33,
    "stop": 1067.0,
    "target1": 1090.4,
    "target2": 1102.1,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 95%, brain 36% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 95%, brain 33% (needs 60%)"
   },
   {
    "symbol": "BAJAJFINSV",
@@ -340,12 +318,12 @@
    "state": "breakout",
    "entry": 1784.2,
    "body_pct": 62.6,
-   "brain_pct": 36,
+   "brain_pct": 35,
    "stop": 1775.1,
    "target1": 1793.3,
    "target2": 1802.4,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 63%, brain 36% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 63%, brain 35% (needs 60%)"
   },
   {
    "symbol": "CIPLA",
@@ -363,12 +341,12 @@
    "state": "breakout",
    "entry": 1487.7,
    "body_pct": 70.7,
-   "brain_pct": 42,
+   "brain_pct": 44,
    "stop": 1478.2,
    "target1": 1497.2,
    "target2": 1506.7,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 71%, brain 42% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 71%, brain 44% (needs 60%)"
   },
   {
    "symbol": "COALINDIA",
@@ -386,12 +364,12 @@
    "state": "breakout",
    "entry": 390.7,
    "body_pct": 50.0,
-   "brain_pct": 44,
+   "brain_pct": 47,
    "stop": 389.33,
    "target1": 392.08,
    "target2": 393.45,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 50%, brain 44% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 50%, brain 47% (needs 60%)"
   },
   {
    "symbol": "DRREDDY",
@@ -409,12 +387,12 @@
    "state": "breakout",
    "entry": 1423.0,
    "body_pct": 86.6,
-   "brain_pct": 36,
+   "brain_pct": 34,
    "stop": 1405.45,
    "target1": 1440.55,
    "target2": 1458.1,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 87%, brain 36% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 87%, brain 34% (needs 60%)"
   },
   {
    "symbol": "EICHERMOT",
@@ -432,12 +410,12 @@
    "state": "breakout",
    "entry": 8112.0,
    "body_pct": 5.6,
-   "brain_pct": 42,
+   "brain_pct": 55,
    "stop": 8075.25,
    "target1": 8148.75,
    "target2": 8185.5,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 6%, brain 42% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 6%, brain 55% (needs 60%)"
   },
   {
    "symbol": "GRASIM",
@@ -455,12 +433,12 @@
    "state": "breakout",
    "entry": 3044.0,
    "body_pct": 97.3,
-   "brain_pct": 37,
+   "brain_pct": 36,
    "stop": 3020.5,
    "target1": 3067.5,
    "target2": 3091.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 97%, brain 37% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 97%, brain 36% (needs 60%)"
   },
   {
    "symbol": "HCLTECH",
@@ -478,12 +456,12 @@
    "state": "breakout",
    "entry": 1483.8,
    "body_pct": 81.5,
-   "brain_pct": 39,
+   "brain_pct": 41,
    "stop": 1468.0,
    "target1": 1499.6,
    "target2": 1515.4,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 81%, brain 39% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 81%, brain 41% (needs 60%)"
   },
   {
    "symbol": "HDFCLIFE",
@@ -524,12 +502,12 @@
    "state": "breakout",
    "entry": 5445.0,
    "body_pct": 80.4,
-   "brain_pct": 37,
+   "brain_pct": 38,
    "stop": 5387.5,
    "target1": 5502.5,
    "target2": 5560.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 80%, brain 37% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 80%, brain 38% (needs 60%)"
   },
   {
    "symbol": "HINDALCO",
@@ -570,12 +548,12 @@
    "state": "breakout",
    "entry": 2218.3,
    "body_pct": 37.2,
-   "brain_pct": 51,
+   "brain_pct": 53,
    "stop": 2210.8,
    "target1": 2225.8,
    "target2": 2233.3,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 37%, brain 51% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 37%, brain 53% (needs 60%)"
   },
   {
    "symbol": "ICICIBANK",
@@ -593,12 +571,12 @@
    "state": "breakout",
    "entry": 1659.4,
    "body_pct": 18.4,
-   "brain_pct": 47,
+   "brain_pct": 39,
    "stop": 1655.05,
    "target1": 1663.75,
    "target2": 1668.1,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 18%, brain 47% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 18%, brain 39% (needs 60%)"
   },
   {
    "symbol": "INDUSINDBK",
@@ -616,12 +594,12 @@
    "state": "breakout",
    "entry": 934.8,
    "body_pct": 70.0,
-   "brain_pct": 40,
+   "brain_pct": 42,
    "stop": 926.73,
    "target1": 942.87,
    "target2": 950.95,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 70%, brain 40% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 70%, brain 42% (needs 60%)"
   },
   {
    "symbol": "INFY",
@@ -639,12 +617,12 @@
    "state": "breakout",
    "entry": 1211.3,
    "body_pct": 49.3,
-   "brain_pct": 43,
+   "brain_pct": 45,
    "stop": 1198.75,
    "target1": 1223.85,
    "target2": 1236.4,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 49%, brain 43% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 49%, brain 45% (needs 60%)"
   },
   {
    "symbol": "JIOFIN",
@@ -662,12 +640,12 @@
    "state": "breakout",
    "entry": 216.99,
    "body_pct": 96.4,
-   "brain_pct": 39,
+   "brain_pct": 37,
    "stop": 216.0,
    "target1": 217.98,
    "target2": 218.96,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 96%, brain 39% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 96%, brain 37% (needs 60%)"
   },
   {
    "symbol": "JSWSTEEL",
@@ -708,12 +686,12 @@
    "state": "breakout",
    "entry": 4127.8,
    "body_pct": 81.5,
-   "brain_pct": 51,
+   "brain_pct": 49,
    "stop": 4114.5,
    "target1": 4141.1,
    "target2": 4154.4,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 81%, brain 51% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 81%, brain 49% (needs 60%)"
   },
   {
    "symbol": "M&M",
@@ -731,12 +709,12 @@
    "state": "breakout",
    "entry": 3386.0,
    "body_pct": 41.3,
-   "brain_pct": 55,
+   "brain_pct": 52,
    "stop": 3372.5,
    "target1": 3399.5,
    "target2": 3413.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 41%, brain 55% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 41%, brain 52% (needs 60%)"
   },
   {
    "symbol": "MARUTI",
@@ -754,12 +732,12 @@
    "state": "breakout",
    "entry": 13599.0,
    "body_pct": 100.0,
-   "brain_pct": 38,
+   "brain_pct": 37,
    "stop": 13541.0,
    "target1": 13657.0,
    "target2": 13715.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 100%, brain 38% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 100%, brain 37% (needs 60%)"
   },
   {
    "symbol": "NESTLEIND",
@@ -777,12 +755,12 @@
    "state": "breakout",
    "entry": 1313.3,
    "body_pct": 67.9,
-   "brain_pct": 45,
+   "brain_pct": 48,
    "stop": 1302.8,
    "target1": 1323.8,
    "target2": 1334.3,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 68%, brain 45% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 68%, brain 48% (needs 60%)"
   },
   {
    "symbol": "NTPC",
@@ -800,12 +778,12 @@
    "state": "breakout",
    "entry": 323.05,
    "body_pct": 60.0,
-   "brain_pct": 49,
+   "brain_pct": 47,
    "stop": 321.8,
    "target1": 324.3,
    "target2": 325.55,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 60%, brain 49% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 60%, brain 47% (needs 60%)"
   },
   {
    "symbol": "ONGC",
@@ -823,12 +801,12 @@
    "state": "breakout",
    "entry": 223.77,
    "body_pct": 85.4,
-   "brain_pct": 37,
+   "brain_pct": 36,
    "stop": 222.5,
    "target1": 225.04,
    "target2": 226.31,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 85%, brain 37% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 85%, brain 36% (needs 60%)"
   },
   {
    "symbol": "POWERGRID",
@@ -869,12 +847,12 @@
    "state": "breakout",
    "entry": 1340.1,
    "body_pct": 63.8,
-   "brain_pct": 42,
+   "brain_pct": 44,
    "stop": 1332.15,
    "target1": 1348.05,
    "target2": 1356.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 64%, brain 42% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 64%, brain 44% (needs 60%)"
   },
   {
    "symbol": "SUNPHARMA",
@@ -892,12 +870,12 @@
    "state": "breakout",
    "entry": 1908.9,
    "body_pct": 89.0,
-   "brain_pct": 47,
+   "brain_pct": 51,
    "stop": 1896.45,
    "target1": 1921.35,
    "target2": 1933.8,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 89%, brain 47% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 89%, brain 51% (needs 60%)"
   },
   {
    "symbol": "TATACONSUM",
@@ -915,12 +893,12 @@
    "state": "breakout",
    "entry": 1122.4,
    "body_pct": 23.8,
-   "brain_pct": 50,
+   "brain_pct": 48,
    "stop": 1119.05,
    "target1": 1125.75,
    "target2": 1129.1,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 24%, brain 50% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 24%, brain 48% (needs 60%)"
   },
   {
    "symbol": "TMPV",
@@ -938,12 +916,12 @@
    "state": "breakout",
    "entry": 259.6,
    "body_pct": 66.7,
-   "brain_pct": 36,
+   "brain_pct": 35,
    "stop": 258.85,
    "target1": 260.35,
    "target2": 261.1,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 67%, brain 36% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 67%, brain 35% (needs 60%)"
   },
   {
    "symbol": "TCS",
@@ -961,12 +939,12 @@
    "state": "breakout",
    "entry": 2630.9,
    "body_pct": 94.0,
-   "brain_pct": 40,
+   "brain_pct": 43,
    "stop": 2598.35,
    "target1": 2663.45,
    "target2": 2696.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 94%, brain 40% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 94%, brain 43% (needs 60%)"
   },
   {
    "symbol": "TECHM",
@@ -984,12 +962,12 @@
    "state": "breakout",
    "entry": 940.75,
    "body_pct": 35.1,
-   "brain_pct": 42,
+   "brain_pct": 49,
    "stop": 931.02,
    "target1": 950.48,
    "target2": 960.2,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 35%, brain 42% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 35%, brain 49% (needs 60%)"
   },
   {
    "symbol": "TITAN",
@@ -1007,12 +985,35 @@
    "state": "breakout",
    "entry": 4656.5,
    "body_pct": 89.1,
-   "brain_pct": 36,
+   "brain_pct": 35,
    "stop": 4594.35,
    "target1": 4718.65,
    "target2": 4780.8,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 89%, brain 36% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 89%, brain 35% (needs 60%)"
+  },
+  {
+   "symbol": "TRENT",
+   "name": "Trent",
+   "date": "2026-12-07",
+   "price": 3305.8,
+   "or_high": 3351.5,
+   "bars_seen": 75,
+   "or_low": 3324.1,
+   "day_open": 3349.3,
+   "day_high": 3373.3,
+   "day_low": 3300.0,
+   "chart": "<div class=\"chartwrap\"><div class=\"readout\">Last Rs 3305.80 \u2014 touch or drag on the chart to see any point</div><svg class=\"chart\" viewBox=\"0 0 330 120\" preserveAspectRatio=\"none\" data-lo=\"3303.60\" data-hi=\"3370.00\" data-pts=\"3336.60|9:15 AM,3331.10|9:20 AM,3336.10|9:25 AM,3357.20|9:30 AM,3365.30|9:35 AM,3370.00|9:40 AM,3365.30|9:45 AM,3367.80|9:50 AM,3354.20|9:55 AM,3344.10|10:00 AM,3346.10|10:05 AM,3340.00|10:10 AM,3339.00|10:15 AM,3339.90|10:20 AM,3340.80|10:25 AM,3340.00|10:30 AM,3328.90|10:35 AM,3330.00|10:40 AM,3328.40|10:45 AM,3318.00|10:50 AM,3325.00|10:55 AM,3324.30|11:00 AM,3328.90|11:05 AM,3327.90|11:10 AM,3334.70|11:15 AM,3326.80|11:20 AM,3323.00|11:25 AM,3326.70|11:30 AM,3324.20|11:35 AM,3324.30|11:40 AM,3323.60|11:45 AM,3321.90|11:50 AM,3321.60|11:55 AM,3321.40|12:00 PM,3322.00|12:05 PM,3320.60|12:10 PM,3314.50|12:15 PM,3317.50|12:20 PM,3324.40|12:25 PM,3325.60|12:30 PM,3325.00|12:35 PM,3327.60|12:40 PM,3323.60|12:45 PM,3325.90|12:50 PM,3324.80|12:55 PM,3325.30|1:00 PM,3322.90|1:05 PM,3323.20|1:10 PM,3327.00|1:15 PM,3326.00|1:20 PM,3324.60|1:25 PM,3327.10|1:30 PM,3320.50|1:35 PM,3313.20|1:40 PM,3309.70|1:45 PM,3308.90|1:50 PM,3308.70|1:55 PM,3305.30|2:00 PM,3304.10|2:05 PM,3311.80|2:10 PM,3308.10|2:15 PM,3307.80|2:20 PM,3308.20|2:25 PM,3303.60|2:30 PM,3304.00|2:35 PM,3304.50|2:40 PM,3308.50|2:45 PM,3307.00|2:50 PM,3312.80|2:55 PM,3309.60|3:00 PM,3309.90|3:05 PM,3309.90|3:10 PM,3308.40|3:15 PM,3305.40|3:20 PM,3305.80|3:25 PM\"><polygon points=\"6.0,60.3 10.3,69.3 14.6,61.1 18.9,26.8 23.2,13.6 27.5,6.0 31.8,13.6 36.1,9.6 40.4,31.7 44.7,48.1 49.0,44.9 53.3,54.8 57.6,56.4 61.9,55.0 66.2,53.5 70.5,54.8 74.8,72.8 79.1,71.1 83.4,73.7 87.6,90.6 91.9,79.2 96.2,80.3 100.5,72.8 104.8,74.5 109.1,63.4 113.4,76.3 117.7,82.4 122.0,76.4 126.3,80.5 130.6,80.3 134.9,81.5 139.2,84.2 143.5,84.7 147.8,85.0 152.1,84.1 156.4,86.3 160.7,96.3 165.0,91.4 169.3,80.2 173.6,78.2 177.9,79.2 182.2,75.0 186.5,81.5 190.8,77.7 195.1,79.5 199.4,78.7 203.7,82.6 208.0,82.1 212.3,75.9 216.6,77.6 220.9,79.8 225.2,75.8 229.5,86.5 233.8,98.4 238.1,104.1 242.4,105.4 246.6,105.7 250.9,111.2 255.2,113.2 259.5,100.7 263.8,106.7 268.1,107.2 272.4,106.5 276.7,114.0 281.0,113.3 285.3,112.5 289.6,106.0 293.9,108.5 298.2,99.0 302.5,104.2 306.8,103.8 311.1,103.8 315.4,106.2 319.7,111.1 324.0,110.4 324.0,114.0 6.0,114.0\" fill=\"rgba(11,92,173,.10)\"/><polyline points=\"6.0,60.3 10.3,69.3 14.6,61.1 18.9,26.8 23.2,13.6 27.5,6.0 31.8,13.6 36.1,9.6 40.4,31.7 44.7,48.1 49.0,44.9 53.3,54.8 57.6,56.4 61.9,55.0 66.2,53.5 70.5,54.8 74.8,72.8 79.1,71.1 83.4,73.7 87.6,90.6 91.9,79.2 96.2,80.3 100.5,72.8 104.8,74.5 109.1,63.4 113.4,76.3 117.7,82.4 122.0,76.4 126.3,80.5 130.6,80.3 134.9,81.5 139.2,84.2 143.5,84.7 147.8,85.0 152.1,84.1 156.4,86.3 160.7,96.3 165.0,91.4 169.3,80.2 173.6,78.2 177.9,79.2 182.2,75.0 186.5,81.5 190.8,77.7 195.1,79.5 199.4,78.7 203.7,82.6 208.0,82.1 212.3,75.9 216.6,77.6 220.9,79.8 225.2,75.8 229.5,86.5 233.8,98.4 238.1,104.1 242.4,105.4 246.6,105.7 250.9,111.2 255.2,113.2 259.5,100.7 263.8,106.7 268.1,107.2 272.4,106.5 276.7,114.0 281.0,113.3 285.3,112.5 289.6,106.0 293.9,108.5 298.2,99.0 302.5,104.2 306.8,103.8 311.1,103.8 315.4,106.2 319.7,111.1 324.0,110.4\" fill=\"none\" stroke=\"#0b5cad\" stroke-width=\"1.6\"/><line x1=\"6\" x2=\"324\" y1=\"36.1\" y2=\"36.1\" stroke=\"#0a7a33\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"258.0\" y=\"34.1\" font-size=\"8\" fill=\"#0a7a33\">OR high 3351.5</text><line x1=\"6\" x2=\"324\" y1=\"80.7\" y2=\"80.7\" stroke=\"#c0392b\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"258.0\" y=\"78.7\" font-size=\"8\" fill=\"#c0392b\">OR low 3324.1</text><line class=\"vline\" y1=\"0\" y2=\"120\" stroke=\"#0b5cad\" stroke-width=\"1\" opacity=\".45\" style=\"display:none\"/><circle class=\"dot\" r=\"4.5\" fill=\"#0b5cad\" stroke=\"#ffffff\" stroke-width=\"1.5\" style=\"display:none\"/><text x=\"6\" y=\"10\" font-size=\"8\" fill=\"#5a6b7a\">High 3373.3</text><text x=\"6\" y=\"117\" font-size=\"8\" fill=\"#5a6b7a\">Low 3300.0</text></svg></div>",
+   "chg_pct": -1.45,
+   "state": "breakout",
+   "entry": 3357.2,
+   "body_pct": 92.0,
+   "brain_pct": 57,
+   "stop": 3337.8,
+   "target1": 3376.6,
+   "target2": 3396.0,
+   "verdict": "SKIP",
+   "msg": "Breakout rejected \u2014 candle body 92%, brain 57% (needs 60%)"
   },
   {
    "symbol": "ULTRACEMCO",
@@ -1030,12 +1031,12 @@
    "state": "breakout",
    "entry": 11977.0,
    "body_pct": 65.0,
-   "brain_pct": 44,
+   "brain_pct": 47,
    "stop": 11940.5,
    "target1": 12013.5,
    "target2": 12050.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 65%, brain 44% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 65%, brain 47% (needs 60%)"
   },
   {
    "symbol": "WIPRO",
@@ -1053,12 +1054,12 @@
    "state": "breakout",
    "entry": 201.6,
    "body_pct": 90.9,
-   "brain_pct": 36,
+   "brain_pct": 35,
    "stop": 198.78,
    "target1": 204.42,
    "target2": 207.24,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 91%, brain 36% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 91%, brain 35% (needs 60%)"
   }
  ]
 }
