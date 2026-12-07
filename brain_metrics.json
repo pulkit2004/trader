@@ -1,12 +1,22 @@
 {
- "version": "v2",
- "config": "gb_d3_lr05_n300",
+ "version": "v5",
+ "config": "svm_rbf C=1.0 gamma=scale + inner-CV Platt (15 v4 feats)",
  "trades": 6835,
  "folds": {
-  "taken": 194,
-  "hit": 54.63917525773196,
-  "exp": 0.13553293529829102
+  "taken": 100,
+  "hit": 63.0,
+  "exp": 0.285
  },
  "threshold": 0.6,
- "trained_on": "2026-12-04"
+ "trained_on": "2026-12-04",
+ "previous": {
+  "version": "v2",
+  "config": "gb_d3_lr05_n300",
+  "folds": {
+   "taken": 191,
+   "hit": 54.5,
+   "exp": 0.145
+  }
+ },
+ "note": "Ensemble race 2026-12-07: SVM alone beat GB+SVM blends. Fold stats use the shipped probability definition (explicit Platt on inner-CV decision values; pure-Python scorer verified vs reference, max diff 1.2e-13). sklearn libsvm Platt variant scored 93/61.3%/+0.253R. Edge over v2 (~+0.14R) is ~1-1.5 standard errors at n=100 \u2014 suggestive, not conclusive."
 }
