@@ -282,8 +282,11 @@ def trade_features(bars, idx, all_bars, slot, entry):
 
 
 def add_v4_features(feats, bars, idx, all_bars, slot, idx_bars):
-    """The 6 extra features brain v5 (SVM) needs — mirrors
-    train_v4.features4 exactly, including its fallback defaults.
+    """The extra features the SVM brain needs — the 6 v4 features
+    (mirrors train_v4.features4 exactly, including its fallback
+    defaults) plus the 3 v6/A2 index features idx_ret, idx_pos,
+    rs_vs_idx (mirrors accuracy_v6.add_regime exactly, including its
+    no-index-session defaults idx_ret=0.0, idx_pos=0.5).
     idx_bars: the NIFTY index session bars for the same day (or None)."""
     eb = bars[slot]
     or_low = min(b["l"] for b in bars[:OR_BARS])
@@ -309,6 +312,22 @@ def add_v4_features(feats, bars, idx, all_bars, slot, idx_bars):
         if ihi > ilo:
             rs = (idx_bars[slot]["c"] - ilo) / (ihi - ilo)
     feats["nifty_rs"] = float(rs)
+    # v6 (A2) index features — training definition (accuracy_v6.add_regime):
+    # index return and position-in-day-range at the breakout slot, and the
+    # stock's own return minus the index's (all in % from the day open).
+    stock_ret = 0.0
+    if len(bars) > slot and bars[0]["o"]:
+        stock_ret = 100.0 * (bars[slot]["c"] - bars[0]["o"]) / bars[0]["o"]
+    idx_ret, idx_pos = 0.0, 0.5
+    if idx_bars and len(idx_bars) > slot and idx_bars[0]["o"]:
+        idx_ret = (100.0 * (idx_bars[slot]["c"] - idx_bars[0]["o"])
+                   / idx_bars[0]["o"])
+        _hi = max(b["h"] for b in idx_bars[:slot + 1])
+        _lo = min(b["l"] for b in idx_bars[:slot + 1])
+        idx_pos = (idx_bars[slot]["c"] - _lo) / (_hi - _lo) if _hi > _lo else 0.5
+    feats["idx_ret"] = float(idx_ret)
+    feats["idx_pos"] = float(idx_pos)
+    feats["rs_vs_idx"] = float(stock_ret - idx_ret)
     priors = [all_bars[j][slot]["v"] for j in range(max(0, idx - 20), idx)
               if len(all_bars[j]) > slot]
     feats["relvol_slot20"] = (eb["v"] / (sum(priors) / len(priors))
@@ -324,6 +343,9 @@ def v4_feature_defaults(feats, slot):
     feats.setdefault("delay_bars", float(slot - OR_BARS))
     feats.setdefault("nifty_rs", 0.5)
     feats.setdefault("relvol_slot20", 1.0)
+    feats.setdefault("idx_ret", 0.0)
+    feats.setdefault("idx_pos", 0.5)
+    feats.setdefault("rs_vs_idx", 0.0)
     return feats
 
 
