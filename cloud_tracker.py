@@ -14,19 +14,29 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# The brain model ships in 3 parts (upload size limits); rejoin if needed.
+# The brain model ships in numbered parts (upload size limits); rejoin
+# however many parts exist (brain_model_p1.json, p2, ...) if needed.
 _HERE0 = os.path.dirname(os.path.abspath(__file__))
 _joined = os.path.join(_HERE0, "brain_model.json")
 if not os.path.exists(_joined):
-    _parts = [os.path.join(_HERE0, "brain_model_p%d.json" % i) for i in (1, 2, 3)]
-    if all(os.path.exists(p) for p in _parts):
+    import glob as _glob
+    import re as _re
+
+    def _part_no(p):
+        m = _re.search(r"_p(\d+)\.json$", p)
+        return int(m.group(1)) if m else 0
+
+    _parts = sorted(_glob.glob(os.path.join(_HERE0, "brain_model_p*.json")),
+                    key=_part_no)
+    if _parts:
         with open(_joined, "wb") as _out:
             for _p in _parts:
                 with open(_p, "rb") as _fh:
                     _out.write(_fh.read())
 
 from server import (http_get, fetch_chart, opening_range, candle_body_pct,
-                    trade_features, IST, OPEN_MIN, SESSION_BARS, OR_BARS, NAMES)
+                    trade_features, add_v4_features, v4_feature_defaults,
+                    IST, OPEN_MIN, SESSION_BARS, OR_BARS, NAMES)
 import brain as brain_mod
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -94,6 +104,42 @@ def fetch_today(symbol):
     day = max(by_day)
     slots = by_day[day]
     return day, [slots[s] for s in sorted(slots)]
+
+
+_index_cache = {}
+
+
+def fetch_index_today():
+    """Latest session's NIFTY index 5-minute bars (for the nifty_rs
+    feature). Cached per run; [] on any failure — callers then fall back
+    to the training-identical defaults in add_v4_features."""
+    if "bars" in _index_cache:
+        return _index_cache["bars"]
+    bars = []
+    try:
+        raw = http_get("https://query2.finance.yahoo.com/v8/finance/chart/"
+                       "%5ENSEI?range=5d&interval=5m")
+        res = json.loads(raw)["chart"]["result"][0]
+        q = res["indicators"]["quote"][0]
+        ts = res.get("timestamp") or []
+        by_day = {}
+        for i, t in enumerate(ts):
+            dt = datetime.datetime.fromtimestamp(t, IST)
+            mins = dt.hour * 60 + dt.minute
+            if OPEN_MIN <= mins < OPEN_MIN + SESSION_BARS * 5 and q["close"][i] is not None:
+                slot = (mins - OPEN_MIN) // 5
+                by_day.setdefault(dt.date(), {})[slot] = {
+                    "o": q["open"][i] or q["close"][i],
+                    "h": q["high"][i] or q["close"][i],
+                    "l": q["low"][i] or q["close"][i],
+                    "c": q["close"][i], "v": 0}
+        if by_day:
+            slots = by_day[max(by_day)]
+            bars = [slots[s] for s in sorted(slots)]
+    except Exception:
+        bars = []
+    _index_cache["bars"] = bars
+    return bars
 
 
 def slot_time(slot):
@@ -179,6 +225,10 @@ def evaluate(symbol, state):
     feats["nifty_align"] = 0.0
     feats["vix_prev"] = 13.0
     feats["dow"] = float(day.weekday())
+    try:
+        add_v4_features(feats, bars, idx, all_bars, slot, fetch_index_today())
+    except Exception:
+        v4_feature_defaults(feats, slot)
     bd = brain_mod.brain_decision(feats)
     stop = or_low + (or_high - or_low) / 2.0
     risk = entry - stop
