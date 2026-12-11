@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec 2026, 04:39 PM IST",
+ "updated": "11 Dec 2026, 08:47 AM IST",
  "market_open": false,
  "results": [
   {
@@ -498,12 +498,12 @@
    "state": "breakout",
    "entry": 2529.0,
    "body_pct": 70.7,
-   "brain_pct": 41,
+   "brain_pct": 42,
    "stop": 2516.7,
    "target1": 2541.3,
    "target2": 2553.6,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 71%, brain 41% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 71%, brain 42% (needs 60%)"
   },
   {
    "symbol": "ADANIPORTS",
@@ -521,12 +521,12 @@
    "state": "breakout",
    "entry": 1908.9,
    "body_pct": 77.0,
-   "brain_pct": 50,
+   "brain_pct": 51,
    "stop": 1896.15,
    "target1": 1921.65,
    "target2": 1934.4,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 77%, brain 50% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 77%, brain 51% (needs 60%)"
   },
   {
    "symbol": "AXISBANK",
@@ -797,12 +797,12 @@
    "state": "breakout",
    "entry": 319.8,
    "body_pct": 50.0,
-   "brain_pct": 55,
+   "brain_pct": 56,
    "stop": 318.85,
    "target1": 320.75,
    "target2": 321.7,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 50%, brain 55% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 50%, brain 56% (needs 60%)"
   },
   {
    "symbol": "ONGC",
@@ -912,12 +912,12 @@
    "state": "breakout",
    "entry": 959.3,
    "body_pct": 47.7,
-   "brain_pct": 47,
+   "brain_pct": 48,
    "stop": 951.35,
    "target1": 967.25,
    "target2": 975.2,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 48%, brain 47% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 48%, brain 48% (needs 60%)"
   },
   {
    "symbol": "WIPRO",
@@ -935,12 +935,12 @@
    "state": "breakout",
    "entry": 201.28,
    "body_pct": 82.6,
-   "brain_pct": 44,
+   "brain_pct": 45,
    "stop": 199.71,
    "target1": 202.85,
    "target2": 204.41,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 83%, brain 44% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 83%, brain 45% (needs 60%)"
   }
  ]
 }
