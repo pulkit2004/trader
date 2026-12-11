@@ -7,6 +7,14 @@
    "entry_slot": 3,
    "stop": 3337.8,
    "target1": 3376.6
+  },
+  "RELIANCE:2026-12-11": {
+   "symbol": "RELIANCE",
+   "date": "2026-12-11",
+   "entry": 1284.1,
+   "entry_slot": 4,
+   "stop": 1276.35,
+   "target1": 1291.85
   }
  },
  "graded_dates": [
