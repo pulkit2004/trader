@@ -454,7 +454,8 @@ def render(results, market_open, nifty=None):
         if r.get("verdict") == "BUY":
             badge = '<div class="badge buy">BUY</div>'
             extra = ("<p>Buy near <b>Rs %s</b> · Stop <b>Rs %s</b> · Targets <b>Rs %s / %s</b><br>"
-                     "Sell everything by 3:15 PM</p>"
+                     "Sell <b>half at Target 1</b>, keep the rest for <b>Target 2</b>. "
+                     "Sell everything left by 3:15 PM</p>"
                      % (r["entry"], r["stop"], r["target1"], r["target2"]))
         elif r.get("state") == "breakout":
             badge = '<div class="badge skip">SKIP</div>'
@@ -510,7 +511,8 @@ def render(results, market_open, nifty=None):
             % (r["symbol"], r.get("entry", "—"), r.get("stop", "—"),
                r.get("target1", "—"), r.get("target2", "—")) for r in buys)
         action = ('<div class="action go">✅ ACTION NOW:%s<br>'
-                  '<b>Sell everything by 3:15 PM — no overnight holding.</b></div>' % lines)
+                  '<b>Sell half at Target 1, keep the rest for Target 2. '
+                  'Sell everything left by 3:15 PM — no overnight holding.</b></div>' % lines)
     elif market_open:
         action = ('<div class="action wait">⏳ <b>No buy right now — do nothing.</b> '
                   'Verdicts refresh every 5 minutes. A BUY appears only when a breakout '
@@ -708,7 +710,7 @@ function openDetail(sym){
   var verdict=d.verdict||(d.state==='watching'?'WATCHING':'WAITING');
   var cls=verdict==='BUY'?'buy':(verdict==='SKIP'?'skip':'watch');
   var note='';
-  if(verdict==='BUY'){note='<p>Buy near <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>Sell everything by 3:15 PM</p>';}
+  if(verdict==='BUY'){note='<p>Buy near <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
   else if(d.state==='breakout'){note='<p><b>Do nothing.</b> '+fmt(d.msg)+'</p>';}
   else if(d.state==='watching'){note='<p><b>Do nothing yet.</b> No breakout — a buy can only appear if the price crosses Rs '+fmt(d.or_high)+'.</p>';}
   else{note='<p>'+fmt(d.msg)+'</p>';}
