@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cloud tracker — one-shot run inside GitHub Actions every 5 minutes.
 
-Evaluates the full NIFTY 50 with the ML brain, writes a phone-friendly
+Evaluates 75 tracked companies (NIFTY 50 + 25 NIFTY Next 50) with the ML brain, writes a phone-friendly
 page (docs/index.html + docs/status.json), keeps a permanent journal in the
 repo, remembers fired signals in state.json, and grades them after close.
 Stdlib only. Paper analysis — never places orders.
@@ -42,13 +42,19 @@ import brain as brain_mod
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERIFIED = ['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK',
             'BAJAJ-AUTO', 'BAJFINANCE', 'BAJAJFINSV', 'BEL', 'BHARTIARTL',
-            'CIPLA', 'COALINDIA', 'DRREDDY', 'EICHERMOT', 'ETERNAL', 'GRASIM',
-            'HCLTECH', 'HDFCBANK', 'HDFCLIFE', 'HEROMOTOCO', 'HINDALCO',
-            'HINDUNILVR', 'ICICIBANK', 'INDUSINDBK', 'INFY', 'ITC', 'JIOFIN',
-            'JSWSTEEL', 'KOTAKBANK', 'LT', 'M&M', 'MARUTI', 'MAXHEALTH',
-            'NESTLEIND', 'NTPC', 'ONGC', 'POWERGRID', 'RELIANCE', 'SBILIFE',
-            'SBIN', 'SHRIRAMFIN', 'SUNPHARMA', 'TATACONSUM', 'TMPV', 'TCS',
-            'TECHM', 'TITAN', 'TRENT', 'ULTRACEMCO', 'WIPRO']
+            'CIPLA', 'COALINDIA', 'DRREDDY', 'EICHERMOT', 'ETERNAL',
+            'GRASIM', 'HCLTECH', 'HDFCBANK', 'HDFCLIFE', 'HEROMOTOCO',
+            'HINDALCO', 'HINDUNILVR', 'ICICIBANK', 'INDUSINDBK', 'INFY',
+            'ITC', 'JIOFIN', 'JSWSTEEL', 'KOTAKBANK', 'LT',
+            'M&M', 'MARUTI', 'MAXHEALTH', 'NESTLEIND', 'NTPC',
+            'ONGC', 'POWERGRID', 'RELIANCE', 'SBILIFE', 'SBIN',
+            'SHRIRAMFIN', 'SUNPHARMA', 'TATACONSUM', 'TMPV', 'TCS',
+            'TECHM', 'TITAN', 'TRENT', 'ULTRACEMCO', 'WIPRO',
+            'ABB', 'ADANIENSOL', 'ADANIGREEN', 'ADANIPOWER', 'BANKBARODA',
+            'BOSCHLTD', 'CHOLAFIN', 'DIVISLAB', 'DLF', 'DMART',
+            'HAL', 'HINDZINC', 'HYUNDAI', 'IOC', 'MOTHERSON',
+            'PIDILITIND', 'PNB', 'SOLARINDS', 'TATACAP', 'TMCV',
+            'TORNTPHARM', 'TVSMOTOR', 'UNIONBANK', 'VAML', 'VBL']
 BODY_MIN = 50.0
 STATE_PATH = os.path.join(HERE, "state.json")
 DOCS = os.path.join(HERE, "docs")
