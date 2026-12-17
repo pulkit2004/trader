@@ -39,6 +39,22 @@
    "entry_slot": 6,
    "stop": 4244.9,
    "target1": 4318.1
+  },
+  "AXISBANK:2026-12-17": {
+   "symbol": "AXISBANK",
+   "date": "2026-12-17",
+   "entry": 1440.3,
+   "entry_slot": 9,
+   "stop": 1432.95,
+   "target1": 1447.65
+  },
+  "ICICIBANK:2026-12-17": {
+   "symbol": "ICICIBANK",
+   "date": "2026-12-17",
+   "entry": 1644.5,
+   "entry_slot": 9,
+   "stop": 1639.0,
+   "target1": 1650.0
   }
  },
  "graded_dates": [
