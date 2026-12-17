@@ -15,6 +15,22 @@
    "entry_slot": 4,
    "stop": 1276.35,
    "target1": 1291.85
+  },
+  "SBIN:2026-12-17": {
+   "symbol": "SBIN",
+   "date": "2026-12-17",
+   "entry": 1080.4,
+   "entry_slot": 4,
+   "stop": 1075.1,
+   "target1": 1085.7
+  },
+  "TCS:2026-12-17": {
+   "symbol": "TCS",
+   "date": "2026-12-17",
+   "entry": 2556.4,
+   "entry_slot": 5,
+   "stop": 2531.2,
+   "target1": 2581.6
   }
  },
  "graded_dates": [
