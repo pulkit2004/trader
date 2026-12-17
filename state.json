@@ -31,6 +31,14 @@
    "entry_slot": 5,
    "stop": 2531.2,
    "target1": 2581.6
+  },
+  "LTM:2026-12-17": {
+   "symbol": "LTM",
+   "date": "2026-12-17",
+   "entry": 4281.5,
+   "entry_slot": 6,
+   "stop": 4244.9,
+   "target1": 4318.1
   }
  },
  "graded_dates": [
