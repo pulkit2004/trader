@@ -1,5 +1,5 @@
 {
- "updated": "18 Dec 2026, 03:46 PM IST",
+ "updated": "18 Dec 2026, 03:55 PM IST",
  "market_open": false,
  "results": [
   {
@@ -1865,12 +1865,12 @@
    "state": "breakout",
    "entry": 11759.0,
    "body_pct": 70.0,
-   "brain_pct": 49,
+   "brain_pct": 48,
    "stop": 11677.5,
    "target1": 11840.5,
    "target2": 11922.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 70%, brain 49% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 70%, brain 48% (needs 60%)"
   },
   {
    "symbol": "BPCL",
