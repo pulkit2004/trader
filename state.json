@@ -55,6 +55,14 @@
    "entry_slot": 9,
    "stop": 1639.0,
    "target1": 1650.0
+  },
+  "PIDILITIND:2026-12-18": {
+   "symbol": "PIDILITIND",
+   "date": "2026-12-18",
+   "entry": 1600.8,
+   "entry_slot": 6,
+   "stop": 1590.85,
+   "target1": 1610.75
   }
  },
  "graded_dates": [
