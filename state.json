@@ -63,6 +63,14 @@
    "entry_slot": 6,
    "stop": 1590.85,
    "target1": 1610.75
+  },
+  "HDFCAMC:2026-12-21": {
+   "symbol": "HDFCAMC",
+   "date": "2026-12-21",
+   "entry": 2705.7,
+   "entry_slot": 3,
+   "stop": 2692.05,
+   "target1": 2719.35
   }
  },
  "graded_dates": [
