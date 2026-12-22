@@ -79,6 +79,14 @@
    "entry_slot": 7,
    "stop": 1596.7,
    "target1": 1616.7
+  },
+  "BANKINDIA:2026-12-22": {
+   "symbol": "BANKINDIA",
+   "date": "2026-12-22",
+   "entry": 161.9,
+   "entry_slot": 3,
+   "stop": 160.72,
+   "target1": 163.08
   }
  },
  "graded_dates": [
