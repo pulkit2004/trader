@@ -87,6 +87,30 @@
    "entry_slot": 3,
    "stop": 160.72,
    "target1": 163.08
+  },
+  "DMART:2026-12-23": {
+   "symbol": "DMART",
+   "date": "2026-12-23",
+   "entry": 3477.4,
+   "entry_slot": 4,
+   "stop": 3456.05,
+   "target1": 3498.75
+  },
+  "COLPAL:2026-12-23": {
+   "symbol": "COLPAL",
+   "date": "2026-12-23",
+   "entry": 1619.8,
+   "entry_slot": 3,
+   "stop": 1609.25,
+   "target1": 1630.35
+  },
+  "HINDCOPPER:2026-12-23": {
+   "symbol": "HINDCOPPER",
+   "date": "2026-12-23",
+   "entry": 377.6,
+   "entry_slot": 4,
+   "stop": 375.83,
+   "target1": 379.38
   }
  },
  "graded_dates": [
