@@ -111,6 +111,14 @@
    "entry_slot": 4,
    "stop": 375.83,
    "target1": 379.38
+  },
+  "BAJAJFINSV:2026-12-23": {
+   "symbol": "BAJAJFINSV",
+   "date": "2026-12-23",
+   "entry": 1828.2,
+   "entry_slot": 5,
+   "stop": 1818.45,
+   "target1": 1837.95
   }
  },
  "graded_dates": [
