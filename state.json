@@ -119,6 +119,14 @@
    "entry_slot": 5,
    "stop": 1818.45,
    "target1": 1837.95
+  },
+  "JINDALSTEL:2026-12-24": {
+   "symbol": "JINDALSTEL",
+   "date": "2026-12-24",
+   "entry": 1086.8,
+   "entry_slot": 3,
+   "stop": 1079.85,
+   "target1": 1093.75
   }
  },
  "graded_dates": [
