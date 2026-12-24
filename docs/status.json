@@ -1,5 +1,5 @@
 {
- "updated": "24 Dec 2026, 08:55 AM IST",
+ "updated": "24 Dec 2026, 09:07 AM IST",
  "market_open": false,
  "results": [
   {
@@ -1451,12 +1451,12 @@
    "state": "breakout",
    "entry": 8379.5,
    "body_pct": 35.9,
-   "brain_pct": 48,
+   "brain_pct": 47,
    "stop": 8348.75,
    "target1": 8410.25,
    "target2": 8441.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 36%, brain 48% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 36%, brain 47% (needs 60%)"
   },
   {
    "symbol": "ETERNAL",
@@ -1704,12 +1704,12 @@
    "state": "breakout",
    "entry": 1310.3,
    "body_pct": 93.3,
-   "brain_pct": 38,
+   "brain_pct": 39,
    "stop": 1304.55,
    "target1": 1316.05,
    "target2": 1321.8,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 93%, brain 38% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 93%, brain 39% (needs 60%)"
   },
   {
    "symbol": "NTPC",
@@ -2049,12 +2049,12 @@
    "state": "breakout",
    "entry": 528.3,
    "body_pct": 81.4,
-   "brain_pct": 39,
+   "brain_pct": 40,
    "stop": 526.3,
    "target1": 530.3,
    "target2": 532.3,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 81%, brain 39% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 81%, brain 40% (needs 60%)"
   },
   {
    "symbol": "HYUNDAI",
@@ -2371,12 +2371,12 @@
    "state": "breakout",
    "entry": 183.7,
    "body_pct": 82.7,
-   "brain_pct": 35,
+   "brain_pct": 34,
    "stop": 182.4,
    "target1": 184.99,
    "target2": 186.29,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 83%, brain 35% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 83%, brain 34% (needs 60%)"
   },
   {
    "symbol": "GODREJCP",
@@ -2624,12 +2624,12 @@
    "state": "breakout",
    "entry": 452.25,
    "body_pct": 83.9,
-   "brain_pct": 31,
+   "brain_pct": 32,
    "stop": 447.38,
    "target1": 457.12,
    "target2": 462.0,
    "verdict": "SKIP",
-   "msg": "Breakout rejected \u2014 candle body 84%, brain 31% (needs 60%)"
+   "msg": "Breakout rejected \u2014 candle body 84%, brain 32% (needs 60%)"
   },
   {
    "symbol": "GROWW",
