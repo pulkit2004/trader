@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cloud tracker — one-shot run inside GitHub Actions every 5 minutes.
 
-Evaluates 150 tracked companies (NIFTY 50 + NIFTY Next 50 + 50 from NIFTY 200) with the ML brain, writes a phone-friendly
+Evaluates 175 tracked companies (NIFTY 50 + NIFTY Next 50 + 75 from NIFTY 200) with the ML brain, writes a phone-friendly
 page (docs/index.html + docs/status.json), keeps a permanent journal in the
 repo, remembers fired signals in state.json, and grades them after close.
 Stdlib only. Paper analysis — never places orders.
@@ -69,7 +69,12 @@ VERIFIED = ['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK',
             'GLENMARK', 'GODFRYPHLP', 'GODREJPROP', 'HAVELLS', 'HINDCOPPER',
             'HINDPETRO', 'ICICIGI', 'ICICIAMC', 'IDFCFIRSTB', 'INDIANB',
             'INDHOTEL', 'IRCTC', 'IREDA', 'INDUSTOWER', 'NAUKRI',
-            'INDIGO', 'JSWENERGY', 'JUBLFOOD', 'KEI', 'KALYANKJIL']
+            'INDIGO', 'JSWENERGY', 'JUBLFOOD', 'KEI', 'KALYANKJIL',
+            'LTF', 'LGEINDIA', 'LICHSGFIN', 'LAURUSLABS', 'LENSKART',
+            'LICI', 'LODHA', 'LUPIN', 'MRF', 'M&MFIN',
+            'MANKIND', 'MARICO', 'MFSL', 'MEESHO', 'MOTILALOFS',
+            'MPHASIS', 'MCX', 'NHPC', 'NLCINDIA', 'NMDC',
+            'NATIONALUM', 'OBEROIRLTY', 'OIL', 'PAYTM', 'OFSS']
 BODY_MIN = 50.0
 STATE_PATH = os.path.join(HERE, "state.json")
 DOCS = os.path.join(HERE, "docs")
