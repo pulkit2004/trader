@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cloud tracker — one-shot run inside GitHub Actions every 5 minutes.
 
-Evaluates 175 tracked companies (NIFTY 50 + NIFTY Next 50 + 75 from NIFTY 200) with the ML brain, writes a phone-friendly
+Evaluates 200 tracked companies (NIFTY 50 + NIFTY Next 50 + 100 from NIFTY 200) with the ML brain, writes a phone-friendly
 page (docs/index.html + docs/status.json), keeps a permanent journal in the
 repo, remembers fired signals in state.json, and grades them after close.
 Stdlib only. Paper analysis — never places orders.
@@ -74,7 +74,12 @@ VERIFIED = ['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK',
             'LICI', 'LODHA', 'LUPIN', 'MRF', 'M&MFIN',
             'MANKIND', 'MARICO', 'MFSL', 'MEESHO', 'MOTILALOFS',
             'MPHASIS', 'MCX', 'NHPC', 'NLCINDIA', 'NMDC',
-            'NATIONALUM', 'OBEROIRLTY', 'OIL', 'PAYTM', 'OFSS']
+            'NATIONALUM', 'OBEROIRLTY', 'OIL', 'PAYTM', 'OFSS',
+            'POLICYBZR', 'PIIND', 'PAGEIND', 'PATANJALI', 'PERSISTENT',
+            'PHOENIXLTD', 'PREMIERENE', 'PRESTIGE', 'RECLTD', 'RADICO',
+            'RVNL', 'SBICARD', 'SRF', 'SAIL', 'SUPREMEIND',
+            'SUZLON', 'SWIGGY', 'TATACOMM', 'TIINDIA', 'UPL',
+            'UNITDSPR', 'VMM', 'VOLTAS', 'WAAREEENER', 'YESBANK']
 BODY_MIN = 50.0
 STATE_PATH = os.path.join(HERE, "state.json")
 DOCS = os.path.join(HERE, "docs")
