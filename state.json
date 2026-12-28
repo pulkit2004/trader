@@ -127,6 +127,22 @@
    "entry_slot": 3,
    "stop": 1079.85,
    "target1": 1093.75
+  },
+  "GRASIM:2026-12-28": {
+   "symbol": "GRASIM",
+   "date": "2026-12-28",
+   "entry": 3104.6,
+   "entry_slot": 3,
+   "stop": 3091.35,
+   "target1": 3117.85
+  },
+  "BLUESTARCO:2026-12-28": {
+   "symbol": "BLUESTARCO",
+   "date": "2026-12-28",
+   "entry": 1614.9,
+   "entry_slot": 5,
+   "stop": 1606.75,
+   "target1": 1623.05
   }
  },
  "graded_dates": [
