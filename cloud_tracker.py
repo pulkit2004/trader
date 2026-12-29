@@ -310,10 +310,21 @@ def day_chart(points, or_high, or_low, day_high, day_low, w=330, h=120, pad=6):
             'on the chart to see any point</div>%s</div>' % (closes[-1], svg))
 
 
-def evaluate(symbol, state):
+def _fetch_symbol(symbol):
+    """Both Yahoo fetches for one symbol (thread-safe: no shared state).
+    Returns (sessions, day, bars); raises exactly as the sequential
+    evaluate() path did, so error dicts in main() are unchanged."""
     _, sessions = fetch_chart(symbol)
-    dates = sorted(sessions)
     day, bars = fetch_today(symbol)
+    return sessions, day, bars
+
+
+def evaluate(symbol, state, prefetched=None):
+    if prefetched is None:
+        sessions, day, bars = _fetch_symbol(symbol)
+    else:
+        sessions, day, bars = prefetched
+    dates = sorted(sessions)
     out = {"symbol": symbol, "name": NAMES.get(symbol, symbol)}
     # Judge signals on completed candles only; the forming bar may
     # still be shown as current price/chart, never as a trigger.
@@ -361,7 +372,17 @@ def evaluate(symbol, state):
         add_v4_features(feats, cbars, idx, all_bars, slot, fetch_index_today())
     except Exception:
         v4_feature_defaults(feats, slot)
-    bd = brain_mod.brain_decision(feats)
+    # Speed: if a frozen verdict with a stored score already exists,
+    # the recomputed brain decision is discarded below anyway — skip
+    # the 6,022-support-vector scoring. Output is identical.
+    _key0 = "%s:%s" % (symbol, day.isoformat())
+    _frozen0 = (state.get("verdicts") or {}).get(_key0) or \
+        (state.get("fired") or {}).get(_key0)
+    if _frozen0 is not None and "brain_pct" in _frozen0:
+        bd = {"probability": _frozen0["brain_pct"] / 100.0,
+              "take": _frozen0.get("verdict", "BUY") == "BUY"}
+    else:
+        bd = brain_mod.brain_decision(feats)
     stop = or_low + (or_high - or_low) / 2.0
     risk = entry - stop
     out.update({"state": "breakout", "entry": round(entry, 2),
@@ -677,7 +698,7 @@ def live_record(hist):
 
 _PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="120">
+<meta http-equiv="refresh" content="60">
 <title>NSE Day Trader — Live</title>
 <script>try{var t=localStorage.getItem('nt-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
@@ -741,7 +762,7 @@ svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--char
 <div class="hero">
 <div class="titlerow"><h1>NSE Day Trader</h1><button id="themeBtn" type="button">🌙 Dark</button></div>
 <div class="paperbadge">PAPER ONLY — v6 failed the real-money test</div>
-<div class="herosub">__STATUS__<br>Updated: __TS__ · <span id="dataAge"></span> · auto-refresh 2 min</div>
+<div class="herosub">__STATUS__<br>Updated: __TS__ · <span id="dataAge"></span> · auto-refresh 1 min</div>
 <div id="clock">--:--:--</div>
 </div>
 <div class="tabbar"><button type="button" class="tabbtn on" data-tab="today">Today</button><button type="button" class="tabbtn" data-tab="signals">Signals</button><button type="button" class="tabbtn" data-tab="all">All Companies</button><button type="button" class="tabbtn" data-tab="history">History</button></div>
@@ -1209,10 +1230,27 @@ def main():
     mins = n.hour * 60 + n.minute
     market_open = n.weekday() < 5 and OPEN_MIN <= mins < OPEN_MIN + SESSION_BARS * 5
     state = load_state()
+    # Speed: the 400 Yahoo fetches (chart + today per symbol) dominate
+    # the run (~60s+ sequential). Fetch in parallel with bounded
+    # workers, then evaluate sequentially in the original order so
+    # state/journal writes and verdicts are identical to before.
+    fetch_index_today()  # warm the per-run cache before threads start
+    from concurrent.futures import ThreadPoolExecutor
+    fetched = {}
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures = {pool.submit(_fetch_symbol, s): s for s in VERIFIED}
+        for fut, symbol in futures.items():
+            try:
+                fetched[symbol] = fut.result()
+            except Exception as e:
+                fetched[symbol] = e
     results = []
     for symbol in VERIFIED:
         try:
-            results.append(evaluate(symbol, state))
+            pre = fetched[symbol]
+            if isinstance(pre, Exception):
+                raise pre
+            results.append(evaluate(symbol, state, prefetched=pre))
         except Exception as e:
             results.append({"symbol": symbol, "name": NAMES.get(symbol, symbol),
                             "state": "error", "msg": str(e)})
