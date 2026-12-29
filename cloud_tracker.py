@@ -10,7 +10,10 @@ import datetime
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.parse
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -34,10 +37,38 @@ if not os.path.exists(_joined):
                 with open(_p, "rb") as _fh:
                     _out.write(_fh.read())
 
-from server import (http_get, fetch_chart, opening_range, candle_body_pct,
-                    trade_features, add_v4_features, v4_feature_defaults,
+from server import (http_get as _server_http_get, fetch_chart,
+                    opening_range, candle_body_pct, trade_features,
+                    add_v4_features, v4_feature_defaults,
                     IST, OPEN_MIN, SESSION_BARS, OR_BARS, NAMES)
+import server as _server_mod
 import brain as brain_mod
+
+_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+
+
+def http_get(url, timeout=25):
+    """Guarded fetch (Claude speed review): retry HTTP 429 once with
+    backoff. On GitHub Actions the unverified-TLS fallback in
+    server.http_get is disabled — a cert error fails the fetch.
+    Locally (Mac, no GITHUB_ACTIONS env) the fallback stays."""
+    for attempt in (0, 1):
+        try:
+            if os.environ.get("GITHUB_ACTIONS"):
+                req = urllib.request.Request(url, headers={"User-Agent": _UA})
+                with urllib.request.urlopen(req, timeout=timeout) as fh:
+                    return fh.read()
+            return _server_http_get(url, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt == 0:
+                time.sleep(2.0)
+                continue
+            raise
+
+
+# fetch_chart etc. resolve http_get in server's namespace; point them
+# at the guarded version so every Yahoo call gets 429/TLS handling.
+_server_mod.http_get = http_get
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERIFIED = ['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK',
@@ -112,6 +143,9 @@ def save_state(st):
 def journal(ev):
     os.makedirs(JOURNAL_DIR, exist_ok=True)
     ev = dict(ev)
+    # One slim row per breakout: never journal chart markup/points.
+    ev.pop("chart", None)
+    ev.pop("chart_points", None)
     ev["ts"] = now_ist().isoformat(timespec="seconds")
     path = os.path.join(JOURNAL_DIR, "%s.jsonl" % now_ist().date().isoformat())
     with open(path, "a") as fh:
@@ -439,7 +473,7 @@ def evaluate(symbol, state, prefetched=None):
                 state["fired"][key] = rec
                 journal({"type": "BUY_SIGNAL", **rec})
             else:
-                journal({"type": "signal_check", **out})
+                journal({"type": "signal_check", **rec})
     fired = frozen_rec
     # ---- signal detail: alert time, status, too-late, qty/cost ----
     entry_slot = (fired or {}).get("entry_slot", slot)
@@ -874,7 +908,7 @@ function openDetail(sym){
   var verdict=d.verdict||(d.state==='watching'?'WATCHING':'WAITING');
   var cls=verdict==='BUY'?'buy':(verdict==='SKIP'?'skip':'watch');
   var note='';
-  if(verdict==='BUY'){note='<p>Candle closed <b>'+fmt(d.candle_close_time)+'</b> · alert sent <b>'+fmt(d.run_time)+'</b><br>Status: <b>'+fmt(d.signal_status_label)+'</b>'+(d.expired?'<br><b>Expired '+fmt(d.expiry_time)+' — do not chase.</b>':'')+(d.too_late?'<br><b>⚠ Too late — do not chase.</b>':'')+'<br>Entry <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>For Rs 1,000 risk: qty <b>'+fmt(d.qty)+'</b> · position about <b>Rs '+fmt(d.position_rs)+'</b> · estimated cost <b>Rs '+fmt(d.cost_rs)+' ('+fmt(d.cost_r)+'R)</b><br>Brain: <b>'+fmt(d.brain_bar)+'</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
+  if(verdict==='BUY'){note='<p>Candle closed <b>'+fmt(d.candle_close_time)+'</b> · alert sent <b>'+fmt(d.run_time||d.candle_close_time)+'</b><br>Status: <b>'+fmt(d.signal_status_label)+'</b>'+(d.expired?'<br><b>Expired '+fmt(d.expiry_time)+' — do not chase.</b>':'')+(d.too_late?'<br><b>⚠ Too late — do not chase.</b>':'')+'<br>Entry <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>For Rs 1,000 risk: qty <b>'+fmt(d.qty)+'</b> · position about <b>Rs '+fmt(d.position_rs)+'</b> · estimated cost <b>Rs '+fmt(d.cost_rs)+' ('+fmt(d.cost_r)+'R)</b><br>Brain: <b>'+fmt(d.brain_bar)+'</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
   else if(d.state==='breakout'){note='<p><b>Do nothing.</b> '+fmt(d.msg)+'<br>Brain: <b>'+fmt(d.brain_bar)+'</b> · score fixed at '+fmt(d.candle_close_time)+'</p>';}
   else if(d.state==='watching'){var dist=(d.price&&d.or_high)?' ('+((d.or_high/d.price-1)*100).toFixed(2)+'% below)':'';note='<p><b>Do nothing yet.</b> Price Rs '+fmt(d.price)+' · range high Rs '+fmt(d.or_high)+dist+'.</p>';}
   else{note='<p>'+fmt(d.msg)+'</p>';}
@@ -925,6 +959,30 @@ function bindCharts(root){root.querySelectorAll('svg.chart').forEach(function(sv
   svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(err){} ev(e);});
   svg.addEventListener('pointermove',function(e){if(e.buttons>0)ev(e);});
 });}
+function expireCheck(){
+  var now=Date.now()/1000;
+  var b=document.getElementById('actionBanner');
+  if(b&&b.dataset.expiry&&now>parseFloat(b.dataset.expiry)){
+    b.className='action wait'; b.removeAttribute('id');
+    b.innerHTML='⏳ <b>Signal expired — do not chase.</b> The 10-minute window has passed.';
+  }
+  document.querySelectorAll('.card[data-expiry]').forEach(function(c){
+    if(now>parseFloat(c.dataset.expiry)){
+      c.style.animation='none';
+      var bd=c.querySelector('.badge.buy');
+      if(bd&&bd.textContent.indexOf('expired')<0)bd.textContent+=' · expired — do not chase';
+      c.removeAttribute('data-expiry');
+    }
+  });
+}
+expireCheck();setInterval(expireCheck,1000);
+function statusPoll(){
+  fetch('status.json',{cache:'no-store'}).then(function(r){return r.json()})
+  .then(function(j){
+    if(j&&j.updated_epoch&&j.updated_epoch>UPDATED_EPOCH){saveView();location.reload();}
+  }).catch(function(){});
+}
+setInterval(statusPoll,15000);
 window.addEventListener('beforeunload',saveView);
 try{
   var v=JSON.parse(sessionStorage.getItem('nt-view')||'null');
@@ -941,6 +999,11 @@ try{
 
 
 def _brain_bar(r):
+    # A BUY only fires when the brain passed at firing time. Legacy
+    # pre-freeze BUYs have no stored score, so the recomputed brain_pct
+    # can drift below 60 later in the day — never contradict the verdict.
+    if r.get("verdict") == "BUY":
+        return "passed the bar"
     return "passed the bar" if (r.get("brain_pct") or 0) >= 60 else "below the bar"
 
 
@@ -1003,13 +1066,15 @@ def _card(r):
         vattr = "WAITING"
     glow = (' style="animation:pulse 1.8s infinite"'
             if r.get("verdict") == "BUY" and r.get("actionable") else "")
-    return ('<div class="card" data-sym="%s" data-verdict="%s"%s>%s'
+    exp_attr = (' data-expiry="%d"' % r["expiry_epoch"]
+                if r.get("verdict") == "BUY" and r.get("expiry_epoch") else "")
+    return ('<div class="card" data-sym="%s" data-verdict="%s"%s%s>%s'
             '<button type="button" class="fullbtn" data-open="%s">'
             'Chart &amp; details →</button></div>'
-            % (sym, vattr, glow, body, sym))
+            % (sym, vattr, exp_attr, glow, body, sym))
 
 
-def render(results, market_open, nifty=None):
+def render(results, market_open, nifty=None, failures=0):
     ts = now_ist().strftime("%d %b %Y, %I:%M %p IST")
     prio = {"BUY": 0, "watching": 1, "waiting": 2}
     results = sorted(results, key=lambda r: prio.get(
@@ -1134,7 +1199,8 @@ def render(results, market_open, nifty=None):
             "<br>BUY <b>%s</b> · candle closed %s · alert %s · now Rs %s · "
             "entry Rs %s · stop Rs %s · targets Rs %s / %s · %s%s%s"
             % (r["symbol"], r.get("candle_close_time", "—"),
-               r.get("run_time") or "—", r.get("price", "—"),
+               r.get("run_time") or r.get("candle_close_time", "—"),
+               r.get("price", "—"),
                r.get("entry", "—"), r.get("stop", "—"),
                r.get("target1", "—"), r.get("target2", "—"),
                r.get("signal_status_label", "Open"),
@@ -1144,10 +1210,12 @@ def render(results, market_open, nifty=None):
             for r in rows)
 
     if fresh:
-        action = ('<div class="action go">✅ ACTION NOW (paper signal):%s<br>'
+        _exp = min(r["expiry_epoch"] for r in fresh)
+        action = ('<div class="action go" id="actionBanner" data-expiry="%d">'
+                  '✅ ACTION NOW (paper signal):%s<br>'
                   '<b>Sell half at Target 1, keep the rest for Target 2. '
                   'Sell everything left by 3:15 PM — no overnight holding.</b></div>'
-                  % buy_lines(fresh))
+                  % (_exp, buy_lines(fresh)))
         rest = [r for r in buys if r not in fresh]
         if rest:
             action += ('<div class="action wait">Other signals today — '
@@ -1192,13 +1260,18 @@ def render(results, market_open, nifty=None):
                           '10 minutes ago. Do not act until it '
                           'refreshes.</div>')
     action = stale_html + '<div id="staleWarn"></div>' + action
+    fail_txt = ""
+    if failures:
+        fail_txt = " · ⚠ %d of %d symbols failed to load" % (failures, len(results))
+        if failures > 0.05 * len(results):
+            fail_txt += " — data incomplete, do not trust signals"
     status = ('<span class="pill %s">● %s</span> %s · %d companies'
               % ("open" if effective_open else "closed",
                  "OPEN" if effective_open else "CLOSED",
                  "Live tracking" if effective_open else
                  ("Holiday / no session — last session %s" % data_date
                   if holiday else "Showing the last session"),
-                 len(results)))
+                 len(results)) + fail_txt)
     html = _PAGE
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
             .replace("__ACTION__", action)
@@ -1221,7 +1294,7 @@ def render(results, market_open, nifty=None):
                    "effective_open": effective_open, "holiday": holiday,
                    "data_date": data_date, "paper_only": True,
                    "updated_epoch": int(now_ist().timestamp()),
-                   "live_record": rec,
+                   "live_record": rec, "failed_symbols": failures,
                    "results": results}, fh, indent=1)
 
 
@@ -1237,7 +1310,7 @@ def main():
     fetch_index_today()  # warm the per-run cache before threads start
     from concurrent.futures import ThreadPoolExecutor
     fetched = {}
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {pool.submit(_fetch_symbol, s): s for s in VERIFIED}
         for fut, symbol in futures.items():
             try:
@@ -1254,10 +1327,19 @@ def main():
         except Exception as e:
             results.append({"symbol": symbol, "name": NAMES.get(symbol, symbol),
                             "state": "error", "msg": str(e)})
+    failures = sum(1 for r in results if r.get("state") == "error")
+    if failures:
+        print("WARNING: %d of %d symbols failed to load%s"
+              % (failures, len(results),
+                 " (>5%% — data incomplete)" if failures > 0.05 * len(results) else ""))
+    newest = max((r.get("last_completed_time") for r in results
+                  if r.get("last_completed_time")), default=None)
+    print("newest completed candle:", newest, "run at",
+          n.strftime("%H:%M:%S IST"))
     if n.weekday() < 5 and mins >= OPEN_MIN + SESSION_BARS * 5:
         grade(state)
     save_state(state)
-    render(results, market_open)  # NIFTY tile removed (B1); no fetch needed
+    render(results, market_open, failures=failures)
     print("done:", [(r["symbol"], r.get("state"), r.get("verdict")) for r in results])
 
 
