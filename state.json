@@ -1843,6 +1843,38 @@
    "brain_pct": 44,
    "body_pct": 95.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "POLYCAB:2026-12-29": {
+   "symbol": "POLYCAB",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "11:05 AM",
+   "alert_time": "11:05 AM",
+   "run_time": "11:15 AM",
+   "alert_epoch": 1798523132,
+   "entry": 7118.5,
+   "entry_slot": 21,
+   "stop": 7095.25,
+   "target1": 7141.75,
+   "brain_pct": 39,
+   "body_pct": 73.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ZYDUSLIFE:2026-12-29": {
+   "symbol": "ZYDUSLIFE",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "11:15 AM",
+   "alert_time": "11:15 AM",
+   "run_time": "11:15 AM",
+   "alert_epoch": 1798523134,
+   "entry": 1305.5,
+   "entry_slot": 23,
+   "stop": 1298.1,
+   "target1": 1312.9,
+   "brain_pct": 35,
+   "body_pct": 77.4,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
