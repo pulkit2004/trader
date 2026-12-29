@@ -806,7 +806,7 @@ __ACTION__
 <h2 class="sechead">Open paper trades</h2>
 __CARDS__
 __RECORD__
-<div class="foot">__BRAINLABEL__ This page never places orders.</div>
+<div class="foot">__BRAINLABEL__ This page never places orders. <a href="ipo.html">IPO screen</a></div>
 </section>
 <section id="tab-signals" style="display:none">
 <h2 class="sechead">Today's breakouts</h2>
