@@ -81,6 +81,9 @@ VERIFIED = ['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK',
             'SUZLON', 'SWIGGY', 'TATACOMM', 'TIINDIA', 'UPL',
             'UNITDSPR', 'VMM', 'VOLTAS', 'WAAREEENER', 'YESBANK']
 BODY_MIN = 50.0
+RISK_RS = 1000.0          # paper risk per signal, for qty/cost display
+SLIP_BPS = 3.0            # assumed slippage per leg, basis points
+FLAT_SLOT = 72            # 15:15 IST = slot starting 15:15; flat by then
 STATE_PATH = os.path.join(HERE, "state.json")
 DOCS = os.path.join(HERE, "docs")
 JOURNAL_DIR = os.path.join(HERE, "journal")
@@ -93,7 +96,10 @@ def now_ist():
 def load_state():
     if os.path.exists(STATE_PATH):
         with open(STATE_PATH) as fh:
-            return json.load(fh)
+            st = json.load(fh)
+        st.setdefault("fired", {})
+        st.setdefault("graded_dates", [])
+        return st
     return {"fired": {}, "graded_dates": []}
 
 
@@ -179,6 +185,90 @@ def slot_time(slot):
     return "%d:%02d %s" % (hh % 12 or 12, mm, "AM" if hh < 12 else "PM")
 
 
+def completed_bars(bars, day):
+    """Only completed 5-min candles may judge a signal. The bar for the
+    current 5-minute slot is still forming, so drop it (and anything
+    later) when `day` is today. Past sessions are fully completed."""
+    n = now_ist()
+    if day != n.date():
+        return bars
+    cur_slot = (n.hour * 60 + n.minute - OPEN_MIN) // 5
+    return [b for b in bars if b["slot"] < cur_slot]
+
+
+def cost_estimate(entry, stop):
+    """Qty / position value / estimated round-trip cost for Rs 1,000
+    paper risk. Discount broker Rs 20/order cap (0.03%), STT 0.025% on
+    sells, exchange ~0.00297% both sides, stamp 0.003% on buy, GST 18%
+    on brokerage+exchange, slippage SLIP_BPS per leg. Partial exit =
+    1 buy + 2 sells. Same model as the Dec rupee exam."""
+    risk_ps = entry - stop
+    if risk_ps <= 0 or entry <= 0:
+        return None
+    qty = max(1, int(RISK_RS // risk_ps))
+    value = qty * entry
+    brok = min(20, 0.0003 * value) + 2 * min(20, 0.0003 * value / 2)
+    exch = 0.0000297 * 2 * value
+    gst = 0.18 * (brok + exch)
+    stt = 0.00025 * value
+    stamp = 0.00003 * value
+    slip = SLIP_BPS / 10000.0 * 2 * value
+    cost = brok + exch + gst + stt + stamp + slip
+    return {"qty": qty, "position_rs": round(value),
+            "cost_rs": round(cost), "cost_r": round(cost / RISK_RS, 3)}
+
+
+def signal_status(bars, entry_slot, entry, stop, target1, target2):
+    """Walk completed bars after the entry candle, stop-first within a
+    bar (conservative). Returns open / target1 / target2 / stopped /
+    time_exit. Partial exit: half booked at Target 1."""
+    hit1 = False
+    last_slot = entry_slot
+    for b in bars:
+        if b["slot"] <= entry_slot:
+            continue
+        last_slot = b["slot"]
+        if not hit1:
+            if b["l"] <= stop:
+                return "stopped"
+            if b["h"] >= target1:
+                hit1 = True
+        else:
+            if b["l"] <= stop:
+                return "target1_then_stopped"
+            if b["h"] >= target2:
+                return "target2"
+    if last_slot >= FLAT_SLOT - 1:
+        return "time_exit"
+    return "target1" if hit1 else "open"
+
+
+STATUS_LABEL = {"open": "Open", "target1": "Target 1 hit — half booked, rest running",
+                "target2": "Target 2 hit — closed",
+                "target1_then_stopped": "Target 1 hit, then stopped — closed",
+                "stopped": "Stopped out — closed",
+                "time_exit": "Time exit (3:15 PM) — closed"}
+
+
+def brain_label():
+    """Paper-only honesty line, figures read from brain_metrics.json."""
+    ver, hit, exp = "v6", None, None
+    try:
+        with open(os.path.join(HERE, "brain_metrics.json")) as fh:
+            m = json.load(fh)
+        ver = m.get("version", ver)
+        hit = (m.get("folds") or {}).get("hit")
+        exp = (m.get("folds") or {}).get("exp")
+    except Exception:
+        pass
+    exam = ""
+    if hit is not None and exp is not None:
+        exam = (" Brain %s exam: %.1f%% hit, %+.3fR gross per trade "
+                "(before costs)." % (ver, hit, exp))
+    return ("Paper only — not proven after costs. Do not use real money "
+            "on this yet.%s Skipping is a valid result." % exam)
+
+
 def day_chart(points, or_high, or_low, day_high, day_low, w=330, h=120, pad=6):
     """Interactive inline SVG: the day's 5-minute price path with
     opening-range lines and a draggable dot (touch/drag shows the value)."""
@@ -224,15 +314,24 @@ def evaluate(symbol, state):
     dates = sorted(sessions)
     day, bars = fetch_today(symbol)
     out = {"symbol": symbol, "name": NAMES.get(symbol, symbol)}
-    if day is None or len(bars) <= OR_BARS:
-        out.update({"state": "waiting", "msg": "Not enough bars yet today"})
+    # Judge signals on completed candles only; the forming bar may
+    # still be shown as current price/chart, never as a trigger.
+    cbars = completed_bars(bars, day) if day is not None else []
+    if day is None or len(cbars) <= OR_BARS:
+        out.update({"state": "waiting", "msg": "Not enough completed bars yet today"})
+        if day is not None:
+            out.update({"date": day.isoformat(),
+                        "price": round(bars[-1]["c"], 2) if bars else None,
+                        "bars_seen": len(bars), "completed_bars": len(cbars)})
         return out
     hist = [d for d in dates if d < day]
-    all_bars = [sessions[d] for d in hist] + [bars]
+    all_bars = [sessions[d] for d in hist] + [cbars]
     idx = len(all_bars) - 1
-    or_low, or_high = opening_range(bars)
+    or_low, or_high = opening_range(cbars)
     out.update({"date": day.isoformat(), "price": round(bars[-1]["c"], 2),
-                "or_high": round(or_high, 2), "bars_seen": len(bars)})
+                "or_high": round(or_high, 2), "bars_seen": len(bars),
+                "completed_bars": len(cbars),
+                "last_completed_time": slot_time(cbars[-1]["slot"] + 1)})
     out["or_low"] = round(or_low, 2)
     out["day_open"] = round(bars[0]["o"], 2)
     out["day_high"] = round(max(b["h"] for b in bars), 2)
@@ -243,21 +342,21 @@ def evaluate(symbol, state):
         prev_close = sessions[hist[-1]][-1]["c"]
         if prev_close:
             out["chg_pct"] = round((bars[-1]["c"] / prev_close - 1) * 100, 2)
-    slot = entry = None
-    for s in range(OR_BARS, len(bars)):
-        if bars[s]["c"] > or_high:
-            slot, entry = s, bars[s]["c"]
+    slot = entry = breakout_bar = None
+    for s in range(OR_BARS, len(cbars)):
+        if cbars[s]["c"] > or_high:
+            slot, entry, breakout_bar = cbars[s]["slot"], cbars[s]["c"], cbars[s]
             break
     if entry is None:
         out.update({"state": "watching", "msg": "Inside opening range — no breakout yet"})
         return out
-    body = candle_body_pct(bars[slot])
-    feats = trade_features(bars, idx, all_bars, slot, entry)
+    body = candle_body_pct(breakout_bar)
+    feats = trade_features(cbars, idx, all_bars, slot, entry)
     feats["nifty_align"] = 0.0
     feats["vix_prev"] = 13.0
     feats["dow"] = float(day.weekday())
     try:
-        add_v4_features(feats, bars, idx, all_bars, slot, fetch_index_today())
+        add_v4_features(feats, cbars, idx, all_bars, slot, fetch_index_today())
     except Exception:
         v4_feature_defaults(feats, slot)
     bd = brain_mod.brain_decision(feats)
@@ -269,13 +368,30 @@ def evaluate(symbol, state):
                 "target2": round(entry + 2 * risk, 2)})
     key = "%s:%s" % (symbol, day.isoformat())
     live = (day == now_ist().date())
-    if body >= BODY_MIN and bd["take"]:
+    fired = state["fired"].get(key)
+    if fired is not None:
+        # Freeze: a BUY already fired today for this symbol. The brain
+        # score is recomputed every run and can drift below 60 later
+        # (BLUESTARCO 28 Dec: fired >=60, displayed 59% as SKIP).
+        # Display the score/verdict/levels as fired, all day.
         out["verdict"] = "BUY"
-        if live and key not in state["fired"]:
+        out.pop("msg", None)
+        for field in ("entry", "stop", "target1", "brain_pct", "body_pct"):
+            if field in fired:
+                out[field] = fired[field]
+        if "target1" in fired and "entry" in fired:
+            out["target2"] = round(fired["entry"] + 2 * (fired["target1"] - fired["entry"]), 2)
+        out["frozen"] = True
+    elif body >= BODY_MIN and bd["take"]:
+        out["verdict"] = "BUY"
+        if live:
             state["fired"][key] = {"symbol": symbol, "date": day.isoformat(),
+                                    "alert_time": slot_time(slot + 1),
                                     "entry": round(entry, 2), "entry_slot": slot,
                                     "stop": round(stop, 2),
-                                    "target1": round(entry + risk, 2)}
+                                    "target1": round(entry + risk, 2),
+                                    "brain_pct": out["brain_pct"],
+                                    "body_pct": out["body_pct"]}
             journal({"type": "BUY_SIGNAL", **state["fired"][key]})
     else:
         out["verdict"] = "SKIP"
@@ -283,6 +399,24 @@ def evaluate(symbol, state):
             body, out["brain_pct"])
         if live:
             journal({"type": "signal_check", **out})
+    # ---- signal detail: alert time, status, too-late, qty/cost ----
+    entry_slot = (fired or {}).get("entry_slot", slot)
+    out["alert_time"] = (fired or {}).get("alert_time") or slot_time(entry_slot + 1)
+    out["entry_slot"] = entry_slot
+    risk_ps = out["entry"] - out["stop"]
+    out["risk_rs_per_share"] = round(risk_ps, 2)
+    est = cost_estimate(out["entry"], out["stop"])
+    if est:
+        out.update(est)
+    if out.get("verdict") == "BUY":
+        st = signal_status(cbars, entry_slot, out["entry"], out["stop"],
+                           out["target1"], out["target2"])
+        out["signal_status"] = st
+        out["signal_status_label"] = STATUS_LABEL[st]
+        # Too late: price already ran >0.25R past entry while still open.
+        out["too_late"] = bool(st == "open" and risk_ps > 0
+                               and out["price"] > out["entry"] + 0.25 * risk_ps)
+        out["actionable"] = bool(live and st == "open" and not out["too_late"])
     return out
 
 
@@ -336,13 +470,17 @@ def fetch_nifty():
 
 
 def history_data():
-    """Per-day BUY counts + graded outcomes from the repo journal."""
+    """Per-day BUY counts, graded outcomes and estimated NET R from the
+    repo journal. Gross R from the old grading: target (Target 1 first)
+    = +1R (conservative — partial-exit second half not in journal),
+    stop = -1R, neither = 0R (unknown, counted flat). Net subtracts
+    the per-trade cost estimate in R for Rs 1,000 risk."""
     rows = []
     if os.path.isdir(JOURNAL_DIR):
         for fn in sorted(os.listdir(JOURNAL_DIR), reverse=True):
             if not fn.endswith(".jsonl"):
                 continue
-            buys = 0
+            signals = {}
             outcomes = {"target": 0, "stop": 0, "neither": 0}
             try:
                 with open(os.path.join(JOURNAL_DIR, fn)) as fh:
@@ -352,14 +490,26 @@ def history_data():
                         except Exception:
                             continue
                         if ev.get("type") == "BUY_SIGNAL":
-                            buys += 1
+                            signals[ev.get("symbol")] = ev
                         elif ev.get("type") == "signal_outcome":
                             o = ev.get("outcome")
                             if o in outcomes:
                                 outcomes[o] += 1
+                            if ev.get("symbol") in signals:
+                                signals[ev["symbol"]]["outcome"] = o
             except Exception:
                 continue
-            rows.append((fn[:-6], buys, outcomes))
+            trades = []
+            for sym, ev in signals.items():
+                gross = {"target": 1.0, "stop": -1.0, "neither": 0.0}.get(
+                    ev.get("outcome"))
+                est = cost_estimate(ev.get("entry") or 0, ev.get("stop") or 0)
+                cost_r = est["cost_r"] if est else None
+                net = (round(gross - cost_r, 3)
+                       if gross is not None and cost_r is not None else None)
+                trades.append({"symbol": sym, "outcome": ev.get("outcome"),
+                               "gross_r": gross, "cost_r": cost_r, "net_r": net})
+            rows.append((fn[:-6], len(signals), outcomes, trades))
     return rows[:7]
 
 
@@ -436,8 +586,22 @@ def render(results, market_open, nifty=None):
     # ---- History from the journal ----
     hist = history_data()
     if hist:
-        hrows = ""
-        for date_s, buys_n, oc in hist:
+        # Running net-R total in chronological order over shown days.
+        running = {}
+        total_net = 0.0
+        total_trades = 0
+        for date_s, buys_n, oc, trades in reversed(hist):
+            day_net = sum(t["net_r"] for t in trades if t["net_r"] is not None)
+            day_n = sum(1 for t in trades if t["net_r"] is not None)
+            total_net += day_net
+            total_trades += day_n
+            running[date_s] = (day_net, day_n, total_net, total_trades)
+        hrows = ('<div class="sched"><b>Net R (after estimated costs):</b> '
+                 '%+.2fR over %d graded trade%s shown. Target = +1R gross '
+                 '(second half not counted), stop = −1R, neither = 0R; '
+                 'cost estimate subtracted per trade. Paper only.</div>'
+                 % (total_net, total_trades, "" if total_trades == 1 else "s"))
+        for date_s, buys_n, oc, trades in hist:
             try:
                 dlabel = datetime.datetime.strptime(
                     date_s, "%Y-%m-%d").strftime("%a %d %b %Y")
@@ -448,9 +612,21 @@ def render(results, market_open, nifty=None):
                          % (oc["target"], oc["stop"], oc["neither"]))
             else:
                 oline = "not graded yet"
+            day_net, day_n, run_net, run_n = running[date_s]
+            netline = ("net %+.2fR (%d trades) · running total %+.2fR"
+                       % (day_net, day_n, run_net)) if day_n else "net R pending"
+            tlines = "".join(
+                "<br>%s: %s · gross %sR − cost %sR = <b>net %sR</b>"
+                % (t["symbol"], t["outcome"] or "pending",
+                   "%+.2f" % t["gross_r"] if t["gross_r"] is not None else "—",
+                   "%.3f" % t["cost_r"] if t["cost_r"] is not None else "—",
+                   "%+.2f" % t["net_r"] if t["net_r"] is not None else "—")
+                for t in trades)
             hrows += ('<div class="hrow"><b>%s</b><span>%d BUY signal%s</span>'
-                      '<span class="muted">%s</span></div>'
-                      % (dlabel, buys_n, "" if buys_n == 1 else "s", oline))
+                      '<span class="muted">%s</span><span>%s</span>'
+                      '<span class="muted" style="flex-basis:100%%">%s</span></div>'
+                      % (dlabel, buys_n, "" if buys_n == 1 else "s", oline,
+                         netline, tlines.lstrip("<br>") if tlines else "no trades"))
         history_html = hrows
     else:
         history_html = ('<div class="sched">No graded days yet — grading '
@@ -460,7 +636,13 @@ def render(results, market_open, nifty=None):
         detail[r["symbol"]] = {k: r.get(k) for k in (
             "name", "price", "chg_pct", "date", "state", "verdict", "brain_pct",
             "body_pct", "entry", "stop", "target1", "target2", "or_high",
-            "or_low", "day_open", "day_high", "day_low", "bars_seen", "msg")}
+            "or_low", "day_open", "day_high", "day_low", "bars_seen", "msg",
+            "alert_time", "signal_status_label", "too_late", "qty",
+            "position_rs", "cost_rs", "cost_r", "completed_bars",
+            "last_completed_time")}
+        # Chart HTML travels with detail data so All Companies can open
+        # a full view without rendering 200 cards on the Today tab.
+        detail[r["symbol"]]["chart"] = r.get("chart") or ""
     cdata = json.dumps(detail)
     opts = "".join('<option value="%s">%s — %s</option>'
                    % (r["symbol"], r["symbol"], r["name"]) for r in
@@ -484,10 +666,21 @@ def render(results, market_open, nifty=None):
                           r["brain_pct"]))
         if r.get("verdict") == "BUY":
             badge = '<div class="badge buy">BUY</div>'
-            extra = ("<p>Buy near <b>Rs %s</b> · Stop <b>Rs %s</b> · Targets <b>Rs %s / %s</b><br>"
+            late = ('<br><b>⚠ Too late — price already ran past entry. '
+                    'Do not chase.</b>' if r.get("too_late") else "")
+            extra = ("<p>Paper signal · Alert <b>%s</b> · Current price <b>Rs %s</b><br>"
+                     "Status: <b>%s</b>%s<br>"
+                     "Buy near <b>Rs %s</b> · Stop <b>Rs %s</b> · Targets <b>Rs %s / %s</b><br>"
+                     "For Rs 1,000 risk: qty <b>%s</b> · position about <b>Rs %s</b> · "
+                     "estimated cost <b>Rs %s (%.3fR)</b><br>"
                      "Sell <b>half at Target 1</b>, keep the rest for <b>Target 2</b>. "
                      "Sell everything left by 3:15 PM</p>"
-                     % (r["entry"], r["stop"], r["target1"], r["target2"]))
+                     % (r.get("alert_time", "—"), r.get("price", "—"),
+                        r.get("signal_status_label", "Open"), late,
+                        r["entry"], r["stop"], r["target1"], r["target2"],
+                        r.get("qty", "—"),
+                        format(r["position_rs"], ",") if r.get("position_rs") else "—",
+                        r.get("cost_rs", "—"), r.get("cost_r") or 0))
         elif r.get("state") == "breakout":
             badge = '<div class="badge skip">SKIP</div>'
             extra = "<p><b>Do nothing.</b> %s</p>" % r.get("msg", "")
@@ -498,7 +691,8 @@ def render(results, market_open, nifty=None):
         else:
             badge = '<div class="badge watch">WAITING</div>'
             extra = "<p>%s</p>" % r.get("msg", "")
-        glow = ' style="animation:pulse 1.8s infinite"' if r.get("verdict") == "BUY" else ""
+        glow = (' style="animation:pulse 1.8s infinite"'
+                if r.get("verdict") == "BUY" and r.get("actionable") else "")
         det = ""
         if r.get("chart"):
             rows = ("Open Rs %s · High Rs %s · Low Rs %s<br>Opening range: Rs %s – %s"
@@ -524,31 +718,69 @@ def render(results, market_open, nifty=None):
                   % (r["symbol"], vattr, glow, r["symbol"], r["name"],
                      r["symbol"], r.get("price", "—"), chg, r.get("date", ""),
                      badge, confbar, extra, det))
-        cards += card_html
+        # Today tab = signals/open trades only (breakouts). The full
+        # ~200-company list lives in All Companies.
         if r.get("state") == "breakout":
+            cards += card_html
             sig_cards += card_html
+    if not cards:
+        cards = ('<div class="sched">No signals yet today — no breakout so '
+                 'far. All companies are in the All Companies tab.</div>')
     if sig_cards:
         signals_html = sig_cards
     else:
         signals_html = ('<div class="sched">No breakouts yet — signals appear '
                         'here once a price crosses its opening range.</div>')
     # ---- plain-language action banner: what to do, and when ----
+    # ACTION NOW only when the market is open AND a signal is fresh
+    # (still open, price not run >0.25R past entry). After close the
+    # same signals read "Signal closed", never ACTION NOW.
     buys = [r for r in results if r.get("verdict") == "BUY"]
     n = now_ist()
     mins = n.hour * 60 + n.minute
-    if buys:
-        lines = "".join(
-            "<br>BUY <b>%s</b> near Rs %s · Stop Rs %s · Targets Rs %s / %s"
-            % (r["symbol"], r.get("entry", "—"), r.get("stop", "—"),
-               r.get("target1", "—"), r.get("target2", "—")) for r in buys)
-        action = ('<div class="action go">✅ ACTION NOW:%s<br>'
+    data_dates = [r["date"] for r in results if r.get("date")]
+    data_date = max(data_dates) if data_dates else None
+    today_s = n.date().isoformat()
+    # Weekday, past open, but latest session is not today = holiday /
+    # no session (or feed failure) — say closed, show last session.
+    holiday = bool(n.weekday() < 5 and mins >= OPEN_MIN
+                   and data_date and data_date < today_s)
+    effective_open = bool(market_open and data_date == today_s)
+    fresh = [r for r in buys if r.get("actionable")] if effective_open else []
+    def buy_lines(rows):
+        return "".join(
+            "<br>BUY <b>%s</b> · alert %s · now Rs %s · entry Rs %s · "
+            "Stop Rs %s · Targets Rs %s / %s · %s%s"
+            % (r["symbol"], r.get("alert_time", "—"), r.get("price", "—"),
+               r.get("entry", "—"), r.get("stop", "—"),
+               r.get("target1", "—"), r.get("target2", "—"),
+               r.get("signal_status_label", "Open"),
+               " · ⚠ Too late" if r.get("too_late") else "")
+            for r in rows)
+    if fresh:
+        action = ('<div class="action go">✅ ACTION NOW (paper signal):%s<br>'
                   '<b>Sell half at Target 1, keep the rest for Target 2. '
-                  'Sell everything left by 3:15 PM — no overnight holding.</b></div>' % lines)
-    elif market_open:
+                  'Sell everything left by 3:15 PM — no overnight holding.</b></div>'
+                  % buy_lines(fresh))
+        rest = [r for r in buys if r not in fresh]
+        if rest:
+            action += ('<div class="action wait">Other signals today — '
+                       'do not chase:%s</div>' % buy_lines(rest))
+    elif effective_open and buys:
+        action = ('<div class="action wait">⏳ <b>No fresh buy right now — '
+                  'do not chase.</b> Signals today:%s</div>' % buy_lines(buys))
+    elif effective_open:
         action = ('<div class="action wait">⏳ <b>No buy right now — do nothing.</b> '
-                  'Verdicts refresh every 5 minutes. A BUY appears only when a breakout '
-                  'clears the brain\'s 60% bar.</div>')
-    elif n.weekday() < 5 and mins < OPEN_MIN:
+                  'Verdicts refresh every 5 minutes on completed candles. A BUY '
+                  'appears only when a breakout clears the brain\'s 60% bar.</div>')
+    elif holiday:
+        action = ('<div class="action wait">🌙 <b>Market closed today — holiday / '
+                  'no session.</b> Showing the last session (%s). Nothing to do.</div>'
+                  % data_date)
+        if buys:
+            action += ('<div class="action wait"><b>Signal closed</b> (last '
+                       'session):%s</div>' % buy_lines(buys))
+    elif n.weekday() < 5 and mins < OPEN_MIN and data_date == today_s:
         action = ('<div class="action wait">⏳ <b>Do nothing now.</b> Market opens 9:15 AM today — '
                   'first verdicts come at 9:30 AM, after the opening range forms.</div>')
     else:
@@ -558,13 +790,31 @@ def render(results, market_open, nifty=None):
         action = ('<div class="action wait">🌙 <b>Market closed — nothing to do.</b> '
                   'Next session: %s, 9:15 AM. Open this page at 9:30 AM for the first verdicts.</div>'
                   % d.strftime("%A %d %b"))
+        if buys:
+            action += ('<div class="action wait"><b>Signal closed</b> — today\'s '
+                       'signals, for the record only:%s</div>' % buy_lines(buys))
+    # Stale-data warning (server-side; JS re-checks page age live).
+    stale_html = ""
+    if effective_open:
+        last_times = [r["last_completed_time"] for r in results
+                      if r.get("last_completed_time")]
+        # Completed-bar end should be within ~10 min of now in hours.
+        done_mins = [r.get("completed_bars", 0) * 5 + OPEN_MIN for r in results]
+        if done_mins and mins - max(done_mins) > 10:
+            stale_html = ('<div class="action wait">⚠ <b>Data may be stale</b> — '
+                          'last completed candle ended %s, over 10 minutes ago. '
+                          'Do not act until it refreshes.</div>'
+                          % (last_times[0] if last_times else "—"))
+    action = stale_html + '<div id="staleWarn"></div>' + action
     schedule = ('<div class="sched"><b>Your day:</b> 9:15 market opens (nothing to do) · '
                 '9:30 first verdicts · 9:30–3:00 act only on a green BUY card · '
                 '3:15 sell everything · 3:30 day closes and gets graded</div>')
-    status = ('<span class="pill %s">● %s</span> %s · %d companies tracked'
-              % ("open" if market_open else "closed",
-                 "OPEN" if market_open else "CLOSED",
-                 "Live tracking" if market_open else "Showing the last session",
+    status = ('<span class="pill %s">● %s</span> %s · %d companies tracked · Paper only'
+              % ("open" if effective_open else "closed",
+                 "OPEN" if effective_open else "CLOSED",
+                 "Live tracking" if effective_open else
+                 ("Holiday / no session — last session %s" % data_date if holiday
+                  else "Showing the last session"),
                  len(results)))
     html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -668,8 +918,7 @@ __STATS__
 __CONTROLS__
 <div id="nocards" class="sched" style="display:none">No company matches this filter.</div>
 __CARDS__
-<div class="foot">Paper analysis only — this page never places orders.
-Brain v2: picks hit target 54.6% in honest walk-forward tests. Skipping is a valid result.</div>
+<div class="foot">__BRAINLABEL__ This page never places orders.</div>
 </section>
 <section id="tab-signals" style="display:none">
 <h2 class="sechead">Today's breakouts</h2>
@@ -694,7 +943,28 @@ __HISTORY__
 </div></div>
 <script type="application/json" id="cdata">__CDATA__</script>
 <script>
+// Refresh strategy: the page is server-rendered (cards/charts), so a
+// fetch(status.json) update would need a second full renderer in JS.
+// Instead the 2-minute reload preserves tab/filter/picker/detail/scroll
+// in sessionStorage, so the refresh no longer resets the view.
+var UPDATED_EPOCH=__UPDATED_EPOCH__;
+function saveView(){
+  try{sessionStorage.setItem('nt-view',JSON.stringify({
+    tab:(document.querySelector('.tabbtn.on')||{}).dataset?document.querySelector('.tabbtn.on').dataset.tab:'today',
+    chip:chipF,picker:document.getElementById('picker').value,
+    detail:detailSym,scroll:window.scrollY}))}catch(e){}
+}
+function staleCheck(){
+  var el=document.getElementById('staleWarn'); if(!el)return;
+  var ageMin=(Date.now()/1000-UPDATED_EPOCH)/60;
+  var ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  var mins=ist.getHours()*60+ist.getMinutes();
+  var inHours=ist.getDay()>=1&&ist.getDay()<=5&&mins>=555&&mins<930;
+  el.innerHTML=(inHours&&ageMin>10)?'<div class="action wait">⚠ <b>Data is over 10 minutes old</b> ('+Math.round(ageMin)+' min). Do not act until it refreshes.</div>':'';
+}
+staleCheck();setInterval(staleCheck,30000);
 var chipF='ALL';
+var detailSym=null;
 function applyFilter(){
   var sym=document.getElementById('picker').value, shown=0;
   document.querySelectorAll('#tab-today .card').forEach(function(c){
@@ -710,7 +980,7 @@ document.getElementById('picker').addEventListener('change',function(){
 document.querySelectorAll('.chip').forEach(function(ch){
   ch.addEventListener('click',function(){
     document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
-    ch.classList.add('on'); chipF=ch.dataset.f; applyFilter();
+    ch.classList.add('on'); chipF=ch.dataset.f; applyFilter(); saveView();
   });
 });
 var tb=document.getElementById('themeBtn');
@@ -729,19 +999,20 @@ function showTab(name){
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.tabbtn').forEach(function(b){
-  b.addEventListener('click',function(){showTab(b.dataset.tab)});
+  b.addEventListener('click',function(){showTab(b.dataset.tab); saveView();});
 });
 var CDATA=JSON.parse(document.getElementById('cdata').textContent);
 var moved=null;
 function fmt(v){return (v===null||v===undefined)?'—':v}
 function openDetail(sym){
   var d=CDATA[sym]; if(!d)return;
+  detailSym=sym; saveView();
   var chg=(d.chg_pct===null||d.chg_pct===undefined)?'':' ('+(d.chg_pct>=0?'+':'')+Number(d.chg_pct).toFixed(2)+'%)';
   document.getElementById('dtitle').innerHTML='<div class="sym" style="font-size:22px">'+sym+' — '+d.name+'</div><div class="muted">Price Rs '+fmt(d.price)+chg+' · '+fmt(d.date)+'</div>';
   var verdict=d.verdict||(d.state==='watching'?'WATCHING':'WAITING');
   var cls=verdict==='BUY'?'buy':(verdict==='SKIP'?'skip':'watch');
   var note='';
-  if(verdict==='BUY'){note='<p>Buy near <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
+  if(verdict==='BUY'){note='<p>Paper signal · Alert <b>'+fmt(d.alert_time)+'</b> · Current price <b>Rs '+fmt(d.price)+'</b><br>Status: <b>'+fmt(d.signal_status_label)+'</b>'+(d.too_late?'<br><b>⚠ Too late — do not chase.</b>':'')+'<br>Buy near <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>For Rs 1,000 risk: qty <b>'+fmt(d.qty)+'</b> · position about <b>Rs '+fmt(d.position_rs)+'</b> · estimated cost <b>Rs '+fmt(d.cost_rs)+' ('+fmt(d.cost_r)+'R)</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
   else if(d.state==='breakout'){note='<p><b>Do nothing.</b> '+fmt(d.msg)+'</p>';}
   else if(d.state==='watching'){note='<p><b>Do nothing yet.</b> No breakout — a buy can only appear if the price crosses Rs '+fmt(d.or_high)+'.</p>';}
   else{note='<p>'+fmt(d.msg)+'</p>';}
@@ -755,12 +1026,14 @@ function openDetail(sym){
   var slot=document.getElementById('dchart');
   slot.innerHTML='';
   if(wrap){moved={node:wrap,parent:wrap.parentElement,next:wrap.nextSibling}; slot.appendChild(wrap);}
+  else if(d.chart){slot.innerHTML=d.chart; bindCharts(slot);}
   else{slot.innerHTML='<p class="muted">Chart not available yet.</p>';}
   var det=document.getElementById('detail');
   det.style.display='block'; det.scrollTop=0;
   document.body.style.overflow='hidden';
 }
 function closeDetail(){
+  detailSym=null; saveView();
   if(moved){
     if(moved.next){moved.parent.insertBefore(moved.node,moved.next);}
     else{moved.parent.appendChild(moved.node);}
@@ -776,7 +1049,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-open]');
   if(b){openDetail(b.dataset.open);}
 });
-document.querySelectorAll('svg.chart').forEach(function(svg){
+function bindCharts(root){root.querySelectorAll('svg.chart').forEach(function(svg){
   var pts=svg.dataset.pts.split(',').map(function(p){var a=p.split('|');return{v:parseFloat(a[0]),t:a[1]}});
   var lo=parseFloat(svg.dataset.lo),hi=parseFloat(svg.dataset.hi),W=330,H=120,PAD=6;
   var dot=svg.querySelector('.dot'),vl=svg.querySelector('.vline');
@@ -800,7 +1073,21 @@ document.querySelectorAll('svg.chart').forEach(function(svg){
   svg.style.touchAction='pan-y';
   svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(err){} ev(e);});
   svg.addEventListener('pointermove',function(e){if(e.buttons>0)ev(e);});
-});
+});}
+bindCharts(document);
+window.addEventListener('beforeunload',saveView);
+// Restore view after the 2-minute auto-refresh.
+try{
+  var v=JSON.parse(sessionStorage.getItem('nt-view')||'null');
+  if(v){
+    if(v.chip){chipF=v.chip;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.dataset.f===chipF)});}
+    if(v.picker)document.getElementById('picker').value=v.picker;
+    if(v.tab)showTab(v.tab);
+    applyFilter();
+    if(v.detail&&CDATA[v.detail])openDetail(v.detail);
+    else if(v.scroll)window.scrollTo(0,v.scroll);
+  }
+}catch(e){}
 </script>
 </body></html>"""
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
@@ -810,12 +1097,19 @@ document.querySelectorAll('svg.chart').forEach(function(svg){
             .replace("__CARDS__", cards).replace("__SIGNALS__", signals_html)
             .replace("__NEAR__", near_html).replace("__ALLROWS__", arows)
             .replace("__HISTORY__", history_html)
+            .replace("__BRAINLABEL__", brain_label())
+            .replace("__UPDATED_EPOCH__", str(int(now_ist().timestamp())))
             .replace("__CDATA__", cdata))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
         fh.write(html)
     with open(os.path.join(DOCS, "status.json"), "w") as fh:
-        json.dump({"updated": ts, "market_open": market_open, "results": results}, fh, indent=1)
+        # Additive fields only — existing keys/format unchanged.
+        json.dump({"updated": ts, "market_open": market_open,
+                   "effective_open": effective_open, "holiday": holiday,
+                   "data_date": data_date, "paper_only": True,
+                   "updated_epoch": int(now_ist().timestamp()),
+                   "results": results}, fh, indent=1)
 
 
 def main():
