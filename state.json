@@ -1987,6 +1987,54 @@
    "brain_pct": 33,
    "body_pct": 59.5,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BANKINDIA:2026-12-29": {
+   "symbol": "BANKINDIA",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "3:25 PM",
+   "alert_time": "3:25 PM",
+   "run_time": "5:17 PM",
+   "alert_epoch": 1798544824,
+   "entry": 159.48,
+   "entry_slot": 73,
+   "stop": 158.4,
+   "target1": 160.56,
+   "brain_pct": 36,
+   "body_pct": 86.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "VMM:2026-12-29": {
+   "symbol": "VMM",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "3:05 PM",
+   "alert_time": "3:05 PM",
+   "run_time": "5:17 PM",
+   "alert_epoch": 1798544824,
+   "entry": 85.72,
+   "entry_slot": 69,
+   "stop": 84.98,
+   "target1": 86.46,
+   "brain_pct": 33,
+   "body_pct": 93.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "YESBANK:2026-12-29": {
+   "symbol": "YESBANK",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "1:40 PM",
+   "alert_time": "1:40 PM",
+   "run_time": "5:17 PM",
+   "alert_epoch": 1798544824,
+   "entry": 21.35,
+   "entry_slot": 52,
+   "stop": 21.03,
+   "target1": 21.68,
+   "brain_pct": 34,
+   "body_pct": 87.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
