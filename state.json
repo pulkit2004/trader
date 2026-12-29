@@ -1907,6 +1907,22 @@
    "brain_pct": 32,
    "body_pct": 75.6,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LUPIN:2026-12-29": {
+   "symbol": "LUPIN",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "11:40 AM",
+   "alert_time": "11:40 AM",
+   "run_time": "11:48 AM",
+   "alert_epoch": 1798525103,
+   "entry": 2112.0,
+   "entry_slot": 28,
+   "stop": 2108.05,
+   "target1": 2115.95,
+   "brain_pct": 37,
+   "body_pct": 88.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
