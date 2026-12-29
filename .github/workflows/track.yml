@@ -26,14 +26,13 @@ jobs:
           python-version: "3.12"
       - name: Run tracker
         run: python3 cloud_tracker.py
-    - name: Build IPO page
-      continue-on-error: true
-      run: python3 ipo.py
+      - name: Build IPO page
+        continue-on-error: true
+        run: python3 ipo.py
       - name: Save state, journal and page
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker@users.noreply.github.com"
-          mkdir -p journal
           git add docs journal state.json
           git diff --cached --quiet || git commit -m "tracker update"
           git push
