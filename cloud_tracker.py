@@ -7,6 +7,7 @@ repo, remembers fired signals in state.json, and grades them after close.
 Stdlib only. Paper analysis — never places orders.
 """
 import datetime
+import html as _html
 import json
 import os
 import sys
@@ -43,6 +44,10 @@ from server import (http_get as _server_http_get, fetch_chart,
                     IST, OPEN_MIN, SESSION_BARS, OR_BARS, NAMES)
 import server as _server_mod
 import brain as brain_mod
+try:
+    import ipo as ipo_mod
+except Exception:
+    ipo_mod = None
 
 _UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
@@ -730,6 +735,48 @@ def live_record(hist):
             "t": round(tstat, 2) if tstat is not None else None}
 
 
+def _ipo_html():
+    """IPO screen cards inline for the IPO tab. Reads ipos.json and
+    reuses ipo.py's screen logic only — no news fetch here (slow);
+    headlines live on the full ipo.html page. Any failure degrades
+    to a plain note + link, never breaks the dashboard."""
+    head = ('<div class="sched"><b>A filter, not buy advice.</b> '
+            'Passing it does not mean the price will rise. '
+            '<a href="ipo.html">Full IPO screen with headlines</a></div>')
+    try:
+        if ipo_mod is None:
+            raise ImportError("ipo.py unavailable")
+        with open(os.path.join(_HERE0, "ipos.json"), encoding="utf-8") as fh:
+            ipos = json.load(fh)
+        cards = []
+        for ipo in ipos:
+            verdict, flags, missing = ipo_mod.screen(ipo)
+            cls = {"AVOID": "skip", "CAUTION": "skip"}.get(
+                verdict, "buy" if verdict.startswith("PASSES") else "watch")
+            facts = "".join("<li>%s</li>" % _html.escape(str(f))
+                            for f in ipo.get("facts") or [])
+            facts = '<ul class="ipofacts">%s</ul>' % facts if facts else ""
+            cards.append(
+                '<div class="card"><div class="sym">%s</div>'
+                '<div class="muted">Closes %s</div>%s'
+                '<div class="badge %s">%s</div>'
+                '<p>Red flags: %s</p><p>Not filled in: %s</p>'
+                '<p>%s</p></div>'
+                % (_html.escape(str(ipo.get("name", "unknown"))),
+                   _html.escape(str(ipo.get("closes", "unknown"))),
+                   facts, cls, _html.escape(verdict),
+                   _html.escape("; ".join(flags) or "none found"),
+                   _html.escape("; ".join(missing) or "nothing"),
+                   ipo_mod.link(ipo.get("rhp_url", ""),
+                                "Red Herring Prospectus")))
+        body = "".join(cards) or (
+            '<div class="sched">No IPOs entered.</div>')
+    except Exception:
+        body = ('<div class="sched">IPO screen could not load here — '
+                'see the <a href="ipo.html">full IPO screen</a>.</div>')
+    return head + body
+
+
 _PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="60">
@@ -777,8 +824,10 @@ svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--char
 .pill.open{background:#0d9440}
 .pill.closed{background:#7c8a99}
 #clock{font-size:23px;font-weight:800;color:#fff;padding:6px 0 1px;text-align:center}
-.tabbar{display:flex;gap:6px;margin-top:8px}
-.tabbtn{flex:1;padding:9px 2px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--softtext);font-weight:700;font-size:13px;cursor:pointer}
+.tabbar{display:flex;gap:5px;margin-top:8px}
+.tabbtn{flex:1;padding:9px 1px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--softtext);font-weight:700;font-size:12.5px;cursor:pointer}
+.ipofacts{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.55}
+.ipofacts li{margin:2px 0}
 .tabbtn.on{background:#0b5cad;color:#fff;border-color:#0b5cad}
 .sechead{font-size:16px;margin:2px 0 10px}
 .arow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
@@ -799,7 +848,7 @@ svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--char
 <div class="herosub">__STATUS__<br>Updated: __TS__ · <span id="dataAge"></span> · auto-refresh 1 min</div>
 <div id="clock">--:--:--</div>
 </div>
-<div class="tabbar"><button type="button" class="tabbtn on" data-tab="today">Today</button><button type="button" class="tabbtn" data-tab="signals">Signals</button><button type="button" class="tabbtn" data-tab="all">All Companies</button><button type="button" class="tabbtn" data-tab="history">History</button></div>
+<div class="tabbar"><button type="button" class="tabbtn on" data-tab="today">Today</button><button type="button" class="tabbtn" data-tab="signals">Signals</button><button type="button" class="tabbtn" data-tab="all">All Companies</button><button type="button" class="tabbtn" data-tab="history">History</button><button type="button" class="tabbtn" data-tab="ipo">IPO</button></div>
 </div>
 <section id="tab-today">
 __ACTION__
@@ -819,6 +868,10 @@ __ALLROWS__
 <section id="tab-history" style="display:none">
 <h2 class="sechead">All days</h2>
 __HISTORY__
+</section>
+<section id="tab-ipo" style="display:none">
+<h2 class="sechead">IPO screen</h2>
+__IPO__
 </section>
 </div>
 <div id="detail" style="display:none"><div class="dwrap">
@@ -860,7 +913,7 @@ tb.addEventListener('click',function(){
 });
 themeLabel();
 function showTab(name){
-  ['today','signals','all','history'].forEach(function(t){
+  ['today','signals','all','history','ipo'].forEach(function(t){
     document.getElementById('tab-'+t).style.display=(t===name)?'':'none';
   });
   document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)});
@@ -1282,7 +1335,8 @@ def render(results, market_open, nifty=None, failures=0):
             .replace("__HISTORY__", history_html)
             .replace("__BRAINLABEL__", brain_label())
             .replace("__UPDATED_EPOCH__", str(int(now_ist().timestamp())))
-            .replace("__CDATA__", cdata))
+            .replace("__CDATA__", cdata)
+            .replace("__IPO__", _ipo_html()))
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
         fh.write(html)
