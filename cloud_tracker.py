@@ -98,9 +98,10 @@ def load_state():
         with open(STATE_PATH) as fh:
             st = json.load(fh)
         st.setdefault("fired", {})
+        st.setdefault("verdicts", {})
         st.setdefault("graded_dates", [])
         return st
-    return {"fired": {}, "graded_dates": []}
+    return {"fired": {}, "verdicts": {}, "graded_dates": []}
 
 
 def save_state(st):
@@ -263,8 +264,8 @@ def brain_label():
         pass
     exam = ""
     if hit is not None and exp is not None:
-        exam = (" Brain %s exam: %.1f%% hit, %+.3fR gross per trade "
-                "(before costs)." % (ver, hit, exp))
+        exam = (" Brain %s exam: %+.3fR gross per trade "
+                "(before costs)." % (ver, exp))
     return ("Paper only — not proven after costs. Do not use real money "
             "on this yet.%s Skipping is a valid result." % exam)
 
@@ -338,6 +339,7 @@ def evaluate(symbol, state):
     out["day_low"] = round(min(b["l"] for b in bars), 2)
     out["chart"] = day_chart([(b["slot"], b["c"]) for b in bars], or_high, or_low,
                              out["day_high"], out["day_low"])
+    out["chart_points"] = [[b["slot"], round(b["c"], 2)] for b in bars]
     if hist:
         prev_close = sessions[hist[-1]][-1]["c"]
         if prev_close:
@@ -368,41 +370,74 @@ def evaluate(symbol, state):
                 "target2": round(entry + 2 * risk, 2)})
     key = "%s:%s" % (symbol, day.isoformat())
     live = (day == now_ist().date())
-    fired = state["fired"].get(key)
-    if fired is not None:
-        # Freeze: a BUY already fired today for this symbol. The brain
-        # score is recomputed every run and can drift below 60 later
-        # (BLUESTARCO 28 Dec: fired >=60, displayed 59% as SKIP).
-        # Display the score/verdict/levels as fired, all day.
-        out["verdict"] = "BUY"
+    state.setdefault("verdicts", {})
+    # A6: first completed close above the range gets ONE final verdict
+    # per symbol per day — BUY or SKIP — persisted in state. Later runs
+    # display it as fixed, even if the recomputed brain score drifts.
+    frozen_rec = state["verdicts"].get(key) or state["fired"].get(key)
+    if frozen_rec is not None and "verdict" not in frozen_rec:
+        frozen_rec = dict(frozen_rec, verdict="BUY")  # legacy fired BUY
+    if frozen_rec is not None:
+        out["verdict"] = frozen_rec["verdict"]
         out.pop("msg", None)
         for field in ("entry", "stop", "target1", "brain_pct", "body_pct"):
-            if field in fired:
-                out[field] = fired[field]
-        if "target1" in fired and "entry" in fired:
-            out["target2"] = round(fired["entry"] + 2 * (fired["target1"] - fired["entry"]), 2)
+            if field in frozen_rec:
+                out[field] = frozen_rec[field]
+        if "target1" in frozen_rec and "entry" in frozen_rec:
+            out["target2"] = round(frozen_rec["entry"] + 2 * (frozen_rec["target1"] - frozen_rec["entry"]), 2)
         out["frozen"] = True
-    elif body >= BODY_MIN and bd["take"]:
-        out["verdict"] = "BUY"
-        if live:
-            state["fired"][key] = {"symbol": symbol, "date": day.isoformat(),
-                                    "alert_time": slot_time(slot + 1),
-                                    "entry": round(entry, 2), "entry_slot": slot,
-                                    "stop": round(stop, 2),
-                                    "target1": round(entry + risk, 2),
-                                    "brain_pct": out["brain_pct"],
-                                    "body_pct": out["body_pct"]}
-            journal({"type": "BUY_SIGNAL", **state["fired"][key]})
+        if out["verdict"] == "SKIP":
+            out["msg"] = frozen_rec.get("msg") or "Breakout rejected"
     else:
-        out["verdict"] = "SKIP"
-        out["msg"] = "Breakout rejected — candle body %.0f%%, brain %d%% (needs 60%%)" % (
-            body, out["brain_pct"])
+        out["verdict"] = "BUY" if (body >= BODY_MIN and bd["take"]) else "SKIP"
+        if out["verdict"] == "SKIP":
+            # No exact brain % in the message (false precision, B1);
+            # reason only. Exact score stays in journal/status.json.
+            reasons = []
+            if body < BODY_MIN:
+                reasons.append("candle body below 50%")
+            if not bd["take"]:
+                reasons.append("brain below the bar")
+            out["msg"] = "Breakout rejected — " + " and ".join(reasons)
         if live:
-            journal({"type": "signal_check", **out})
+            rec = {"symbol": symbol, "date": day.isoformat(),
+                   "verdict": out["verdict"],
+                   "candle_close_time": slot_time(slot + 1),
+                   "alert_time": slot_time(slot + 1),
+                   "run_time": now_ist().strftime("%I:%M %p").lstrip("0"),
+                   "alert_epoch": int(now_ist().timestamp()),
+                   "entry": round(entry, 2), "entry_slot": slot,
+                   "stop": round(stop, 2),
+                   "target1": round(entry + risk, 2),
+                   "brain_pct": out["brain_pct"],
+                   "body_pct": out["body_pct"],
+                   "msg": out.get("msg")}
+            state["verdicts"][key] = rec
+            out["frozen"] = True
+            if out["verdict"] == "BUY":
+                state["fired"][key] = rec
+                journal({"type": "BUY_SIGNAL", **rec})
+            else:
+                journal({"type": "signal_check", **out})
+    fired = frozen_rec
     # ---- signal detail: alert time, status, too-late, qty/cost ----
     entry_slot = (fired or {}).get("entry_slot", slot)
-    out["alert_time"] = (fired or {}).get("alert_time") or slot_time(entry_slot + 1)
+    out["candle_close_time"] = (fired or {}).get("candle_close_time") or slot_time(entry_slot + 1)
+    out["alert_time"] = out["candle_close_time"]
+    out["run_time"] = (fired or {}).get("run_time")
+    out["score_fixed_time"] = out["candle_close_time"]
     out["entry_slot"] = entry_slot
+    # Expiry: 10 minutes after the alert/run time (fallback: candle
+    # close). After expiry there is no ACTION wording.
+    alert_epoch = (fired or {}).get("alert_epoch")
+    if alert_epoch is None:
+        base = datetime.datetime.combine(day, datetime.time(9, 15), tzinfo=IST)
+        alert_epoch = int((base + datetime.timedelta(minutes=(entry_slot + 1) * 5)).timestamp())
+    out["alert_epoch"] = alert_epoch
+    out["expiry_epoch"] = alert_epoch + 600
+    out["expiry_time"] = datetime.datetime.fromtimestamp(
+        out["expiry_epoch"], IST).strftime("%I:%M %p").lstrip("0")
+    out["expired"] = bool(live and now_ist().timestamp() > out["expiry_epoch"])
     risk_ps = out["entry"] - out["stop"]
     out["risk_rs_per_share"] = round(risk_ps, 2)
     est = cost_estimate(out["entry"], out["stop"])
@@ -416,7 +451,8 @@ def evaluate(symbol, state):
         # Too late: price already ran >0.25R past entry while still open.
         out["too_late"] = bool(st == "open" and risk_ps > 0
                                and out["price"] > out["entry"] + 0.25 * risk_ps)
-        out["actionable"] = bool(live and st == "open" and not out["too_late"])
+        out["actionable"] = bool(live and st == "open" and not out["too_late"]
+                                 and not out["expired"])
     return out
 
 
@@ -442,8 +478,35 @@ def grade(state):
                 if b["h"] >= ev["target1"]:
                     outcome = "target"
                     break
+            # Complete exit plan: half at T1, half at T2/stop/15:15.
+            entry, stop, t1 = ev["entry"], ev["stop"], ev["target1"]
+            risk = entry - stop
+            t2 = entry + 2 * risk
+            exit_r, hit1 = None, False
+            for b in bars:
+                if b["slot"] <= ev["entry_slot"] or b["slot"] >= FLAT_SLOT:
+                    continue
+                if not hit1:
+                    if b["l"] <= stop:
+                        exit_r = -1.0
+                        break
+                    if b["h"] >= t1:
+                        hit1 = True
+                else:
+                    if b["l"] <= stop:
+                        exit_r = 0.0
+                        break
+                    if b["h"] >= t2:
+                        exit_r = 1.5
+                        break
+            if exit_r is None and risk > 0:
+                flat = [b for b in bars if b["slot"] < FLAT_SLOT]
+                end_r = (flat[-1]["c"] - entry) / risk if flat else 0.0
+                exit_r = round(0.5 + 0.5 * end_r, 3) if hit1 else round(end_r, 3)
             journal({"type": "signal_outcome", "symbol": ev["symbol"],
-                     "date": today.isoformat(), "outcome": outcome})
+                     "date": today.isoformat(), "outcome": outcome,
+                     "exit_r": exit_r,
+                     "exit_note": "partial half@T1/half@T2, stop-first intra-bar, flat 15:15"})
         except Exception:
             return
     state["graded_dates"].append(today.isoformat())
@@ -469,12 +532,45 @@ def fetch_nifty():
     return None
 
 
+def _partial_r_from_closes(closes, entry_slot, entry, stop):
+    """Complete exit plan from journal closes (close-based approx:
+    wicks between closes are missed). closes = {slot: close}.
+    Half at T1, half at T2/stop/15:15 (slot FLAT_SLOT)."""
+    risk = entry - stop
+    if risk <= 0 or not closes:
+        return None
+    t1, t2 = entry + risk, entry + 2 * risk
+    hit1 = False
+    last = None
+    for slot in sorted(closes):
+        if slot <= entry_slot or slot >= FLAT_SLOT:
+            continue
+        c = closes[slot]
+        last = c
+        if not hit1:
+            if c <= stop:
+                return -1.0
+            if c >= t1:
+                hit1 = True
+        else:
+            if c <= stop:
+                return 0.0
+            if c >= t2:
+                return 1.5
+    if last is None:
+        return None
+    end_r = (last - entry) / risk
+    return round(0.5 + 0.5 * end_r, 3) if hit1 else round(end_r, 3)
+
+
 def history_data():
-    """Per-day BUY counts, graded outcomes and estimated NET R from the
-    repo journal. Gross R from the old grading: target (Target 1 first)
-    = +1R (conservative — partial-exit second half not in journal),
-    stop = -1R, neither = 0R (unknown, counted flat). Net subtracts
-    the per-trade cost estimate in R for Rs 1,000 risk."""
+    """ALL journal days (incl. no-signal days), every BUY alert, graded
+    on the complete exit plan. Gross R preference: (1) exit_r journalled
+    by grade() (intra-bar partial), (2) partial R from journal closes
+    (close-based approximation, labelled), (3) legacy outcome
+    target=+1/stop=-1/neither=0 (approximation, labelled).
+    Net = gross - estimated cost R (Rs 1,000 risk)."""
+    import re as _re
     rows = []
     if os.path.isdir(JOURNAL_DIR):
         for fn in sorted(os.listdir(JOURNAL_DIR), reverse=True):
@@ -482,6 +578,7 @@ def history_data():
                 continue
             signals = {}
             outcomes = {"target": 0, "stop": 0, "neither": 0}
+            closes_by_sym = {}
             try:
                 with open(os.path.join(JOURNAL_DIR, fn)) as fh:
                     for line in fh:
@@ -489,374 +586,123 @@ def history_data():
                             ev = json.loads(line)
                         except Exception:
                             continue
-                        if ev.get("type") == "BUY_SIGNAL":
-                            signals[ev.get("symbol")] = ev
+                        sym = ev.get("symbol")
+                        if ev.get("type") == "BUY_SIGNAL" and sym:
+                            signals.setdefault(sym, ev)
                         elif ev.get("type") == "signal_outcome":
                             o = ev.get("outcome")
                             if o in outcomes:
                                 outcomes[o] += 1
-                            if ev.get("symbol") in signals:
-                                signals[ev["symbol"]]["outcome"] = o
+                            if sym in signals:
+                                signals[sym]["outcome"] = o
+                                if ev.get("exit_r") is not None:
+                                    signals[sym]["exit_r"] = ev["exit_r"]
+                        # Journal closes: signal_check rows carry chart
+                        # HTML with data-pts="close|time,..." (legacy)
+                        # or chart_points [[slot, close], ...].
+                        if sym and ev.get("chart_points"):
+                            d = closes_by_sym.setdefault(sym, {})
+                            for slot, c in ev["chart_points"]:
+                                d[int(slot)] = c
+                        elif sym and ev.get("chart"):
+                            m = _re.search(r'data-pts="([^"]+)"', ev["chart"])
+                            if m:
+                                d = closes_by_sym.setdefault(sym, {})
+                                for part in m.group(1).split(","):
+                                    if "|" not in part:
+                                        continue
+                                    val, tlabel = part.split("|", 1)
+                                    try:
+                                        dt = datetime.datetime.strptime(
+                                            tlabel.strip(), "%I:%M %p")
+                                    except Exception:
+                                        continue
+                                    slot = (dt.hour * 60 + dt.minute
+                                            - OPEN_MIN) // 5
+                                    try:
+                                        d[slot] = float(val)
+                                    except Exception:
+                                        pass
             except Exception:
                 continue
             trades = []
             for sym, ev in signals.items():
-                gross = {"target": 1.0, "stop": -1.0, "neither": 0.0}.get(
-                    ev.get("outcome"))
+                gross, approx = None, None
+                if ev.get("exit_r") is not None:
+                    gross = ev["exit_r"]
+                else:
+                    gross = _partial_r_from_closes(
+                        closes_by_sym.get(sym) or {},
+                        ev.get("entry_slot", 0),
+                        ev.get("entry") or 0, ev.get("stop") or 0)
+                    if gross is not None:
+                        approx = "close-based"
+                    elif ev.get("outcome"):
+                        gross = {"target": 1.0, "stop": -1.0,
+                                 "neither": 0.0}.get(ev["outcome"])
+                        approx = "legacy outcome"
                 est = cost_estimate(ev.get("entry") or 0, ev.get("stop") or 0)
                 cost_r = est["cost_r"] if est else None
                 net = (round(gross - cost_r, 3)
                        if gross is not None and cost_r is not None else None)
                 trades.append({"symbol": sym, "outcome": ev.get("outcome"),
-                               "gross_r": gross, "cost_r": cost_r, "net_r": net})
+                               "gross_r": gross, "cost_r": cost_r,
+                               "net_r": net, "approx": approx,
+                               "alert_time": ev.get("alert_time")})
             rows.append((fn[:-6], len(signals), outcomes, trades))
-    return rows[:7]
+    return rows
 
 
-def render(results, market_open, nifty=None):
-    ts = now_ist().strftime("%d %b %Y, %I:%M %p IST")
-    prio = {"BUY": 0, "watching": 1, "waiting": 2}
-    results = sorted(results, key=lambda r: prio.get(
-        r.get("verdict") or r.get("state"), 3))
-    n_buy = sum(1 for r in results if r.get("verdict") == "BUY")
-    n_watch = sum(1 for r in results if r.get("state") == "watching")
-    n_skip = sum(1 for r in results if r.get("verdict") == "SKIP")
-    best = max((r for r in results if r.get("state") == "breakout"),
-               key=lambda r: r.get("brain_pct", 0), default=None)
-    best_txt = (" · Strongest brain score: %s %d%%" % (best["symbol"], best["brain_pct"])
-                if best else "")
-    stats = ('<div class="sched"><b>Today:</b> %d BUY · %d WATCHING · %d SKIP%s</div>'
-             % (n_buy, n_watch, n_skip, best_txt))
-    # ---- hero stat tiles ----
-    vals = [r for r in results if r.get("chg_pct") is not None]
-    adv = sum(1 for r in vals if r["chg_pct"] > 0)
-    dec = sum(1 for r in vals if r["chg_pct"] < 0)
-    top = max(vals, key=lambda r: r["chg_pct"], default=None)
-    tiles = '<div class="tiles">'
-    if nifty:
-        nchg = ""
-        if nifty.get("chg_pct") is not None:
-            nchg = ('<small style="color:%s">%s%.2f%% today</small>'
-                    % ("#0a7a33" if nifty["chg_pct"] >= 0 else "#c0392b",
-                       "+" if nifty["chg_pct"] >= 0 else "", nifty["chg_pct"]))
-        tiles += ('<div class="tile"><span>NIFTY 50</span><b>%s</b>%s</div>'
-                  % (format(nifty["level"], ",.2f"), nchg))
-    tiles += ('<div class="tile"><span>BUY today</span><b>%d</b>'
-              '<small>signals fired</small></div>' % n_buy)
-    tiles += ('<div class="tile"><span>WATCHING</span><b>%d</b>'
-              '<small>no breakout yet</small></div>' % n_watch)
-    tiles += ('<div class="tile"><span>SKIP</span><b>%d</b>'
-              '<small>breakouts rejected</small></div>' % n_skip)
-    tiles += ('<div class="tile"><span>Breadth</span><b>%d ↑ / %d ↓</b>'
-              '<small>advancers / decliners</small></div>' % (adv, dec))
-    if top:
-        tiles += ('<div class="tile"><span>Top gainer</span><b>%s</b>'
-                  '<small style="color:#0a7a33">+%.2f%% today</small></div>'
-                  % (top["symbol"], top["chg_pct"]))
-    tiles += '</div>'
-    # ---- All Companies compact rows ----
-    arows = ""
-    for r in sorted(results, key=lambda r: r["symbol"]):
-        v = r.get("verdict") or ("WATCHING" if r.get("state") == "watching"
-                                 else "WAITING")
-        cls = {"BUY": "buy", "SKIP": "skip"}.get(v, "watch")
-        if r.get("chg_pct") is not None:
-            c2 = ('<span class="chg" style="color:%s">%s%.2f%%</span>'
-                  % ("#0a7a33" if r["chg_pct"] >= 0 else "#c0392b",
-                     "+" if r["chg_pct"] >= 0 else "", r["chg_pct"]))
-        else:
-            c2 = '<span class="chg muted">—</span>'
-        price = ("Rs %s" % r["price"]) if r.get("price") is not None else "—"
-        arows += ('<div class="arow" data-open="%s"><span class="asym">%s</span>'
-                  '<span class="aname">%s</span><span class="aprice">%s</span>%s'
-                  '<span class="sbadge %s">%s</span></div>'
-                  % (r["symbol"], r["symbol"], r["name"], price, c2, cls, v))
-    # ---- Near misses (breakouts the brain almost passed) ----
-    near = [r for r in results if r.get("state") == "breakout"
-            and 55 <= (r.get("brain_pct") or 0) <= 59]
-    if near:
-        nm = "".join("%s — brain %d%% · body %s%%<br>"
-                     % (r["symbol"], r["brain_pct"], r.get("body_pct", "—"))
-                     for r in near)
-        near_html = ('<div class="sched"><b>Near misses</b> — brain 55–59%%, '
-                     'almost fired:<br>%s</div>' % nm)
-    else:
-        near_html = ('<div class="sched"><b>Near misses</b> — none today '
-                     '(no breakout scored brain 55–59%).</div>')
-    # ---- History from the journal ----
-    hist = history_data()
-    if hist:
-        # Running net-R total in chronological order over shown days.
-        running = {}
-        total_net = 0.0
-        total_trades = 0
-        for date_s, buys_n, oc, trades in reversed(hist):
-            day_net = sum(t["net_r"] for t in trades if t["net_r"] is not None)
-            day_n = sum(1 for t in trades if t["net_r"] is not None)
-            total_net += day_net
-            total_trades += day_n
-            running[date_s] = (day_net, day_n, total_net, total_trades)
-        hrows = ('<div class="sched"><b>Net R (after estimated costs):</b> '
-                 '%+.2fR over %d graded trade%s shown. Target = +1R gross '
-                 '(second half not counted), stop = −1R, neither = 0R; '
-                 'cost estimate subtracted per trade. Paper only.</div>'
-                 % (total_net, total_trades, "" if total_trades == 1 else "s"))
-        for date_s, buys_n, oc, trades in hist:
-            try:
-                dlabel = datetime.datetime.strptime(
-                    date_s, "%Y-%m-%d").strftime("%a %d %b %Y")
-            except Exception:
-                dlabel = date_s
-            if oc["target"] + oc["stop"] + oc["neither"]:
-                oline = ("✅ %d target · 🛑 %d stop · ➖ %d neither"
-                         % (oc["target"], oc["stop"], oc["neither"]))
-            else:
-                oline = "not graded yet"
-            day_net, day_n, run_net, run_n = running[date_s]
-            netline = ("net %+.2fR (%d trades) · running total %+.2fR"
-                       % (day_net, day_n, run_net)) if day_n else "net R pending"
-            tlines = "".join(
-                "<br>%s: %s · gross %sR − cost %sR = <b>net %sR</b>"
-                % (t["symbol"], t["outcome"] or "pending",
-                   "%+.2f" % t["gross_r"] if t["gross_r"] is not None else "—",
-                   "%.3f" % t["cost_r"] if t["cost_r"] is not None else "—",
-                   "%+.2f" % t["net_r"] if t["net_r"] is not None else "—")
-                for t in trades)
-            hrows += ('<div class="hrow"><b>%s</b><span>%d BUY signal%s</span>'
-                      '<span class="muted">%s</span><span>%s</span>'
-                      '<span class="muted" style="flex-basis:100%%">%s</span></div>'
-                      % (dlabel, buys_n, "" if buys_n == 1 else "s", oline,
-                         netline, tlines.lstrip("<br>") if tlines else "no trades"))
-        history_html = hrows
-    else:
-        history_html = ('<div class="sched">No graded days yet — grading '
-                        'starts with today\'s session.</div>')
-    detail = {}
-    for r in results:
-        detail[r["symbol"]] = {k: r.get(k) for k in (
-            "name", "price", "chg_pct", "date", "state", "verdict", "brain_pct",
-            "body_pct", "entry", "stop", "target1", "target2", "or_high",
-            "or_low", "day_open", "day_high", "day_low", "bars_seen", "msg",
-            "alert_time", "signal_status_label", "too_late", "qty",
-            "position_rs", "cost_rs", "cost_r", "completed_bars",
-            "last_completed_time")}
-        # Chart HTML travels with detail data so All Companies can open
-        # a full view without rendering 200 cards on the Today tab.
-        detail[r["symbol"]]["chart"] = r.get("chart") or ""
-    cdata = json.dumps(detail)
-    opts = "".join('<option value="%s">%s — %s</option>'
-                   % (r["symbol"], r["symbol"], r["name"]) for r in
-                   sorted(results, key=lambda r: r["symbol"]))
-    controls = ('<div class="controls"><select id="picker">'
-                '<option value="ALL">All companies</option>%s</select></div>'
-                '<div class="chips">'
-                '<button type="button" data-f="ALL" class="chip on">All</button>'
-                '<button type="button" data-f="BUY" class="chip">BUY</button>'
-                '<button type="button" data-f="WATCHING" class="chip">WATCHING</button>'
-                '<button type="button" data-f="SKIP" class="chip">SKIP</button></div>'
-                % opts)
-    cards = ""
-    sig_cards = ""
-    for r in results:
-        confbar = ""
-        if r.get("state") == "breakout":
-            confbar = ('<div class="confbar"><div class="conffill" style="width:%d%%;background:%s"></div></div>'
-                       '<div class="muted">Brain confidence %d%% (needs 60%% to buy)</div>'
-                       % (r["brain_pct"], "#0a7a33" if r.get("verdict") == "BUY" else "#b26a00",
-                          r["brain_pct"]))
-        if r.get("verdict") == "BUY":
-            badge = '<div class="badge buy">BUY</div>'
-            late = ('<br><b>⚠ Too late — price already ran past entry. '
-                    'Do not chase.</b>' if r.get("too_late") else "")
-            extra = ("<p>Paper signal · Alert <b>%s</b> · Current price <b>Rs %s</b><br>"
-                     "Status: <b>%s</b>%s<br>"
-                     "Buy near <b>Rs %s</b> · Stop <b>Rs %s</b> · Targets <b>Rs %s / %s</b><br>"
-                     "For Rs 1,000 risk: qty <b>%s</b> · position about <b>Rs %s</b> · "
-                     "estimated cost <b>Rs %s (%.3fR)</b><br>"
-                     "Sell <b>half at Target 1</b>, keep the rest for <b>Target 2</b>. "
-                     "Sell everything left by 3:15 PM</p>"
-                     % (r.get("alert_time", "—"), r.get("price", "—"),
-                        r.get("signal_status_label", "Open"), late,
-                        r["entry"], r["stop"], r["target1"], r["target2"],
-                        r.get("qty", "—"),
-                        format(r["position_rs"], ",") if r.get("position_rs") else "—",
-                        r.get("cost_rs", "—"), r.get("cost_r") or 0))
-        elif r.get("state") == "breakout":
-            badge = '<div class="badge skip">SKIP</div>'
-            extra = "<p><b>Do nothing.</b> %s</p>" % r.get("msg", "")
-        elif r.get("state") == "watching":
-            badge = '<div class="badge watch">WATCHING</div>'
-            extra = ("<p><b>Do nothing yet.</b> No breakout — a buy can only appear "
-                     "if the price crosses Rs %s.</p>" % r.get("or_high", "—"))
-        else:
-            badge = '<div class="badge watch">WAITING</div>'
-            extra = "<p>%s</p>" % r.get("msg", "")
-        glow = (' style="animation:pulse 1.8s infinite"'
-                if r.get("verdict") == "BUY" and r.get("actionable") else "")
-        det = ""
-        if r.get("chart"):
-            rows = ("Open Rs %s · High Rs %s · Low Rs %s<br>Opening range: Rs %s – %s"
-                    % (r.get("day_open", "—"), r.get("day_high", "—"),
-                       r.get("day_low", "—"), r.get("or_low", "—"), r.get("or_high", "—")))
-            if r.get("state") == "breakout":
-                rows += ("<br>Breakout entry Rs %s · Stop Rs %s · Targets Rs %s / %s"
-                         % (r.get("entry", "—"), r.get("stop", "—"),
-                            r.get("target1", "—"), r.get("target2", "—")))
-            det = ('<details><summary>Chart &amp; details — tap to open</summary>%s'
-                   '<p>%s</p></details>' % (r["chart"], rows))
-        chg = ""
-        if r.get("chg_pct") is not None:
-            chg = ' <span style="color:%s">(%s%.2f%%)</span>' % (
-                "#0a7a33" if r["chg_pct"] >= 0 else "#c0392b",
-                "+" if r["chg_pct"] >= 0 else "", r["chg_pct"])
-        vattr = r.get("verdict") or (
-            "WATCHING" if r.get("state") == "watching" else "WAITING")
-        card_html = ('<div class="card" data-sym="%s" data-verdict="%s"%s>'
-                  '<div class="sym">%s — %s</div>'
-                  '<button type="button" class="fullbtn" data-open="%s">Full dashboard →</button>'
-                  '<div class="muted">Price Rs %s%s · %s</div>%s%s%s%s</div>'
-                  % (r["symbol"], vattr, glow, r["symbol"], r["name"],
-                     r["symbol"], r.get("price", "—"), chg, r.get("date", ""),
-                     badge, confbar, extra, det))
-        # Today tab = signals/open trades only (breakouts). The full
-        # ~200-company list lives in All Companies.
-        if r.get("state") == "breakout":
-            cards += card_html
-            sig_cards += card_html
-    if not cards:
-        cards = ('<div class="sched">No signals yet today — no breakout so '
-                 'far. All companies are in the All Companies tab.</div>')
-    if sig_cards:
-        signals_html = sig_cards
-    else:
-        signals_html = ('<div class="sched">No breakouts yet — signals appear '
-                        'here once a price crosses its opening range.</div>')
-    # ---- plain-language action banner: what to do, and when ----
-    # ACTION NOW only when the market is open AND a signal is fresh
-    # (still open, price not run >0.25R past entry). After close the
-    # same signals read "Signal closed", never ACTION NOW.
-    buys = [r for r in results if r.get("verdict") == "BUY"]
-    n = now_ist()
-    mins = n.hour * 60 + n.minute
-    data_dates = [r["date"] for r in results if r.get("date")]
-    data_date = max(data_dates) if data_dates else None
-    today_s = n.date().isoformat()
-    # Weekday, past open, but latest session is not today = holiday /
-    # no session (or feed failure) — say closed, show last session.
-    holiday = bool(n.weekday() < 5 and mins >= OPEN_MIN
-                   and data_date and data_date < today_s)
-    effective_open = bool(market_open and data_date == today_s)
-    fresh = [r for r in buys if r.get("actionable")] if effective_open else []
-    def buy_lines(rows):
-        return "".join(
-            "<br>BUY <b>%s</b> · alert %s · now Rs %s · entry Rs %s · "
-            "Stop Rs %s · Targets Rs %s / %s · %s%s"
-            % (r["symbol"], r.get("alert_time", "—"), r.get("price", "—"),
-               r.get("entry", "—"), r.get("stop", "—"),
-               r.get("target1", "—"), r.get("target2", "—"),
-               r.get("signal_status_label", "Open"),
-               " · ⚠ Too late" if r.get("too_late") else "")
-            for r in rows)
-    if fresh:
-        action = ('<div class="action go">✅ ACTION NOW (paper signal):%s<br>'
-                  '<b>Sell half at Target 1, keep the rest for Target 2. '
-                  'Sell everything left by 3:15 PM — no overnight holding.</b></div>'
-                  % buy_lines(fresh))
-        rest = [r for r in buys if r not in fresh]
-        if rest:
-            action += ('<div class="action wait">Other signals today — '
-                       'do not chase:%s</div>' % buy_lines(rest))
-    elif effective_open and buys:
-        action = ('<div class="action wait">⏳ <b>No fresh buy right now — '
-                  'do not chase.</b> Signals today:%s</div>' % buy_lines(buys))
-    elif effective_open:
-        action = ('<div class="action wait">⏳ <b>No buy right now — do nothing.</b> '
-                  'Verdicts refresh every 5 minutes on completed candles. A BUY '
-                  'appears only when a breakout clears the brain\'s 60% bar.</div>')
-    elif holiday:
-        action = ('<div class="action wait">🌙 <b>Market closed today — holiday / '
-                  'no session.</b> Showing the last session (%s). Nothing to do.</div>'
-                  % data_date)
-        if buys:
-            action += ('<div class="action wait"><b>Signal closed</b> (last '
-                       'session):%s</div>' % buy_lines(buys))
-    elif n.weekday() < 5 and mins < OPEN_MIN and data_date == today_s:
-        action = ('<div class="action wait">⏳ <b>Do nothing now.</b> Market opens 9:15 AM today — '
-                  'first verdicts come at 9:30 AM, after the opening range forms.</div>')
-    else:
-        d = n.date() + datetime.timedelta(days=1)
-        while d.weekday() >= 5:
-            d += datetime.timedelta(days=1)
-        action = ('<div class="action wait">🌙 <b>Market closed — nothing to do.</b> '
-                  'Next session: %s, 9:15 AM. Open this page at 9:30 AM for the first verdicts.</div>'
-                  % d.strftime("%A %d %b"))
-        if buys:
-            action += ('<div class="action wait"><b>Signal closed</b> — today\'s '
-                       'signals, for the record only:%s</div>' % buy_lines(buys))
-    # Stale-data warning (server-side; JS re-checks page age live).
-    stale_html = ""
-    if effective_open:
-        last_times = [r["last_completed_time"] for r in results
-                      if r.get("last_completed_time")]
-        # Completed-bar end should be within ~10 min of now in hours.
-        done_mins = [r.get("completed_bars", 0) * 5 + OPEN_MIN for r in results]
-        if done_mins and mins - max(done_mins) > 10:
-            stale_html = ('<div class="action wait">⚠ <b>Data may be stale</b> — '
-                          'last completed candle ended %s, over 10 minutes ago. '
-                          'Do not act until it refreshes.</div>'
-                          % (last_times[0] if last_times else "—"))
-    action = stale_html + '<div id="staleWarn"></div>' + action
-    schedule = ('<div class="sched"><b>Your day:</b> 9:15 market opens (nothing to do) · '
-                '9:30 first verdicts · 9:30–3:00 act only on a green BUY card · '
-                '3:15 sell everything · 3:30 day closes and gets graded</div>')
-    status = ('<span class="pill %s">● %s</span> %s · %d companies tracked · Paper only'
-              % ("open" if effective_open else "closed",
-                 "OPEN" if effective_open else "CLOSED",
-                 "Live tracking" if effective_open else
-                 ("Holiday / no session — last session %s" % data_date if holiday
-                  else "Showing the last session"),
-                 len(results)))
-    html = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+def live_record(hist):
+    """Honest live paper record from journal history: graded trades,
+    gross/net R totals, first signal date, t-stat of net R."""
+    nets, grosses, first = [], [], None
+    for date_s, _n, _oc, trades in hist:
+        for t in trades:
+            if t["net_r"] is not None:
+                nets.append(t["net_r"])
+                grosses.append(t["gross_r"] or 0.0)
+                if first is None or date_s < first:
+                    first = date_s
+    tstat = None
+    if len(nets) >= 2:
+        mean = sum(nets) / len(nets)
+        var = sum((x - mean) ** 2 for x in nets) / (len(nets) - 1)
+        if var > 0:
+            tstat = mean / ((var ** 0.5) / (len(nets) ** 0.5))
+    return {"trades": len(nets), "gross_r": round(sum(grosses), 2),
+            "net_r": round(sum(nets), 2), "start": first,
+            "t": round(tstat, 2) if tstat is not None else None}
+
+
+_PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="120">
 <title>NSE Day Trader — Live</title>
 <script>try{var t=localStorage.getItem('nt-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
-:root{--bg1:#dfe9f3;--bg2:#eef1f4;--card:#ffffff;--text:#1a1a1a;--muted:#5a6b7a;--border:#dde3e8;--soft:#eef1f4;--softtext:#40536a;--bar:#e6ebef;--chartbg:#f7fafc;--chartborder:#e2e8f0;--link:#0b5cad;--waitbg:#fff7e0;--waitborder:#ecd28a;--waittext:#5c4a00}
-html.dark{--bg1:#0b1526;--bg2:#0e1a2e;--card:#16233a;--text:#e8eef5;--muted:#93a5b8;--border:#2a3c58;--soft:#1d2f4d;--softtext:#b8c7da;--bar:#24344f;--chartbg:#101c30;--chartborder:#2a3c58;--link:#6db3f2;--waitbg:#3a3013;--waitborder:#8a7433;--waittext:#f0d48a}
+:root{--bg1:#dfe9f3;--bg2:#eef1f4;--card:#ffffff;--text:#1a1a1a;--muted:#5a6b7a;--border:#dde3e8;--soft:#eef1f4;--softtext:#40536a;--chartbg:#f7fafc;--chartborder:#e2e8f0;--link:#0b5cad;--waitbg:#fff7e0;--waitborder:#ecd28a;--waittext:#5c4a00}
+html.dark{--bg1:#0b1526;--bg2:#0e1a2e;--card:#16233a;--text:#e8eef5;--muted:#93a5b8;--border:#2a3c58;--soft:#1d2f4d;--softtext:#b8c7da;--chartbg:#101c30;--chartborder:#2a3c58;--link:#6db3f2;--waitbg:#3a3013;--waitborder:#8a7433;--waittext:#f0d48a}
 *{box-sizing:border-box}
 body{font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 260px);margin:0;padding:16px;color:var(--text)}
 .wrap{max-width:560px;margin:0 auto}
-h1{font-size:21px;margin:0 0 2px;color:var(--text)}
 .muted{color:var(--muted);font-size:13px}
-#clock{font-size:25px;font-weight:800;background:linear-gradient(135deg,#102a43,#0b5cad);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;margin:10px 0 14px;box-shadow:0 4px 14px rgba(16,42,67,.25);letter-spacing:.4px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.08);animation:fadeUp .45s ease both}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.08)}
 .sym{font-size:18px;font-weight:700;margin-bottom:2px}
-.badge{border-radius:9px;padding:10px;font-weight:800;font-size:20px;text-align:center;margin:10px 0 8px;color:#fff}
+.badge{border-radius:9px;padding:10px;font-weight:800;font-size:17px;text-align:center;margin:10px 0 8px;color:#fff}
 .badge.buy{background:linear-gradient(180deg,#0d9440,#0a7a33)}
 .badge.skip{background:linear-gradient(180deg,#cf8500,#b26a00)}
 .badge.watch{background:var(--soft);color:var(--softtext)}
-.confbar{height:12px;background:var(--bar);border-radius:6px;overflow:hidden;margin:8px 0 4px}
-.conffill{height:100%;border-radius:6px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,122,51,.45)}70%{box-shadow:0 0 0 16px rgba(10,122,51,0)}100%{box-shadow:0 0 0 0 rgba(10,122,51,0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-p{margin:6px 0;font-size:14px;line-height:1.5}
+p{margin:6px 0;font-size:14px;line-height:1.55}
 .action{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.55;margin-bottom:10px}
 .action.go{background:linear-gradient(180deg,#0d9440,#0a7a33);color:#fff;font-size:16px}
 .action.wait{background:var(--waitbg);border:1px solid var(--waitborder);color:var(--waittext)}
-.sched{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;color:var(--softtext);margin-bottom:12px}
-.controls{display:flex;gap:8px;margin-bottom:8px}
-.controls select{flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
-.controls button{padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;cursor:pointer;white-space:nowrap}
-.chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--softtext);font-size:13px;font-weight:600;cursor:pointer}
-.chip.on{background:#0b5cad;color:#fff;border-color:#0b5cad}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--link);font-weight:600;font-size:14px;padding:4px 0}
+.sched{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.65;color:var(--softtext);margin-bottom:12px}
 svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--chartborder);border-radius:8px;margin-top:6px}
 .foot{color:var(--muted);font-size:12px;margin-top:4px}
 .readout{font-size:13px;color:var(--softtext);background:var(--soft);border-radius:8px;padding:6px 9px;margin-top:6px}
-.fullbtn{margin:2px 0 6px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--soft);color:var(--link);font-size:13px;font-weight:600;cursor:pointer}
+.fullbtn{margin:6px 0 2px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--soft);color:var(--link);font-size:13px;font-weight:600;cursor:pointer}
 #detail{position:fixed;inset:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));overflow-y:auto;z-index:60;padding:16px}
 .dwrap{max-width:560px;margin:0 auto}
 #dbtn{padding:9px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:12px}
@@ -866,30 +712,24 @@ svg{width:100%;height:auto;background:var(--chartbg);border:1px solid var(--char
 .stat b{font-size:16px}
 #dchart svg{height:190px}
 .sticky{position:sticky;top:8px;z-index:50;background:linear-gradient(180deg,var(--bg1),var(--bg2));border-radius:16px;padding:10px;box-shadow:0 6px 18px rgba(16,42,67,.12);margin-bottom:12px}
-.hero{background:linear-gradient(135deg,#102a43,#0b5cad);border-radius:12px;padding:12px 14px;color:#fff;box-shadow:0 4px 14px rgba(16,42,67,.25)}
-.hero h1{color:#fff;font-size:20px}
+.hero{background:linear-gradient(135deg,#102a43,#0b5cad);border-radius:12px;padding:12px 14px;color:#fff}
+.hero h1{color:#fff;font-size:20px;margin:0}
 .titlerow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #themeBtn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-size:13px;cursor:pointer;white-space:nowrap}
 .herosub{color:rgba(255,255,255,.88);font-size:12.5px;margin-top:3px;line-height:1.65}
+.paperbadge{display:inline-block;background:#b26a00;color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin:4px 0}
 .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:800;font-size:11px;color:#fff}
 .pill.open{background:#0d9440}
 .pill.closed{background:#7c8a99}
-#clock{font-size:23px;font-weight:800;color:#fff;background:none;box-shadow:none;border-radius:0;padding:6px 0 1px;margin:0;text-align:center;letter-spacing:.4px}
+#clock{font-size:23px;font-weight:800;color:#fff;padding:6px 0 1px;text-align:center}
 .tabbar{display:flex;gap:6px;margin-top:8px}
 .tabbtn{flex:1;padding:9px 2px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--softtext);font-weight:700;font-size:13px;cursor:pointer}
 .tabbtn.on{background:#0b5cad;color:#fff;border-color:#0b5cad}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(16,42,67,.08)}
-.tile span{color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.6px;display:block;text-transform:uppercase}
-.tile b{font-size:18px;display:block;margin:2px 0 1px}
-.tile small{font-size:11.5px;color:var(--muted);display:block}
-section{animation:fadeUp .35s ease both}
 .sechead{font-size:16px;margin:2px 0 10px}
 .arow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
 .asym{font-weight:700;font-size:13.5px;min-width:86px}
 .aname{flex:1;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aprice{font-weight:700;font-size:13.5px;white-space:nowrap}
-.arow .chg{font-size:12px;white-space:nowrap;min-width:58px;text-align:right}
 .sbadge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;color:#fff;white-space:nowrap}
 .sbadge.buy{background:#0a7a33}
 .sbadge.skip{background:#b26a00}
@@ -900,42 +740,34 @@ section{animation:fadeUp .35s ease both}
 <div class="sticky">
 <div class="hero">
 <div class="titlerow"><h1>NSE Day Trader</h1><button id="themeBtn" type="button">🌙 Dark</button></div>
-<div class="herosub">__STATUS__<br>Updated: __TS__ · page auto-refreshes every 2 minutes</div>
+<div class="paperbadge">PAPER ONLY — v6 failed the real-money test</div>
+<div class="herosub">__STATUS__<br>Updated: __TS__ · <span id="dataAge"></span> · auto-refresh 2 min</div>
 <div id="clock">--:--:--</div>
 </div>
 <div class="tabbar"><button type="button" class="tabbtn on" data-tab="today">Today</button><button type="button" class="tabbtn" data-tab="signals">Signals</button><button type="button" class="tabbtn" data-tab="all">All Companies</button><button type="button" class="tabbtn" data-tab="history">History</button></div>
 </div>
-<script>
-function tick(){try{document.getElementById('clock').textContent=
-new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}}
-tick();setInterval(tick,1000);
-</script>
-__TILES__
 <section id="tab-today">
 __ACTION__
-__SCHEDULE__
-__STATS__
-__CONTROLS__
-<div id="nocards" class="sched" style="display:none">No company matches this filter.</div>
+<h2 class="sechead">Open paper trades</h2>
 __CARDS__
+__RECORD__
 <div class="foot">__BRAINLABEL__ This page never places orders.</div>
 </section>
 <section id="tab-signals" style="display:none">
 <h2 class="sechead">Today's breakouts</h2>
 __SIGNALS__
-__NEAR__
 </section>
 <section id="tab-all" style="display:none">
 <h2 class="sechead">All companies</h2>
 __ALLROWS__
 </section>
 <section id="tab-history" style="display:none">
-<h2 class="sechead">Recent days</h2>
+<h2 class="sechead">All days</h2>
 __HISTORY__
 </section>
 </div>
 <div id="detail" style="display:none"><div class="dwrap">
-<button id="dbtn" type="button">← All companies</button>
+<button id="dbtn" type="button">← Back</button>
 <div id="dtitle"></div>
 <div id="dbadge"></div>
 <div id="dchart"></div>
@@ -943,17 +775,12 @@ __HISTORY__
 </div></div>
 <script type="application/json" id="cdata">__CDATA__</script>
 <script>
-// Refresh strategy: the page is server-rendered (cards/charts), so a
-// fetch(status.json) update would need a second full renderer in JS.
-// Instead the 2-minute reload preserves tab/filter/picker/detail/scroll
-// in sessionStorage, so the refresh no longer resets the view.
 var UPDATED_EPOCH=__UPDATED_EPOCH__;
-function saveView(){
-  try{sessionStorage.setItem('nt-view',JSON.stringify({
-    tab:(document.querySelector('.tabbtn.on')||{}).dataset?document.querySelector('.tabbtn.on').dataset.tab:'today',
-    chip:chipF,picker:document.getElementById('picker').value,
-    detail:detailSym,scroll:window.scrollY}))}catch(e){}
-}
+function tick(){try{document.getElementById('clock').textContent=
+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}catch(e){}
+var age=Math.max(0,Math.round((Date.now()/1000-UPDATED_EPOCH)/60));
+document.getElementById('dataAge').textContent='data '+age+' min old';}
+tick();setInterval(tick,1000);
 function staleCheck(){
   var el=document.getElementById('staleWarn'); if(!el)return;
   var ageMin=(Date.now()/1000-UPDATED_EPOCH)/60;
@@ -963,26 +790,12 @@ function staleCheck(){
   el.innerHTML=(inHours&&ageMin>10)?'<div class="action wait">⚠ <b>Data is over 10 minutes old</b> ('+Math.round(ageMin)+' min). Do not act until it refreshes.</div>':'';
 }
 staleCheck();setInterval(staleCheck,30000);
-var chipF='ALL';
 var detailSym=null;
-function applyFilter(){
-  var sym=document.getElementById('picker').value, shown=0;
-  document.querySelectorAll('#tab-today .card').forEach(function(c){
-    var ok=(sym==='ALL'||c.dataset.sym===sym)&&(chipF==='ALL'||c.dataset.verdict===chipF);
-    c.style.display=ok?'':'none'; if(ok)shown++;
-  });
-  document.getElementById('nocards').style.display=shown?'none':'';
+function saveView(){
+  try{sessionStorage.setItem('nt-view',JSON.stringify({
+    tab:(document.querySelector('.tabbtn.on')||{dataset:{}}).dataset.tab||'today',
+    detail:detailSym,scroll:window.scrollY}))}catch(e){}
 }
-document.getElementById('picker').addEventListener('change',function(){
-  if(this.value==='ALL'){closeDetail(); applyFilter();}
-  else{openDetail(this.value);}
-});
-document.querySelectorAll('.chip').forEach(function(ch){
-  ch.addEventListener('click',function(){
-    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
-    ch.classList.add('on'); chipF=ch.dataset.f; applyFilter(); saveView();
-  });
-});
 var tb=document.getElementById('themeBtn');
 function themeLabel(){tb.textContent=document.documentElement.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
 tb.addEventListener('click',function(){
@@ -1002,8 +815,36 @@ document.querySelectorAll('.tabbtn').forEach(function(b){
   b.addEventListener('click',function(){showTab(b.dataset.tab); saveView();});
 });
 var CDATA=JSON.parse(document.getElementById('cdata').textContent);
-var moved=null;
 function fmt(v){return (v===null||v===undefined)?'—':v}
+var CHARTS=null;
+function slotTime(slot){var m=555+slot*5,h=Math.floor(m/60),mm=m%60;
+  return (h%12||12)+':'+(mm<10?'0':'')+mm+' '+(h<12?'AM':'PM');}
+function buildChart(c){
+  if(!c||!c.pts||c.pts.length<2)return '<p class="muted">Chart not available yet.</p>';
+  var pts=c.pts,W=330,H=120,PAD=6;
+  var closes=pts.map(function(p){return p[1]});
+  var lo=Math.min(Math.min.apply(null,closes),c.or_low||1e18);
+  var hi=Math.max(Math.max.apply(null,closes),c.or_high||-1e18);
+  if(hi<=lo)hi=lo+1;
+  function X(i){return PAD+i*(W-2*PAD)/(pts.length-1)}
+  function Y(p){return H-PAD-(p-lo)/(hi-lo)*(H-2*PAD)}
+  var line=pts.map(function(p,i){return X(i).toFixed(1)+','+Y(p[1]).toFixed(1)}).join(' ');
+  var area=line+' '+X(pts.length-1).toFixed(1)+','+(H-PAD)+' '+X(0).toFixed(1)+','+(H-PAD);
+  var lines='';
+  [[c.or_high,'#0a7a33','OR high'],[c.or_low,'#c0392b','OR low']].forEach(function(a){
+    if(a[0]==null)return; var y=Y(a[0]);
+    lines+='<line x1="'+PAD+'" x2="'+(W-PAD)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+a[1]+'" stroke-width="1" stroke-dasharray="4 3"/><text x="'+(W-PAD-66)+'" y="'+(y>12?y-2:y+9).toFixed(1)+'" font-size="8" fill="'+a[1]+'">'+a[2]+' '+a[0].toFixed(1)+'</text>';
+  });
+  var data=pts.map(function(p){return p[1].toFixed(2)+'|'+slotTime(p[0])}).join(',');
+  return '<div class="chartwrap"><div class="readout">Last Rs '+closes[closes.length-1].toFixed(2)+' — touch or drag on the chart to see any point</div>'
+    +'<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" data-lo="'+lo.toFixed(2)+'" data-hi="'+hi.toFixed(2)+'" data-pts="'+data+'">'
+    +'<polygon points="'+area+'" fill="rgba(11,92,173,.10)"/>'
+    +'<polyline points="'+line+'" fill="none" stroke="#0b5cad" stroke-width="1.6"/>'+lines
+    +'<line class="vline" y1="0" y2="'+H+'" stroke="#0b5cad" stroke-width="1" opacity=".45" style="display:none"/>'
+    +'<circle class="dot" r="4.5" fill="#0b5cad" stroke="#ffffff" stroke-width="1.5" style="display:none"/>'
+    +'<text x="'+PAD+'" y="10" font-size="8" fill="#5a6b7a">High '+fmt(c.day_high)+'</text>'
+    +'<text x="'+PAD+'" y="'+(H-3)+'" font-size="8" fill="#5a6b7a">Low '+fmt(c.day_low)+'</text></svg></div>';
+}
 function openDetail(sym){
   var d=CDATA[sym]; if(!d)return;
   detailSym=sym; saveView();
@@ -1012,39 +853,29 @@ function openDetail(sym){
   var verdict=d.verdict||(d.state==='watching'?'WATCHING':'WAITING');
   var cls=verdict==='BUY'?'buy':(verdict==='SKIP'?'skip':'watch');
   var note='';
-  if(verdict==='BUY'){note='<p>Paper signal · Alert <b>'+fmt(d.alert_time)+'</b> · Current price <b>Rs '+fmt(d.price)+'</b><br>Status: <b>'+fmt(d.signal_status_label)+'</b>'+(d.too_late?'<br><b>⚠ Too late — do not chase.</b>':'')+'<br>Buy near <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>For Rs 1,000 risk: qty <b>'+fmt(d.qty)+'</b> · position about <b>Rs '+fmt(d.position_rs)+'</b> · estimated cost <b>Rs '+fmt(d.cost_rs)+' ('+fmt(d.cost_r)+'R)</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
-  else if(d.state==='breakout'){note='<p><b>Do nothing.</b> '+fmt(d.msg)+'</p>';}
-  else if(d.state==='watching'){note='<p><b>Do nothing yet.</b> No breakout — a buy can only appear if the price crosses Rs '+fmt(d.or_high)+'.</p>';}
+  if(verdict==='BUY'){note='<p>Candle closed <b>'+fmt(d.candle_close_time)+'</b> · alert sent <b>'+fmt(d.run_time)+'</b><br>Status: <b>'+fmt(d.signal_status_label)+'</b>'+(d.expired?'<br><b>Expired '+fmt(d.expiry_time)+' — do not chase.</b>':'')+(d.too_late?'<br><b>⚠ Too late — do not chase.</b>':'')+'<br>Entry <b>Rs '+fmt(d.entry)+'</b> · Stop <b>Rs '+fmt(d.stop)+'</b> · Targets <b>Rs '+fmt(d.target1)+' / '+fmt(d.target2)+'</b><br>For Rs 1,000 risk: qty <b>'+fmt(d.qty)+'</b> · position about <b>Rs '+fmt(d.position_rs)+'</b> · estimated cost <b>Rs '+fmt(d.cost_rs)+' ('+fmt(d.cost_r)+'R)</b><br>Brain: <b>'+fmt(d.brain_bar)+'</b><br>Sell half at Target 1, keep the rest for Target 2. Sell everything left by 3:15 PM</p>';}
+  else if(d.state==='breakout'){note='<p><b>Do nothing.</b> '+fmt(d.msg)+'<br>Brain: <b>'+fmt(d.brain_bar)+'</b> · score fixed at '+fmt(d.candle_close_time)+'</p>';}
+  else if(d.state==='watching'){var dist=(d.price&&d.or_high)?' ('+((d.or_high/d.price-1)*100).toFixed(2)+'% below)':'';note='<p><b>Do nothing yet.</b> Price Rs '+fmt(d.price)+' · range high Rs '+fmt(d.or_high)+dist+'.</p>';}
   else{note='<p>'+fmt(d.msg)+'</p>';}
   document.getElementById('dbadge').innerHTML='<div class="badge '+cls+'">'+verdict+'</div>'+note;
   var stats=[['Open','Rs '+fmt(d.day_open)],['Day high','Rs '+fmt(d.day_high)],['Day low','Rs '+fmt(d.day_low)],['Opening range','Rs '+fmt(d.or_low)+' – '+fmt(d.or_high)]];
-  if(d.state==='breakout'){stats.push(['Brain confidence',fmt(d.brain_pct)+'% (needs 60%)'],['Candle body',fmt(d.body_pct)+'%'],['Breakout entry','Rs '+fmt(d.entry)],['Stop loss','Rs '+fmt(d.stop)],['Target 1','Rs '+fmt(d.target1)],['Target 2','Rs '+fmt(d.target2)]);}
-  stats.push(['Bars today',fmt(d.bars_seen)]);
+  if(d.state==='breakout'){stats.push(['Brain',fmt(d.brain_bar)],['Breakout entry','Rs '+fmt(d.entry)],['Stop loss','Rs '+fmt(d.stop)],['Target 1','Rs '+fmt(d.target1)],['Target 2','Rs '+fmt(d.target2)]);}
   document.getElementById('dstats').innerHTML=stats.map(function(s){return '<div class="stat"><span>'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join('');
-  var card=document.querySelector('.card[data-sym="'+sym+'"]');
-  var wrap=card?card.querySelector('.chartwrap'):null;
   var slot=document.getElementById('dchart');
-  slot.innerHTML='';
-  if(wrap){moved={node:wrap,parent:wrap.parentElement,next:wrap.nextSibling}; slot.appendChild(wrap);}
-  else if(d.chart){slot.innerHTML=d.chart; bindCharts(slot);}
-  else{slot.innerHTML='<p class="muted">Chart not available yet.</p>';}
+  slot.innerHTML='<p class="muted">Loading chart…</p>';
+  function show(){slot.innerHTML=buildChart(CHARTS?CHARTS[sym]:null); bindCharts(slot);}
+  if(CHARTS){show();}
+  else{fetch('charts.json').then(function(r){return r.json()}).then(function(j){CHARTS=j;show();}).catch(function(){slot.innerHTML='<p class="muted">Chart could not load.</p>';});}
   var det=document.getElementById('detail');
   det.style.display='block'; det.scrollTop=0;
   document.body.style.overflow='hidden';
 }
 function closeDetail(){
   detailSym=null; saveView();
-  if(moved){
-    if(moved.next){moved.parent.insertBefore(moved.node,moved.next);}
-    else{moved.parent.appendChild(moved.node);}
-    moved=null;
-  }
   document.getElementById('detail').style.display='none';
   document.body.style.overflow='';
 }
-document.getElementById('dbtn').addEventListener('click',function(){
-  document.getElementById('picker').value='ALL'; closeDetail(); applyFilter();
-});
+document.getElementById('dbtn').addEventListener('click',closeDetail);
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-open]');
   if(b){openDetail(b.dataset.open);}
@@ -1063,7 +894,6 @@ function bindCharts(root){root.querySelectorAll('svg.chart').forEach(function(sv
     vl.setAttribute('x1',p.x.toFixed(1)); vl.setAttribute('x2',p.x.toFixed(1)); vl.style.display='';
     if(readout)readout.innerHTML='<b>Rs '+pts[i].v.toFixed(2)+'</b> · '+pts[i].t;
   }
-  function hide(){dot.style.display='none'; vl.style.display='none'; if(readout)readout.textContent=lastTxt;}
   function ev(e){
     var r=svg.getBoundingClientRect();
     var x=(e.clientX-r.left)/r.width*W;
@@ -1074,28 +904,287 @@ function bindCharts(root){root.querySelectorAll('svg.chart').forEach(function(sv
   svg.addEventListener('pointerdown',function(e){try{svg.setPointerCapture(e.pointerId)}catch(err){} ev(e);});
   svg.addEventListener('pointermove',function(e){if(e.buttons>0)ev(e);});
 });}
-bindCharts(document);
 window.addEventListener('beforeunload',saveView);
-// Restore view after the 2-minute auto-refresh.
 try{
   var v=JSON.parse(sessionStorage.getItem('nt-view')||'null');
   if(v){
-    if(v.chip){chipF=v.chip;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.dataset.f===chipF)});}
-    if(v.picker)document.getElementById('picker').value=v.picker;
     if(v.tab)showTab(v.tab);
-    applyFilter();
     if(v.detail&&CDATA[v.detail])openDetail(v.detail);
     else if(v.scroll)window.scrollTo(0,v.scroll);
   }
 }catch(e){}
 </script>
-</body></html>"""
+</body></html>
+"""
+
+
+
+def _brain_bar(r):
+    return "passed the bar" if (r.get("brain_pct") or 0) >= 60 else "below the bar"
+
+
+def _card(r):
+    """B3 field order. No exact brain % anywhere (B1)."""
+    sym, name = r["symbol"], r["name"]
+    fixed = r.get("score_fixed_time") or r.get("candle_close_time") or "—"
+    if r.get("verdict") == "BUY":
+        status = r.get("signal_status_label", "Open")
+        if r.get("expired") and r.get("signal_status") == "open":
+            status += " · expired %s — do not chase" % r.get("expiry_time", "")
+        elif r.get("signal_status") == "open":
+            status += " · expires %s" % r.get("expiry_time", "")
+        if r.get("too_late"):
+            status += " · ⚠ too late, price ran past entry"
+        body = (
+            '<div class="badge buy">BUY — %s</div>'
+            '<div class="sym">%s — %s</div>'
+            '<p>Candle closed <b>%s</b> · alert sent <b>%s</b> · score fixed at %s<br>'
+            'Current <b>Rs %s</b> · entry <b>Rs %s</b><br>'
+            'Stop <b>Rs %s</b><br>'
+            'Targets <b>Rs %s / %s</b> — sell half at Target 1, rest at '
+            'Target 2, everything left by 3:15 PM<br>'
+            'For Rs 1,000 risk: qty <b>%s</b> · position about <b>Rs %s</b><br>'
+            'Estimated cost <b>Rs %s (%.3fR)</b><br>'
+            'Brain: <b>%s</b></p>'
+            % (status, sym, name, r.get("candle_close_time", "—"),
+               r.get("run_time") or r.get("candle_close_time", "—"), fixed,
+               r.get("price", "—"), r.get("entry", "—"), r.get("stop", "—"),
+               r.get("target1", "—"), r.get("target2", "—"),
+               r.get("qty", "—"),
+               format(r["position_rs"], ",") if r.get("position_rs") else "—",
+               r.get("cost_rs", "—"), r.get("cost_r") or 0, _brain_bar(r)))
+        vattr = "BUY"
+    elif r.get("state") == "breakout":
+        body = (
+            '<div class="sym">%s — %s</div>'
+            '<div class="badge skip">SKIP</div>'
+            '<p><b>Do nothing.</b> %s<br>'
+            'Brain: <b>%s</b> · score fixed at %s</p>'
+            % (sym, name, r.get("msg", "Breakout rejected"),
+               _brain_bar(r), fixed))
+        vattr = "SKIP"
+    elif r.get("state") == "watching":
+        dist = ""
+        if r.get("price") is not None and r.get("or_high"):
+            dist = " · %.2f%% below the range high" % (
+                (r["or_high"] / r["price"] - 1) * 100)
+        body = (
+            '<div class="sym">%s — %s</div>'
+            '<div class="badge watch">WATCHING</div>'
+            '<p>Price <b>Rs %s</b> · range high <b>Rs %s</b>%s<br>'
+            '<b>Do nothing yet.</b></p>'
+            % (sym, name, r.get("price", "—"), r.get("or_high", "—"), dist))
+        vattr = "WATCHING"
+    else:
+        body = ('<div class="sym">%s — %s</div>'
+                '<div class="badge watch">WAITING</div><p>%s</p>'
+                % (sym, name, r.get("msg", "")))
+        vattr = "WAITING"
+    glow = (' style="animation:pulse 1.8s infinite"'
+            if r.get("verdict") == "BUY" and r.get("actionable") else "")
+    return ('<div class="card" data-sym="%s" data-verdict="%s"%s>%s'
+            '<button type="button" class="fullbtn" data-open="%s">'
+            'Chart &amp; details →</button></div>'
+            % (sym, vattr, glow, body, sym))
+
+
+def render(results, market_open, nifty=None):
+    ts = now_ist().strftime("%d %b %Y, %I:%M %p IST")
+    prio = {"BUY": 0, "watching": 1, "waiting": 2}
+    results = sorted(results, key=lambda r: prio.get(
+        r.get("verdict") or r.get("state"), 3))
+    buys = [r for r in results if r.get("verdict") == "BUY"]
+    # ---- All Companies compact rows ----
+    arows = ""
+    for r in sorted(results, key=lambda r: r["symbol"]):
+        v = r.get("verdict") or ("WATCHING" if r.get("state") == "watching"
+                                 else "WAITING")
+        cls = {"BUY": "buy", "SKIP": "skip"}.get(v, "watch")
+        price = ("Rs %s" % r["price"]) if r.get("price") is not None else "—"
+        arows += ('<div class="arow" data-open="%s"><span class="asym">%s</span>'
+                  '<span class="aname">%s</span><span class="aprice">%s</span>'
+                  '<span class="sbadge %s">%s</span></div>'
+                  % (r["symbol"], r["symbol"], r["name"], price, cls, v))
+    # ---- History: every journal day, every alert, net R, cumulative ----
+    hist = history_data()
+    rec = live_record(hist)
+    if hist:
+        running = {}
+        total_net = 0.0
+        total_trades = 0
+        for date_s, buys_n, oc, trades in reversed(hist):
+            day_net = sum(t["net_r"] for t in trades if t["net_r"] is not None)
+            day_n = sum(1 for t in trades if t["net_r"] is not None)
+            total_net += day_net
+            total_trades += day_n
+            running[date_s] = (day_net, day_n, total_net, total_trades)
+        hrows = ('<div class="sched"><b>All days, net R after estimated '
+                 'costs:</b> %+.2fR over %d graded trade%s. Exit graded on '
+                 'the complete plan — half at Target 1, half at Target 2 / '
+                 'stop / 3:15 PM. Where only journal closes survive it is '
+                 'close-based (wicks missed) and labelled. Paper only.</div>'
+                 % (total_net, total_trades, "" if total_trades == 1 else "s"))
+        for date_s, buys_n, oc, trades in hist:
+            try:
+                dlabel = datetime.datetime.strptime(
+                    date_s, "%Y-%m-%d").strftime("%a %d %b %Y")
+            except Exception:
+                dlabel = date_s
+            day_net, day_n, run_net, run_n = running[date_s]
+            if not trades:
+                line = "no signals"
+            elif day_n:
+                line = ("net %+.2fR (%d trades) · cumulative %+.2fR (%d)"
+                        % (day_net, day_n, run_net, run_n))
+            else:
+                line = "net R pending"
+            tlines = "".join(
+                "<br>%s: %s · gross %sR − cost %sR = <b>net %sR</b>%s"
+                % (t["symbol"], t["outcome"] or "graded",
+                   "%+.2f" % t["gross_r"] if t["gross_r"] is not None else "—",
+                   "%.3f" % t["cost_r"] if t["cost_r"] is not None else "—",
+                   "%+.2f" % t["net_r"] if t["net_r"] is not None else "—",
+                   " (%s)" % t["approx"] if t.get("approx") else "")
+                for t in trades)
+            hrows += ('<div class="hrow"><b>%s</b><span>%d BUY alert%s</span>'
+                      '<span>%s</span>'
+                      '<span class="muted" style="flex-basis:100%%">%s</span></div>'
+                      % (dlabel, buys_n, "" if buys_n == 1 else "s", line,
+                         tlines.lstrip("<br>") if tlines else "no trades"))
+        history_html = hrows
+    else:
+        history_html = ('<div class="sched">No journal days yet — history '
+                        'starts with the first session.</div>')
+    # ---- B2 record / exam / gate strip ----
+    start_txt = rec["start"] or "—"
+    t_txt = ("%+.2f" % rec["t"]) if rec["t"] is not None else "—"
+    record_html = (
+        '<div class="sched"><b>Live paper record</b> (from %s): %d graded '
+        'trades · gross %+.2fR · <b>net %+.2fR</b> after estimated costs.<br>'
+        '<b>Latest exam:</b> net −0.130R/trade, 113 trades, 23 Dec — '
+        'below zero after costs.<br>'
+        '<b>Real-money gate:</b> %d / 80 trades · t %s / 3 · net must be '
+        'above 0. Gate not passed — paper only.</div>'
+        % (start_txt, rec["trades"], rec["gross_r"], rec["net_r"],
+           rec["trades"], t_txt))
+    # ---- detail data (slim; charts load on open from charts.json) ----
+    detail = {}
+    charts = {}
+    for r in results:
+        detail[r["symbol"]] = {k: r.get(k) for k in (
+            "name", "price", "chg_pct", "date", "state", "verdict",
+            "body_pct", "entry", "stop", "target1", "target2", "or_high",
+            "or_low", "day_open", "day_high", "day_low", "bars_seen", "msg",
+            "candle_close_time", "run_time", "expiry_time", "expired",
+            "signal_status_label", "too_late", "qty", "position_rs",
+            "cost_rs", "cost_r")}
+        detail[r["symbol"]]["brain_bar"] = (
+            _brain_bar(r) if r.get("state") == "breakout" else None)
+        if r.get("chart_points"):
+            charts[r["symbol"]] = {
+                "pts": r["chart_points"], "or_high": r.get("or_high"),
+                "or_low": r.get("or_low"), "day_high": r.get("day_high"),
+                "day_low": r.get("day_low")}
+    cdata = json.dumps(detail, separators=(",", ":"))
+    # ---- cards: Today = open paper trades; Signals = all breakouts ----
+    open_buys = [r for r in buys
+                 if r.get("signal_status") in ("open", "target1")]
+    today_cards = "".join(_card(r) for r in open_buys)
+    if not today_cards:
+        today_cards = ('<div class="sched">No open paper trades right now. '
+                       'All companies are in the All Companies tab.</div>')
+    breakouts = [r for r in results if r.get("state") == "breakout"]
+    signals_html = "".join(_card(r) for r in breakouts) or (
+        '<div class="sched">No breakouts yet — signals appear here once a '
+        'price crosses its opening range.</div>')
+    # ---- action banner (B6 one line; expiry honoured) ----
+    n = now_ist()
+    mins = n.hour * 60 + n.minute
+    data_dates = [r["date"] for r in results if r.get("date")]
+    data_date = max(data_dates) if data_dates else None
+    today_s = n.date().isoformat()
+    holiday = bool(n.weekday() < 5 and mins >= OPEN_MIN
+                   and data_date and data_date < today_s)
+    effective_open = bool(market_open and data_date == today_s)
+    fresh = [r for r in buys if r.get("actionable")] if effective_open else []
+
+    def buy_lines(rows):
+        return "".join(
+            "<br>BUY <b>%s</b> · candle closed %s · alert %s · now Rs %s · "
+            "entry Rs %s · stop Rs %s · targets Rs %s / %s · %s%s%s"
+            % (r["symbol"], r.get("candle_close_time", "—"),
+               r.get("run_time") or "—", r.get("price", "—"),
+               r.get("entry", "—"), r.get("stop", "—"),
+               r.get("target1", "—"), r.get("target2", "—"),
+               r.get("signal_status_label", "Open"),
+               " · expired — do not chase" if r.get("expired")
+               and r.get("signal_status") == "open" else "",
+               " · ⚠ too late" if r.get("too_late") else "")
+            for r in rows)
+
+    if fresh:
+        action = ('<div class="action go">✅ ACTION NOW (paper signal):%s<br>'
+                  '<b>Sell half at Target 1, keep the rest for Target 2. '
+                  'Sell everything left by 3:15 PM — no overnight holding.</b></div>'
+                  % buy_lines(fresh))
+        rest = [r for r in buys if r not in fresh]
+        if rest:
+            action += ('<div class="action wait">Other signals today — '
+                       'do not chase:%s</div>' % buy_lines(rest))
+    elif effective_open and buys:
+        action = ('<div class="action wait">⏳ <b>No fresh buy right now — '
+                  'do not chase.</b> Signals today:%s</div>' % buy_lines(buys))
+    elif effective_open:
+        action = ('<div class="action wait">⏳ <b>No buy right now — do '
+                  'nothing.</b> Verdicts refresh every 5 minutes on '
+                  'completed candles.</div>')
+    elif holiday:
+        action = ('<div class="action wait">🌙 <b>Market closed today — '
+                  'holiday / no session.</b> Showing the last session '
+                  '(%s). Nothing to do.</div>' % data_date)
+        if buys:
+            action += ('<div class="action wait"><b>Signal closed</b> '
+                       '(last session):%s</div>' % buy_lines(buys))
+    elif n.weekday() < 5 and mins < OPEN_MIN + OR_BARS * 5 + 5:
+        action = ('<div class="action wait">⏳ <b>Do nothing now.</b> '
+                  'First verdicts come from <b>9:35 AM</b>, once the '
+                  'opening range and the first completed candle after it '
+                  'are in.</div>')
+    else:
+        d = n.date() + datetime.timedelta(days=1)
+        while d.weekday() >= 5:
+            d += datetime.timedelta(days=1)
+        action = ('<div class="action wait">🌙 <b>Market closed — nothing '
+                  'to do.</b> Next session: %s, 9:15 AM. First verdicts '
+                  'from 9:35 AM.</div>' % d.strftime("%A %d %b"))
+        if buys:
+            action += ('<div class="action wait"><b>Signal closed</b> — '
+                       'today\'s signals, for the record only:%s</div>'
+                       % buy_lines(buys))
+    stale_html = ""
+    if effective_open:
+        done_mins = [r.get("completed_bars", 0) * 5 + OPEN_MIN
+                     for r in results]
+        if done_mins and mins - max(done_mins) > 10:
+            stale_html = ('<div class="action wait">⚠ <b>Data may be '
+                          'stale</b> — last completed candle ended over '
+                          '10 minutes ago. Do not act until it '
+                          'refreshes.</div>')
+    action = stale_html + '<div id="staleWarn"></div>' + action
+    status = ('<span class="pill %s">● %s</span> %s · %d companies'
+              % ("open" if effective_open else "closed",
+                 "OPEN" if effective_open else "CLOSED",
+                 "Live tracking" if effective_open else
+                 ("Holiday / no session — last session %s" % data_date
+                  if holiday else "Showing the last session"),
+                 len(results)))
+    html = _PAGE
     html = (html.replace("__STATUS__", status).replace("__TS__", ts)
-            .replace("__TILES__", tiles)
-            .replace("__ACTION__", action).replace("__SCHEDULE__", schedule)
-            .replace("__STATS__", stats).replace("__CONTROLS__", controls)
-            .replace("__CARDS__", cards).replace("__SIGNALS__", signals_html)
-            .replace("__NEAR__", near_html).replace("__ALLROWS__", arows)
+            .replace("__ACTION__", action)
+            .replace("__RECORD__", record_html)
+            .replace("__CARDS__", today_cards)
+            .replace("__SIGNALS__", signals_html)
+            .replace("__ALLROWS__", arows)
             .replace("__HISTORY__", history_html)
             .replace("__BRAINLABEL__", brain_label())
             .replace("__UPDATED_EPOCH__", str(int(now_ist().timestamp())))
@@ -1103,12 +1192,15 @@ try{
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as fh:
         fh.write(html)
+    with open(os.path.join(DOCS, "charts.json"), "w") as fh:
+        json.dump(charts, fh, separators=(",", ":"))
     with open(os.path.join(DOCS, "status.json"), "w") as fh:
         # Additive fields only — existing keys/format unchanged.
         json.dump({"updated": ts, "market_open": market_open,
                    "effective_open": effective_open, "holiday": holiday,
                    "data_date": data_date, "paper_only": True,
                    "updated_epoch": int(now_ist().timestamp()),
+                   "live_record": rec,
                    "results": results}, fh, indent=1)
 
 
@@ -1127,7 +1219,7 @@ def main():
     if n.weekday() < 5 and mins >= OPEN_MIN + SESSION_BARS * 5:
         grade(state)
     save_state(state)
-    render(results, market_open, fetch_nifty())
+    render(results, market_open)  # NIFTY tile removed (B1); no fetch needed
     print("done:", [(r["symbol"], r.get("state"), r.get("verdict")) for r in results])
 
 
