@@ -143,6 +143,22 @@
    "entry_slot": 5,
    "stop": 1606.75,
    "target1": 1623.05
+  },
+  "ADANIPOWER:2026-12-29": {
+   "symbol": "ADANIPOWER",
+   "date": "2026-12-29",
+   "entry": 188.46,
+   "entry_slot": 3,
+   "stop": 187.66,
+   "target1": 189.26
+  },
+  "NAUKRI:2026-12-29": {
+   "symbol": "NAUKRI",
+   "date": "2026-12-29",
+   "entry": 1146.9,
+   "entry_slot": 4,
+   "stop": 1138.8,
+   "target1": 1155.0
   }
  },
  "graded_dates": [
