@@ -1923,6 +1923,22 @@
    "brain_pct": 37,
    "body_pct": 88.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TATACONSUM:2026-12-29": {
+   "symbol": "TATACONSUM",
+   "date": "2026-12-29",
+   "verdict": "SKIP",
+   "candle_close_time": "12:00 PM",
+   "alert_time": "12:00 PM",
+   "run_time": "12:06 PM",
+   "alert_epoch": 1798526208,
+   "entry": 1089.4,
+   "entry_slot": 32,
+   "stop": 1076.55,
+   "target1": 1102.25,
+   "brain_pct": 40,
+   "body_pct": 84.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
