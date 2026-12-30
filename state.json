@@ -3299,6 +3299,22 @@
    "brain_pct": 42,
    "body_pct": 81.2,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "GODREJPROP:2026-12-30": {
+   "symbol": "GODREJPROP",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "10:35 AM",
+   "alert_time": "10:35 AM",
+   "run_time": "10:35 AM",
+   "alert_epoch": 1798607129,
+   "entry": 1765.1,
+   "entry_slot": 15,
+   "stop": 1756.4,
+   "target1": 1773.8,
+   "brain_pct": 46,
+   "body_pct": 63.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
