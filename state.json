@@ -3283,6 +3283,22 @@
    "brain_pct": 39,
    "body_pct": 78.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "DIXON:2026-12-30": {
+   "symbol": "DIXON",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "10:30 AM",
+   "alert_time": "10:30 AM",
+   "run_time": "10:30 AM",
+   "alert_epoch": 1798606849,
+   "entry": 11412.0,
+   "entry_slot": 14,
+   "stop": 11017.0,
+   "target1": 11807.0,
+   "brain_pct": 42,
+   "body_pct": 81.2,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
