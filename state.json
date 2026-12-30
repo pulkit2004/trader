@@ -2851,6 +2851,54 @@
    "brain_pct": 45,
    "body_pct": 85.3,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ULTRACEMCO:2026-12-30": {
+   "symbol": "ULTRACEMCO",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "9:50 AM",
+   "alert_time": "9:50 AM",
+   "run_time": "9:50 AM",
+   "alert_epoch": 1798604436,
+   "entry": 11860.0,
+   "entry_slot": 6,
+   "stop": 11795.5,
+   "target1": 11924.5,
+   "brain_pct": 48,
+   "body_pct": 64.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "INDIGO:2026-12-30": {
+   "symbol": "INDIGO",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "9:50 AM",
+   "alert_time": "9:50 AM",
+   "run_time": "9:50 AM",
+   "alert_epoch": 1798604436,
+   "entry": 5438.0,
+   "entry_slot": 6,
+   "stop": 5387.25,
+   "target1": 5488.75,
+   "brain_pct": 41,
+   "body_pct": 79.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "PERSISTENT:2026-12-30": {
+   "symbol": "PERSISTENT",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "9:50 AM",
+   "alert_time": "9:50 AM",
+   "run_time": "9:50 AM",
+   "alert_epoch": 1798604436,
+   "entry": 6178.5,
+   "entry_slot": 6,
+   "stop": 6128.5,
+   "target1": 6228.5,
+   "brain_pct": 45,
+   "body_pct": 92.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
