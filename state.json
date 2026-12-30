@@ -3443,6 +3443,38 @@
    "brain_pct": 38,
    "body_pct": 60.6,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TORNTPHARM:2026-12-30": {
+   "symbol": "TORNTPHARM",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "2:35 PM",
+   "alert_time": "2:35 PM",
+   "run_time": "2:35 PM",
+   "alert_epoch": 1798621539,
+   "entry": 5125.5,
+   "entry_slot": 63,
+   "stop": 5095.25,
+   "target1": 5155.75,
+   "brain_pct": 34,
+   "body_pct": 40.0,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "IDFCFIRSTB:2026-12-30": {
+   "symbol": "IDFCFIRSTB",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "2:35 PM",
+   "alert_time": "2:35 PM",
+   "run_time": "2:35 PM",
+   "alert_epoch": 1798621539,
+   "entry": 81.56,
+   "entry_slot": 63,
+   "stop": 80.35,
+   "target1": 82.76,
+   "brain_pct": 37,
+   "body_pct": 88.4,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
