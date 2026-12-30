@@ -1,11 +1,11 @@
 {
- "updated": "30 Dec 2026, 04:07 PM IST",
+ "updated": "30 Dec 2026, 04:14 PM IST",
  "market_open": false,
  "effective_open": false,
  "holiday": false,
  "data_date": "2026-12-30",
  "paper_only": true,
- "updated_epoch": 1798627037,
+ "updated_epoch": 1798627472,
  "live_record": {
   "trades": 19,
   "gross_r": -4.76,
