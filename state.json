@@ -3075,6 +3075,22 @@
    "brain_pct": 42,
    "body_pct": 67.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "SOLARINDS:2026-12-30": {
+   "symbol": "SOLARINDS",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "10:05 AM",
+   "alert_time": "10:05 AM",
+   "run_time": "10:05 AM",
+   "alert_epoch": 1798605306,
+   "entry": 19895.0,
+   "entry_slot": 9,
+   "stop": 19780.0,
+   "target1": 20010.0,
+   "brain_pct": 53,
+   "body_pct": 0.0,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
