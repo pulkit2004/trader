@@ -3347,6 +3347,38 @@
    "brain_pct": 36,
    "body_pct": 52.4,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LGEINDIA:2026-12-30": {
+   "symbol": "LGEINDIA",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "11:55 AM",
+   "alert_time": "11:55 AM",
+   "run_time": "11:55 AM",
+   "alert_epoch": 1798611935,
+   "entry": 1648.3,
+   "entry_slot": 31,
+   "stop": 1635.65,
+   "target1": 1660.95,
+   "brain_pct": 30,
+   "body_pct": 46.2,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "LODHA:2026-12-30": {
+   "symbol": "LODHA",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "11:55 AM",
+   "alert_time": "11:55 AM",
+   "run_time": "11:55 AM",
+   "alert_epoch": 1798611935,
+   "entry": 1214.0,
+   "entry_slot": 31,
+   "stop": 1204.75,
+   "target1": 1223.25,
+   "brain_pct": 32,
+   "body_pct": 81.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
