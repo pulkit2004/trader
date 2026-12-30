@@ -3379,6 +3379,22 @@
    "brain_pct": 32,
    "body_pct": 81.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "COFORGE:2026-12-30": {
+   "symbol": "COFORGE",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "12:40 PM",
+   "alert_time": "12:40 PM",
+   "run_time": "12:40 PM",
+   "alert_epoch": 1798614640,
+   "entry": 2260.0,
+   "entry_slot": 40,
+   "stop": 2248.85,
+   "target1": 2271.15,
+   "brain_pct": 45,
+   "body_pct": 95.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
