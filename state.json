@@ -3427,6 +3427,22 @@
    "brain_pct": 39,
    "body_pct": 86.1,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "MAHABANK:2026-12-30": {
+   "symbol": "MAHABANK",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "2:10 PM",
+   "alert_time": "2:10 PM",
+   "run_time": "2:10 PM",
+   "alert_epoch": 1798620039,
+   "entry": 87.05,
+   "entry_slot": 58,
+   "stop": 86.65,
+   "target1": 87.46,
+   "brain_pct": 38,
+   "body_pct": 60.6,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
