@@ -3395,6 +3395,22 @@
    "brain_pct": 45,
    "body_pct": 95.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BOSCHLTD:2026-12-30": {
+   "symbol": "BOSCHLTD",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "12:50 PM",
+   "alert_time": "12:50 PM",
+   "run_time": "12:50 PM",
+   "alert_epoch": 1798615243,
+   "entry": 2820.0,
+   "entry_slot": 42,
+   "stop": 2800.0,
+   "target1": 2840.0,
+   "brain_pct": 36,
+   "body_pct": 50.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
