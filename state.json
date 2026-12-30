@@ -3411,6 +3411,22 @@
    "brain_pct": 36,
    "body_pct": 50.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "PHOENIXLTD:2026-12-30": {
+   "symbol": "PHOENIXLTD",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "1:50 PM",
+   "alert_time": "1:50 PM",
+   "run_time": "1:50 PM",
+   "alert_epoch": 1798618835,
+   "entry": 2412.0,
+   "entry_slot": 54,
+   "stop": 2389.45,
+   "target1": 2434.55,
+   "brain_pct": 39,
+   "body_pct": 86.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
