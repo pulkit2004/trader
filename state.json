@@ -3491,6 +3491,22 @@
    "brain_pct": 33,
    "body_pct": 62.1,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "YESBANK:2026-12-30": {
+   "symbol": "YESBANK",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "3:25 PM",
+   "alert_time": "3:25 PM",
+   "run_time": "3:25 PM",
+   "alert_epoch": 1798624532,
+   "entry": 21.45,
+   "entry_slot": 73,
+   "stop": 21.21,
+   "target1": 21.69,
+   "brain_pct": 35,
+   "body_pct": 78.8,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
