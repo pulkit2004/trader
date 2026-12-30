@@ -3315,6 +3315,22 @@
    "brain_pct": 46,
    "body_pct": 63.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "OBEROIRLTY:2026-12-30": {
+   "symbol": "OBEROIRLTY",
+   "date": "2026-12-30",
+   "verdict": "SKIP",
+   "candle_close_time": "11:00 AM",
+   "alert_time": "11:00 AM",
+   "run_time": "11:00 AM",
+   "alert_epoch": 1798608643,
+   "entry": 1724.2,
+   "entry_slot": 20,
+   "stop": 1711.85,
+   "target1": 1736.55,
+   "brain_pct": 38,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
