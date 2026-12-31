@@ -5347,6 +5347,22 @@
    "brain_pct": 36,
    "body_pct": 81.2,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "SWIGGY:2026-12-31": {
+   "symbol": "SWIGGY",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:25 PM",
+   "alert_time": "1:25 PM",
+   "run_time": "1:25 PM",
+   "alert_epoch": 1798703734,
+   "entry": 202.96,
+   "entry_slot": 49,
+   "stop": 200.22,
+   "target1": 205.7,
+   "brain_pct": 31,
+   "body_pct": 56.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
