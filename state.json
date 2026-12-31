@@ -5363,6 +5363,38 @@
    "brain_pct": 31,
    "body_pct": 56.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "AUBANK:2026-12-31": {
+   "symbol": "AUBANK",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:40 PM",
+   "alert_time": "1:40 PM",
+   "run_time": "1:40 PM",
+   "alert_epoch": 1798704634,
+   "entry": 960.2,
+   "entry_slot": 52,
+   "stop": 950.35,
+   "target1": 970.05,
+   "brain_pct": 33,
+   "body_pct": 78.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LODHA:2026-12-31": {
+   "symbol": "LODHA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:40 PM",
+   "alert_time": "1:40 PM",
+   "run_time": "1:40 PM",
+   "alert_epoch": 1798704634,
+   "entry": 1216.5,
+   "entry_slot": 52,
+   "stop": 1206.3,
+   "target1": 1226.7,
+   "brain_pct": 41,
+   "body_pct": 85.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
