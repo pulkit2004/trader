@@ -4499,6 +4499,54 @@
    "brain_pct": 33,
    "body_pct": 36.5,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "CGPOWER:2026-12-31": {
+   "symbol": "CGPOWER",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:10 AM",
+   "alert_time": "10:10 AM",
+   "run_time": "10:10 AM",
+   "alert_epoch": 1798692038,
+   "entry": 755.55,
+   "entry_slot": 10,
+   "stop": 748.0,
+   "target1": 763.1,
+   "brain_pct": 50,
+   "body_pct": 82.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BSE:2026-12-31": {
+   "symbol": "BSE",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:10 AM",
+   "alert_time": "10:10 AM",
+   "run_time": "10:10 AM",
+   "alert_epoch": 1798692038,
+   "entry": 4091.0,
+   "entry_slot": 10,
+   "stop": 4037.65,
+   "target1": 4144.35,
+   "brain_pct": 40,
+   "body_pct": 76.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "EXIDEIND:2026-12-31": {
+   "symbol": "EXIDEIND",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:10 AM",
+   "alert_time": "10:10 AM",
+   "run_time": "10:10 AM",
+   "alert_epoch": 1798692038,
+   "entry": 398.35,
+   "entry_slot": 10,
+   "stop": 395.48,
+   "target1": 401.23,
+   "brain_pct": 56,
+   "body_pct": 50.8,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
