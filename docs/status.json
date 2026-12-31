@@ -1,11 +1,11 @@
 {
- "updated": "31 Dec 2026, 09:29 AM IST",
+ "updated": "31 Dec 2026, 09:30 AM IST",
  "market_open": true,
  "effective_open": true,
  "holiday": false,
  "data_date": "2026-12-31",
  "paper_only": true,
- "updated_epoch": 1798689555,
+ "updated_epoch": 1798689645,
  "live_record": {
   "trades": 19,
   "gross_r": -4.76,
@@ -21,9 +21,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2227.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2230.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ADANIPORTS",
@@ -31,9 +31,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1824.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1827.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "APOLLOHOSP",
@@ -41,9 +41,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 9497.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 9496.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ASIANPAINT",
@@ -51,9 +51,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2411.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2413.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "AXISBANK",
@@ -61,9 +61,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1393.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1395.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BAJAJ-AUTO",
@@ -71,9 +71,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 10394.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 10436.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BAJFINANCE",
@@ -81,9 +81,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1087.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1089.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BAJAJFINSV",
@@ -91,9 +91,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1807.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1810.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BEL",
@@ -101,9 +101,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 396.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 398.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BHARTIARTL",
@@ -111,9 +111,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1945.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1947.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "CIPLA",
@@ -121,9 +121,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1498.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1498.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "COALINDIA",
@@ -131,9 +131,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 382.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 382.65,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "DRREDDY",
@@ -141,9 +141,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1322.7,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1323.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "EICHERMOT",
@@ -151,9 +151,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 8369.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 8386.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ETERNAL",
@@ -161,9 +161,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 409.45,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 408.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GRASIM",
@@ -171,9 +171,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3109.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3115.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HCLTECH",
@@ -181,9 +181,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1406.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1410.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HDFCBANK",
@@ -191,9 +191,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 839.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 839.65,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HDFCLIFE",
@@ -201,9 +201,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 574.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 576.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HEROMOTOCO",
@@ -211,9 +211,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 5199.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 5210.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HINDALCO",
@@ -221,9 +221,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 912.45,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 914.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HINDUNILVR",
@@ -231,9 +231,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2115.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2116.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ICICIBANK",
@@ -241,9 +241,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1632.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1633.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "INDUSINDBK",
@@ -251,9 +251,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1003.55,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1001.85,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "INFY",
@@ -261,9 +261,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1094.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1094.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ITC",
@@ -271,9 +271,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 295.05,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 295.45,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "JIOFIN",
@@ -281,9 +281,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 196.88,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 197.14,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "JSWSTEEL",
@@ -291,9 +291,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1304.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1306.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "KOTAKBANK",
@@ -301,9 +301,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 514.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 515.75,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LT",
@@ -311,9 +311,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4172.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4172.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "M&M",
@@ -321,9 +321,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3373.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3375.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MARUTI",
@@ -331,9 +331,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 12760.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 12755.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MAXHEALTH",
@@ -341,9 +341,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1102.7,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1103.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NESTLEIND",
@@ -351,9 +351,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1283.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1284.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NTPC",
@@ -361,9 +361,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 314.05,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 314.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ONGC",
@@ -371,9 +371,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 215.81,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 215.72,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "POWERGRID",
@@ -381,9 +381,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 269.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 269.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "RELIANCE",
@@ -391,9 +391,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1218.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1220.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SBILIFE",
@@ -401,9 +401,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1711.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1713.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SBIN",
@@ -411,9 +411,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1077.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1078.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SHRIRAMFIN",
@@ -421,9 +421,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 826.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 828.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SUNPHARMA",
@@ -431,9 +431,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2160.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2150.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TATACONSUM",
@@ -441,9 +441,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1070.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1071.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TMPV",
@@ -451,9 +451,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 243.05,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 243.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TCS",
@@ -461,9 +461,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2484.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2482.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TECHM",
@@ -471,9 +471,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 904.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 904.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TITAN",
@@ -481,9 +481,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4729.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4726.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TRENT",
@@ -491,9 +491,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3279.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3285.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ULTRACEMCO",
@@ -501,9 +501,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 11600.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 11598.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "WIPRO",
@@ -511,9 +511,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 184.07,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 184.19,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ABB",
@@ -522,8 +522,8 @@
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
    "price": 7462.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ADANIENSOL",
@@ -531,9 +531,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1214.7,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1214.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ADANIGREEN",
@@ -541,9 +541,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1046.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1043.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ADANIPOWER",
@@ -551,9 +551,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 183.56,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 183.73,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BANKBARODA",
@@ -561,9 +561,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 288.05,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 287.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BOSCHLTD",
@@ -572,8 +572,8 @@
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
    "price": 2805.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "CHOLAFIN",
@@ -581,9 +581,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1694.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1696.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "DIVISLAB",
@@ -591,9 +591,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 13134.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 13106.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "DLF",
@@ -601,9 +601,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 771.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 771.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "DMART",
@@ -611,9 +611,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3498.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3497.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HAL",
@@ -621,9 +621,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 5350.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 5367.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HINDZINC",
@@ -631,9 +631,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 529.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 531.35,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HYUNDAI",
@@ -641,9 +641,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1785.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1787.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "IOC",
@@ -651,9 +651,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 146.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 146.07,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MOTHERSON",
@@ -661,9 +661,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 161.32,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 161.72,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PIDILITIND",
@@ -671,9 +671,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1578.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1575.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PNB",
@@ -681,9 +681,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 143.25,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 143.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SOLARINDS",
@@ -691,9 +691,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 20030.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 20020.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TATACAP",
@@ -701,9 +701,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 338.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 337.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TMCV",
@@ -711,9 +711,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 381.35,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 381.75,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TORNTPHARM",
@@ -721,9 +721,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 5112.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 5112.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TVSMOTOR",
@@ -731,9 +731,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4275.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4270.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "UNIONBANK",
@@ -741,9 +741,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 197.02,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 196.63,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "VAML",
@@ -751,9 +751,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 341.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 342.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "VBL",
@@ -761,9 +761,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 410.65,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 410.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "AMBUJACEM",
@@ -771,9 +771,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 318.25,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 318.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BAJAJHLDNG",
@@ -781,9 +781,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 11500.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 11495.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BPCL",
@@ -791,9 +791,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 294.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 294.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BRITANNIA",
@@ -801,9 +801,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4619.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4613.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "CGPOWER",
@@ -811,9 +811,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 744.95,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 745.95,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "CANBK",
@@ -821,9 +821,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 120.69,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 120.56,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "CUMMINSIND",
@@ -831,9 +831,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4174.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4179.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GAIL",
@@ -841,9 +841,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 178.85,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 179.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GODREJCP",
@@ -851,9 +851,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 838.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 839.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HDFCAMC",
@@ -861,9 +861,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2627.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2628.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "POWERINDIA",
@@ -871,9 +871,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 29335.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 29340.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "IRFC",
@@ -881,9 +881,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 74.22,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 74.39,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "JINDALSTEL",
@@ -891,9 +891,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1086.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1087.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LTM",
@@ -901,9 +901,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4066.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4065.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MAZDOCK",
@@ -911,9 +911,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1834.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1836.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MUTHOOTFIN",
@@ -921,9 +921,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2424.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2426.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "POLYCAB",
@@ -931,9 +931,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 7378.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 7380.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PFC",
@@ -941,9 +941,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 303.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 303.55,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ENRIN",
@@ -951,9 +951,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3264.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3262.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SIEMENS",
@@ -961,9 +961,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3705.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3703.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TATAPOWER",
@@ -971,9 +971,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 319.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 319.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TATASTEEL",
@@ -981,9 +981,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 156.55,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 156.85,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "VEDL",
@@ -991,9 +991,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 227.63,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 227.62,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "IDEA",
@@ -1001,9 +1001,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 9.88,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 9.89,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ZYDUSLIFE",
@@ -1011,9 +1011,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1293.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1293.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "360ONE",
@@ -1021,9 +1021,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1275.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1275.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "APLAPOLLO",
@@ -1031,9 +1031,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1562.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1565.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "AUBANK",
@@ -1041,9 +1041,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 954.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 953.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ATGL",
@@ -1051,9 +1051,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 447.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 447.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ABCAPITAL",
@@ -1061,9 +1061,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 398.15,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 399.35,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "APARINDS",
@@ -1071,9 +1071,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 14217.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 14308.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ASHOKLEY",
@@ -1081,9 +1081,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 131.55,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 131.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ASTRAL",
@@ -1091,9 +1091,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1113.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1110.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "AUROPHARMA",
@@ -1101,9 +1101,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1929.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1929.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BSE",
@@ -1111,9 +1111,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4026.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4025.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BANKINDIA",
@@ -1121,9 +1121,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 157.75,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 157.67,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MAHABANK",
@@ -1131,9 +1131,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 85.67,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 85.61,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BDL",
@@ -1141,9 +1141,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1051.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1054.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BHARATFORG",
@@ -1151,9 +1151,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1782.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1786.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BHEL",
@@ -1161,9 +1161,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 437.35,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 437.75,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GROWW",
@@ -1171,9 +1171,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 244.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 244.69,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BIOCON",
@@ -1182,8 +1182,8 @@
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
    "price": 435.35,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "BLUESTARCO",
@@ -1191,9 +1191,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1522.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1526.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "COCHINSHIP",
@@ -1201,9 +1201,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1039.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1040.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "COFORGE",
@@ -1211,9 +1211,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2242.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2239.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "COLPAL",
@@ -1221,9 +1221,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1586.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1588.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "CONCOR",
@@ -1231,9 +1231,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 387.65,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 387.95,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "DABUR",
@@ -1241,9 +1241,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 366.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 365.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "DIXON",
@@ -1251,9 +1251,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 11393.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 11427.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "EXIDEIND",
@@ -1261,9 +1261,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 393.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 394.05,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NYKAA",
@@ -1271,9 +1271,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 378.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 378.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "FEDERALBNK",
@@ -1281,9 +1281,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 341.7,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 341.35,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "FORTIS",
@@ -1291,9 +1291,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 897.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 897.05,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GVT&D",
@@ -1301,9 +1301,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3915.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3912.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GMRAIRPORT",
@@ -1311,9 +1311,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 90.91,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 90.94,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GLENMARK",
@@ -1321,9 +1321,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3350.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3329.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GODFRYPHLP",
@@ -1331,9 +1331,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1555.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1554.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "GODREJPROP",
@@ -1341,9 +1341,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1747.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1748.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HAVELLS",
@@ -1351,9 +1351,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1041.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1043.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HINDCOPPER",
@@ -1361,9 +1361,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 369.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 368.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "HINDPETRO",
@@ -1371,9 +1371,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 393.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 393.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ICICIGI",
@@ -1381,9 +1381,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1688.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1689.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "ICICIAMC",
@@ -1391,9 +1391,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2949.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2946.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "IDFCFIRSTB",
@@ -1401,9 +1401,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 80.59,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 80.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "INDIANB",
@@ -1411,9 +1411,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 838.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 837.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "INDHOTEL",
@@ -1421,9 +1421,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 915.75,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 917.25,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "IRCTC",
@@ -1431,9 +1431,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 428.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 428.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "IREDA",
@@ -1441,9 +1441,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 112.84,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 112.93,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "INDUSTOWER",
@@ -1452,8 +1452,8 @@
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
    "price": 355.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NAUKRI",
@@ -1461,9 +1461,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1130.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1130.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "INDIGO",
@@ -1471,9 +1471,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 5352.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 5355.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "JSWENERGY",
@@ -1481,9 +1481,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 477.95,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 478.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "JUBLFOOD",
@@ -1491,9 +1491,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 401.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 400.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "KEI",
@@ -1501,9 +1501,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3658.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3680.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "KALYANKJIL",
@@ -1511,9 +1511,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 710.75,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 708.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LTF",
@@ -1521,9 +1521,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 255.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 255.55,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LGEINDIA",
@@ -1531,9 +1531,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1638.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1638.2,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LICHSGFIN",
@@ -1541,9 +1541,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 547.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 546.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LAURUSLABS",
@@ -1551,9 +1551,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2644.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2632.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LENSKART",
@@ -1561,9 +1561,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 729.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 730.25,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LICI",
@@ -1571,9 +1571,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 389.45,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 389.65,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LODHA",
@@ -1581,9 +1581,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1203.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1205.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "LUPIN",
@@ -1591,9 +1591,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2103.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2100.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MRF",
@@ -1601,9 +1601,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 132900.0,
+   "price": 133000.0,
    "bars_seen": 3,
-   "completed_bars": 2
+   "completed_bars": 3
   },
   {
    "symbol": "M&MFIN",
@@ -1611,9 +1611,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 262.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 263.05,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MANKIND",
@@ -1621,9 +1621,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2793.6,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2793.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MARICO",
@@ -1631,9 +1631,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 932.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 932.6,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MFSL",
@@ -1641,9 +1641,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1409.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1404.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MEESHO",
@@ -1651,9 +1651,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 268.35,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 268.05,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MOTILALOFS",
@@ -1661,9 +1661,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1311.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1314.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MPHASIS",
@@ -1671,9 +1671,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2239.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2239.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "MCX",
@@ -1681,9 +1681,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 3848.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 3840.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NHPC",
@@ -1691,9 +1691,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 76.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 76.41,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NLCINDIA",
@@ -1701,9 +1701,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 208.63,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 208.87,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NMDC",
@@ -1711,9 +1711,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 63.17,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 63.23,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "NATIONALUM",
@@ -1721,9 +1721,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 286.75,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 287.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "OBEROIRLTY",
@@ -1731,9 +1731,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1710.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1710.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "OIL",
@@ -1741,9 +1741,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 421.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 421.45,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PAYTM",
@@ -1751,9 +1751,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1691.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1686.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "OFSS",
@@ -1761,9 +1761,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 9004.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 9009.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "POLICYBZR",
@@ -1771,9 +1771,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1256.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1254.7,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PIIND",
@@ -1781,9 +1781,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1241.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1241.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PAGEIND",
@@ -1791,9 +1791,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 28910.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 28875.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PATANJALI",
@@ -1801,9 +1801,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 234.45,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 235.45,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PERSISTENT",
@@ -1811,9 +1811,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 6099.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 6100.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PHOENIXLTD",
@@ -1821,9 +1821,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2434.4,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2431.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PREMIERENE",
@@ -1831,9 +1831,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 690.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 691.55,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "PRESTIGE",
@@ -1841,9 +1841,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1640.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1643.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "RECLTD",
@@ -1851,9 +1851,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 273.8,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 274.25,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "RADICO",
@@ -1861,9 +1861,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 4318.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 4320.3,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "RVNL",
@@ -1871,9 +1871,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 171.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 171.27,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SBICARD",
@@ -1881,9 +1881,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 520.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 521.15,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SRF",
@@ -1891,9 +1891,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2458.1,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2456.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SAIL",
@@ -1901,9 +1901,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 145.12,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 145.06,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SUPREMEIND",
@@ -1911,9 +1911,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 2890.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 2888.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SUZLON",
@@ -1921,9 +1921,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 30.19,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 30.26,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "SWIGGY",
@@ -1931,9 +1931,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 199.62,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 199.4,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TATACOMM",
@@ -1941,9 +1941,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1639.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1640.0,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "TIINDIA",
@@ -1951,9 +1951,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1951.3,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1953.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "UPL",
@@ -1961,9 +1961,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 467.2,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 466.9,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "UNITDSPR",
@@ -1971,9 +1971,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1326.9,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1328.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "VMM",
@@ -1981,9 +1981,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 83.37,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 83.5,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "VOLTAS",
@@ -1991,9 +1991,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1052.0,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1053.8,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "WAAREEENER",
@@ -2001,9 +2001,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 1848.5,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 1851.1,
+   "bars_seen": 4,
+   "completed_bars": 3
   },
   {
    "symbol": "YESBANK",
@@ -2011,9 +2011,9 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2026-12-31",
-   "price": 20.38,
-   "bars_seen": 3,
-   "completed_bars": 2
+   "price": 20.42,
+   "bars_seen": 4,
+   "completed_bars": 3
   }
  ]
 }
