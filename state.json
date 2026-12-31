@@ -4435,6 +4435,38 @@
    "brain_pct": 51,
    "body_pct": 52.2,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TRENT:2026-12-31": {
+   "symbol": "TRENT",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:00 AM",
+   "alert_time": "10:00 AM",
+   "run_time": "10:00 AM",
+   "alert_epoch": 1798691441,
+   "entry": 3314.6,
+   "entry_slot": 8,
+   "stop": 3293.35,
+   "target1": 3335.85,
+   "brain_pct": 45,
+   "body_pct": 82.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "360ONE:2026-12-31": {
+   "symbol": "360ONE",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:00 AM",
+   "alert_time": "10:00 AM",
+   "run_time": "10:00 AM",
+   "alert_epoch": 1798691441,
+   "entry": 1285.0,
+   "entry_slot": 8,
+   "stop": 1277.9,
+   "target1": 1292.1,
+   "brain_pct": 50,
+   "body_pct": 3.3,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
