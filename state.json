@@ -4691,6 +4691,54 @@
    "brain_pct": 44,
    "body_pct": 40.0,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "TATACONSUM:2026-12-31": {
+   "symbol": "TATACONSUM",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:25 AM",
+   "alert_time": "10:25 AM",
+   "run_time": "10:25 AM",
+   "alert_epoch": 1798692934,
+   "entry": 1080.6,
+   "entry_slot": 13,
+   "stop": 1072.45,
+   "target1": 1088.75,
+   "brain_pct": 50,
+   "body_pct": 92.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "GODREJCP:2026-12-31": {
+   "symbol": "GODREJCP",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:25 AM",
+   "alert_time": "10:25 AM",
+   "run_time": "10:25 AM",
+   "alert_epoch": 1798692934,
+   "entry": 842.7,
+   "entry_slot": 13,
+   "stop": 837.62,
+   "target1": 847.78,
+   "brain_pct": 35,
+   "body_pct": 96.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LGEINDIA:2026-12-31": {
+   "symbol": "LGEINDIA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:25 AM",
+   "alert_time": "10:25 AM",
+   "run_time": "10:25 AM",
+   "alert_epoch": 1798692935,
+   "entry": 1650.4,
+   "entry_slot": 13,
+   "stop": 1642.1,
+   "target1": 1658.7,
+   "brain_pct": 39,
+   "body_pct": 90.6,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
