@@ -4803,6 +4803,22 @@
    "brain_pct": 38,
    "body_pct": 74.5,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "COLPAL:2026-12-31": {
+   "symbol": "COLPAL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:55 AM",
+   "alert_time": "10:55 AM",
+   "run_time": "10:55 AM",
+   "alert_epoch": 1798694728,
+   "entry": 1591.9,
+   "entry_slot": 19,
+   "stop": 1584.15,
+   "target1": 1599.65,
+   "brain_pct": 45,
+   "body_pct": 9.8,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
