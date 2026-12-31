@@ -5331,6 +5331,22 @@
    "brain_pct": 36,
    "body_pct": 99.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "MPHASIS:2026-12-31": {
+   "symbol": "MPHASIS",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:20 PM",
+   "alert_time": "1:20 PM",
+   "run_time": "1:20 PM",
+   "alert_epoch": 1798703435,
+   "entry": 2253.0,
+   "entry_slot": 48,
+   "stop": 2243.75,
+   "target1": 2262.25,
+   "brain_pct": 36,
+   "body_pct": 81.2,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
