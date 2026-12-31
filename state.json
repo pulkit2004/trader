@@ -5059,6 +5059,38 @@
    "brain_pct": 39,
    "body_pct": 85.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ETERNAL:2026-12-31": {
+   "symbol": "ETERNAL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:00 PM",
+   "alert_time": "1:00 PM",
+   "run_time": "1:00 PM",
+   "alert_epoch": 1798702253,
+   "entry": 412.2,
+   "entry_slot": 44,
+   "stop": 409.7,
+   "target1": 414.7,
+   "brain_pct": 39,
+   "body_pct": 27.8,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "TECHM:2026-12-31": {
+   "symbol": "TECHM",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:00 PM",
+   "alert_time": "1:00 PM",
+   "run_time": "1:00 PM",
+   "alert_epoch": 1798702253,
+   "entry": 913.55,
+   "entry_slot": 44,
+   "stop": 908.12,
+   "target1": 918.97,
+   "brain_pct": 33,
+   "body_pct": 85.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
