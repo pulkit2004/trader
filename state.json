@@ -4819,6 +4819,54 @@
    "brain_pct": 45,
    "body_pct": 9.8,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "HEROMOTOCO:2026-12-31": {
+   "symbol": "HEROMOTOCO",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "11:05 AM",
+   "alert_time": "11:05 AM",
+   "run_time": "11:05 AM",
+   "alert_epoch": 1798695333,
+   "entry": 5277.0,
+   "entry_slot": 21,
+   "stop": 5221.75,
+   "target1": 5332.25,
+   "brain_pct": 31,
+   "body_pct": 84.6,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HINDUNILVR:2026-12-31": {
+   "symbol": "HINDUNILVR",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "11:05 AM",
+   "alert_time": "11:05 AM",
+   "run_time": "11:05 AM",
+   "alert_epoch": 1798695333,
+   "entry": 2123.7,
+   "entry_slot": 21,
+   "stop": 2115.35,
+   "target1": 2132.05,
+   "brain_pct": 40,
+   "body_pct": 64.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TATAPOWER:2026-12-31": {
+   "symbol": "TATAPOWER",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "11:05 AM",
+   "alert_time": "11:05 AM",
+   "run_time": "11:05 AM",
+   "alert_epoch": 1798695333,
+   "entry": 321.3,
+   "entry_slot": 21,
+   "stop": 319.27,
+   "target1": 323.32,
+   "brain_pct": 33,
+   "body_pct": 98.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
