@@ -5011,6 +5011,54 @@
    "brain_pct": 37,
    "body_pct": 90.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BANKINDIA:2026-12-31": {
+   "symbol": "BANKINDIA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:55 PM",
+   "alert_time": "12:55 PM",
+   "run_time": "12:55 PM",
+   "alert_epoch": 1798701947,
+   "entry": 158.45,
+   "entry_slot": 43,
+   "stop": 157.86,
+   "target1": 159.03,
+   "brain_pct": 30,
+   "body_pct": 0.0,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "NYKAA:2026-12-31": {
+   "symbol": "NYKAA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:55 PM",
+   "alert_time": "12:55 PM",
+   "run_time": "12:55 PM",
+   "alert_epoch": 1798701947,
+   "entry": 381.35,
+   "entry_slot": 43,
+   "stop": 379.12,
+   "target1": 383.58,
+   "brain_pct": 34,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "NLCINDIA:2026-12-31": {
+   "symbol": "NLCINDIA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:55 PM",
+   "alert_time": "12:55 PM",
+   "run_time": "12:55 PM",
+   "alert_epoch": 1798701947,
+   "entry": 210.22,
+   "entry_slot": 43,
+   "stop": 209.1,
+   "target1": 211.34,
+   "brain_pct": 39,
+   "body_pct": 85.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
