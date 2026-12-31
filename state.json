@@ -5459,6 +5459,54 @@
    "brain_pct": 36,
    "body_pct": 78.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BHARTIARTL:2026-12-31": {
+   "symbol": "BHARTIARTL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:25 PM",
+   "alert_time": "2:25 PM",
+   "run_time": "2:25 PM",
+   "alert_epoch": 1798707334,
+   "entry": 1956.3,
+   "entry_slot": 61,
+   "stop": 1947.5,
+   "target1": 1965.1,
+   "brain_pct": 36,
+   "body_pct": 57.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "SBIN:2026-12-31": {
+   "symbol": "SBIN",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:25 PM",
+   "alert_time": "2:25 PM",
+   "run_time": "2:25 PM",
+   "alert_epoch": 1798707334,
+   "entry": 1081.5,
+   "entry_slot": 61,
+   "stop": 1076.35,
+   "target1": 1086.65,
+   "brain_pct": 35,
+   "body_pct": 57.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "OIL:2026-12-31": {
+   "symbol": "OIL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:25 PM",
+   "alert_time": "2:25 PM",
+   "run_time": "2:25 PM",
+   "alert_epoch": 1798707334,
+   "entry": 426.0,
+   "entry_slot": 61,
+   "stop": 423.82,
+   "target1": 428.18,
+   "brain_pct": 35,
+   "body_pct": 75.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
