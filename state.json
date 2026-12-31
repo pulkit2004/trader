@@ -4755,6 +4755,22 @@
    "brain_pct": 37,
    "body_pct": 74.5,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "COALINDIA:2026-12-31": {
+   "symbol": "COALINDIA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:40 AM",
+   "alert_time": "10:40 AM",
+   "run_time": "10:40 AM",
+   "alert_epoch": 1798693839,
+   "entry": 383.3,
+   "entry_slot": 16,
+   "stop": 381.68,
+   "target1": 384.92,
+   "brain_pct": 42,
+   "body_pct": 47.4,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
