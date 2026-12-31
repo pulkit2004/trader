@@ -4995,6 +4995,22 @@
    "brain_pct": 36,
    "body_pct": 100.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "UPL:2026-12-31": {
+   "symbol": "UPL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:50 PM",
+   "alert_time": "12:50 PM",
+   "run_time": "12:50 PM",
+   "alert_epoch": 1798701635,
+   "entry": 469.4,
+   "entry_slot": 42,
+   "stop": 467.55,
+   "target1": 471.25,
+   "brain_pct": 37,
+   "body_pct": 90.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
