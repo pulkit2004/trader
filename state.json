@@ -5507,6 +5507,38 @@
    "brain_pct": 35,
    "body_pct": 75.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LTM:2026-12-31": {
+   "symbol": "LTM",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:40 PM",
+   "alert_time": "2:40 PM",
+   "run_time": "2:40 PM",
+   "alert_epoch": 1798708239,
+   "entry": 4101.1,
+   "entry_slot": 64,
+   "stop": 4081.6,
+   "target1": 4120.6,
+   "brain_pct": 35,
+   "body_pct": 87.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "PRESTIGE:2026-12-31": {
+   "symbol": "PRESTIGE",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:40 PM",
+   "alert_time": "2:40 PM",
+   "run_time": "2:40 PM",
+   "alert_epoch": 1798708239,
+   "entry": 1655.1,
+   "entry_slot": 64,
+   "stop": 1643.5,
+   "target1": 1666.7,
+   "brain_pct": 37,
+   "body_pct": 74.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
