@@ -4947,6 +4947,54 @@
    "brain_pct": 38,
    "body_pct": 88.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BEL:2026-12-31": {
+   "symbol": "BEL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:45 PM",
+   "alert_time": "12:45 PM",
+   "run_time": "12:45 PM",
+   "alert_epoch": 1798701335,
+   "entry": 400.4,
+   "entry_slot": 41,
+   "stop": 397.18,
+   "target1": 403.62,
+   "brain_pct": 33,
+   "body_pct": 76.2,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HDFCLIFE:2026-12-31": {
+   "symbol": "HDFCLIFE",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:45 PM",
+   "alert_time": "12:45 PM",
+   "run_time": "12:45 PM",
+   "alert_epoch": 1798701335,
+   "entry": 579.75,
+   "entry_slot": 41,
+   "stop": 575.12,
+   "target1": 584.38,
+   "brain_pct": 33,
+   "body_pct": 80.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TATACOMM:2026-12-31": {
+   "symbol": "TATACOMM",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:45 PM",
+   "alert_time": "12:45 PM",
+   "run_time": "12:45 PM",
+   "alert_epoch": 1798701336,
+   "entry": 1654.6,
+   "entry_slot": 41,
+   "stop": 1643.8,
+   "target1": 1665.4,
+   "brain_pct": 36,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
