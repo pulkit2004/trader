@@ -5539,6 +5539,22 @@
    "brain_pct": 37,
    "body_pct": 74.5,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "MEESHO:2026-12-31": {
+   "symbol": "MEESHO",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:50 PM",
+   "alert_time": "2:50 PM",
+   "run_time": "2:50 PM",
+   "alert_epoch": 1798708833,
+   "entry": 274.85,
+   "entry_slot": 66,
+   "stop": 270.45,
+   "target1": 279.25,
+   "brain_pct": 36,
+   "body_pct": 85.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
