@@ -4467,6 +4467,38 @@
    "brain_pct": 50,
    "body_pct": 3.3,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "PFC:2026-12-31": {
+   "symbol": "PFC",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:05 AM",
+   "alert_time": "10:05 AM",
+   "run_time": "10:05 AM",
+   "alert_epoch": 1798691732,
+   "entry": 304.85,
+   "entry_slot": 9,
+   "stop": 303.65,
+   "target1": 306.05,
+   "brain_pct": 54,
+   "body_pct": 43.8,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "SAIL:2026-12-31": {
+   "symbol": "SAIL",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:05 AM",
+   "alert_time": "10:05 AM",
+   "run_time": "10:05 AM",
+   "alert_epoch": 1798691732,
+   "entry": 146.77,
+   "entry_slot": 9,
+   "stop": 144.76,
+   "target1": 148.78,
+   "brain_pct": 33,
+   "body_pct": 36.5,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
