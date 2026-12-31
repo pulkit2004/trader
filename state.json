@@ -4915,6 +4915,22 @@
    "brain_pct": 32,
    "body_pct": 57.8,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "IDEA:2026-12-31": {
+   "symbol": "IDEA",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:10 PM",
+   "alert_time": "12:10 PM",
+   "run_time": "12:10 PM",
+   "alert_epoch": 1798699235,
+   "entry": 9.99,
+   "entry_slot": 34,
+   "stop": 9.91,
+   "target1": 10.06,
+   "brain_pct": 46,
+   "body_pct": 72.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
