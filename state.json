@@ -4931,6 +4931,22 @@
    "brain_pct": 46,
    "body_pct": 72.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "SUZLON:2026-12-31": {
+   "symbol": "SUZLON",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "12:30 PM",
+   "alert_time": "12:30 PM",
+   "run_time": "12:30 PM",
+   "alert_epoch": 1798700450,
+   "entry": 30.5,
+   "entry_slot": 38,
+   "stop": 30.2,
+   "target1": 30.8,
+   "brain_pct": 38,
+   "body_pct": 88.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
