@@ -5907,6 +5907,54 @@
    "brain_pct": 34,
    "body_pct": 78.1,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "MUTHOOTFIN:2026-12-31": {
+   "symbol": "MUTHOOTFIN",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "3:30 PM",
+   "alert_time": "3:30 PM",
+   "run_time": "3:30 PM",
+   "alert_epoch": 1798711255,
+   "entry": 2440.1,
+   "entry_slot": 74,
+   "stop": 2423.0,
+   "target1": 2457.2,
+   "brain_pct": 33,
+   "body_pct": 4.2,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "PAYTM:2026-12-31": {
+   "symbol": "PAYTM",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "3:30 PM",
+   "alert_time": "3:30 PM",
+   "run_time": "3:30 PM",
+   "alert_epoch": 1798711255,
+   "entry": 1704.9,
+   "entry_slot": 74,
+   "stop": 1689.55,
+   "target1": 1720.25,
+   "brain_pct": 33,
+   "body_pct": 95.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "VMM:2026-12-31": {
+   "symbol": "VMM",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "3:30 PM",
+   "alert_time": "3:30 PM",
+   "run_time": "3:30 PM",
+   "alert_epoch": 1798711255,
+   "entry": 84.64,
+   "entry_slot": 74,
+   "stop": 83.92,
+   "target1": 85.35,
+   "brain_pct": 35,
+   "body_pct": 75.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
