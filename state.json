@@ -4739,6 +4739,22 @@
    "brain_pct": 39,
    "body_pct": 90.6,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "JUBLFOOD:2026-12-31": {
+   "symbol": "JUBLFOOD",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "10:30 AM",
+   "alert_time": "10:30 AM",
+   "run_time": "10:30 AM",
+   "alert_epoch": 1798693244,
+   "entry": 406.25,
+   "entry_slot": 14,
+   "stop": 402.72,
+   "target1": 409.78,
+   "brain_pct": 37,
+   "body_pct": 74.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
