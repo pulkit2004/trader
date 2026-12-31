@@ -5395,6 +5395,22 @@
    "brain_pct": 41,
    "body_pct": 85.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "MANKIND:2026-12-31": {
+   "symbol": "MANKIND",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "1:50 PM",
+   "alert_time": "1:50 PM",
+   "run_time": "1:50 PM",
+   "alert_epoch": 1798705236,
+   "entry": 2827.9,
+   "entry_slot": 54,
+   "stop": 2789.15,
+   "target1": 2866.65,
+   "brain_pct": 42,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
