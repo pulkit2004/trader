@@ -5411,6 +5411,22 @@
    "brain_pct": 42,
    "body_pct": 100.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HYUNDAI:2026-12-31": {
+   "symbol": "HYUNDAI",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "2:15 PM",
+   "alert_time": "2:15 PM",
+   "run_time": "2:15 PM",
+   "alert_epoch": 1798706739,
+   "entry": 1810.6,
+   "entry_slot": 59,
+   "stop": 1793.8,
+   "target1": 1827.4,
+   "brain_pct": 33,
+   "body_pct": 79.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
