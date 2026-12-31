@@ -5955,6 +5955,22 @@
    "brain_pct": 35,
    "body_pct": 75.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "NTPC:2026-12-31": {
+   "symbol": "NTPC",
+   "date": "2026-12-31",
+   "verdict": "SKIP",
+   "candle_close_time": "3:30 PM",
+   "alert_time": "3:30 PM",
+   "run_time": "3:42 PM",
+   "alert_epoch": 1798711960,
+   "entry": 315.2,
+   "entry_slot": 74,
+   "stop": 314.02,
+   "target1": 316.38,
+   "brain_pct": 34,
+   "body_pct": 12.5,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
