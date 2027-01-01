@@ -8147,6 +8147,22 @@
    "brain_pct": 32,
    "body_pct": 0.0,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "ASHOKLEY:2027-01-01": {
+   "symbol": "ASHOKLEY",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "1:05 PM",
+   "alert_time": "1:05 PM",
+   "run_time": "1:05 PM",
+   "alert_epoch": 1798788926,
+   "entry": 134.94,
+   "entry_slot": 45,
+   "stop": 133.74,
+   "target1": 136.14,
+   "brain_pct": 33,
+   "body_pct": 31.7,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
