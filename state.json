@@ -7987,6 +7987,54 @@
    "brain_pct": 36,
    "body_pct": 74.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HDFCBANK:2027-01-01": {
+   "symbol": "HDFCBANK",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:10 PM",
+   "alert_time": "12:10 PM",
+   "run_time": "12:10 PM",
+   "alert_epoch": 1798785630,
+   "entry": 844.45,
+   "entry_slot": 34,
+   "stop": 841.75,
+   "target1": 847.15,
+   "brain_pct": 34,
+   "body_pct": 65.6,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "BIOCON:2027-01-01": {
+   "symbol": "BIOCON",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:10 PM",
+   "alert_time": "12:10 PM",
+   "run_time": "12:10 PM",
+   "alert_epoch": 1798785630,
+   "entry": 428.8,
+   "entry_slot": 34,
+   "stop": 426.4,
+   "target1": 431.2,
+   "brain_pct": 32,
+   "body_pct": 55.6,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "RADICO:2027-01-01": {
+   "symbol": "RADICO",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:10 PM",
+   "alert_time": "12:10 PM",
+   "run_time": "12:10 PM",
+   "alert_epoch": 1798785630,
+   "entry": 4342.2,
+   "entry_slot": 34,
+   "stop": 4317.5,
+   "target1": 4366.9,
+   "brain_pct": 36,
+   "body_pct": 89.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
