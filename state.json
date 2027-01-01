@@ -7971,6 +7971,22 @@
    "brain_pct": 35,
    "body_pct": 78.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "APARINDS:2027-01-01": {
+   "symbol": "APARINDS",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:05 PM",
+   "alert_time": "12:05 PM",
+   "run_time": "12:05 PM",
+   "alert_epoch": 1798785328,
+   "entry": 14399.0,
+   "entry_slot": 33,
+   "stop": 14320.5,
+   "target1": 14477.5,
+   "brain_pct": 36,
+   "body_pct": 74.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
