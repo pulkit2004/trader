@@ -8195,6 +8195,38 @@
    "brain_pct": 34,
    "body_pct": 93.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ADANIPOWER:2027-01-01": {
+   "symbol": "ADANIPOWER",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "1:15 PM",
+   "alert_time": "1:15 PM",
+   "run_time": "1:15 PM",
+   "alert_epoch": 1798789529,
+   "entry": 186.3,
+   "entry_slot": 47,
+   "stop": 185.32,
+   "target1": 187.28,
+   "brain_pct": 35,
+   "body_pct": 59.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "GLENMARK:2027-01-01": {
+   "symbol": "GLENMARK",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "1:15 PM",
+   "alert_time": "1:15 PM",
+   "run_time": "1:15 PM",
+   "alert_epoch": 1798789529,
+   "entry": 3354.7,
+   "entry_slot": 47,
+   "stop": 3340.45,
+   "target1": 3368.95,
+   "brain_pct": 35,
+   "body_pct": 46.0,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
