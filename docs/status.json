@@ -1,11 +1,11 @@
 {
- "updated": "01 Jan 2027, 04:09 PM IST",
+ "updated": "01 Jan 2027, 04:16 PM IST",
  "market_open": false,
  "effective_open": false,
  "holiday": false,
  "data_date": "2027-01-01",
  "paper_only": true,
- "updated_epoch": 1798799965,
+ "updated_epoch": 1798800399,
  "live_record": {
   "trades": 19,
   "gross_r": -4.76,
