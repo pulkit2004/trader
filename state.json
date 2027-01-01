@@ -7923,6 +7923,54 @@
    "brain_pct": 37,
    "body_pct": 55.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HINDALCO:2027-01-01": {
+   "symbol": "HINDALCO",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:35 AM",
+   "alert_time": "11:35 AM",
+   "run_time": "11:35 AM",
+   "alert_epoch": 1798783528,
+   "entry": 909.15,
+   "entry_slot": 27,
+   "stop": 904.45,
+   "target1": 913.85,
+   "brain_pct": 38,
+   "body_pct": 30.3,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "POWERGRID:2027-01-01": {
+   "symbol": "POWERGRID",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:35 AM",
+   "alert_time": "11:35 AM",
+   "run_time": "11:35 AM",
+   "alert_epoch": 1798783528,
+   "entry": 271.45,
+   "entry_slot": 27,
+   "stop": 270.3,
+   "target1": 272.6,
+   "brain_pct": 36,
+   "body_pct": 78.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LUPIN:2027-01-01": {
+   "symbol": "LUPIN",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:35 AM",
+   "alert_time": "11:35 AM",
+   "run_time": "11:35 AM",
+   "alert_epoch": 1798783528,
+   "entry": 2118.0,
+   "entry_slot": 27,
+   "stop": 2108.35,
+   "target1": 2127.65,
+   "brain_pct": 35,
+   "body_pct": 78.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
