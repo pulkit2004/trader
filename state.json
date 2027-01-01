@@ -8259,6 +8259,22 @@
    "brain_pct": 35,
    "body_pct": 82.5,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "SUNPHARMA:2027-01-01": {
+   "symbol": "SUNPHARMA",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "2:05 PM",
+   "alert_time": "2:05 PM",
+   "run_time": "2:05 PM",
+   "alert_epoch": 1798792530,
+   "entry": 2143.9,
+   "entry_slot": 57,
+   "stop": 2133.85,
+   "target1": 2153.95,
+   "brain_pct": 36,
+   "body_pct": 84.4,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
