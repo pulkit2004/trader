@@ -7555,6 +7555,38 @@
    "brain_pct": 32,
    "body_pct": 79.1,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ABCAPITAL:2027-01-01": {
+   "symbol": "ABCAPITAL",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:45 AM",
+   "alert_time": "10:45 AM",
+   "run_time": "10:45 AM",
+   "alert_epoch": 1798780533,
+   "entry": 407.7,
+   "entry_slot": 17,
+   "stop": 405.68,
+   "target1": 409.73,
+   "brain_pct": 37,
+   "body_pct": 66.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LAURUSLABS:2027-01-01": {
+   "symbol": "LAURUSLABS",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:45 AM",
+   "alert_time": "10:45 AM",
+   "run_time": "10:45 AM",
+   "alert_epoch": 1798780533,
+   "entry": 2684.3,
+   "entry_slot": 17,
+   "stop": 2654.7,
+   "target1": 2713.9,
+   "brain_pct": 37,
+   "body_pct": 79.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
