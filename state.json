@@ -7875,6 +7875,38 @@
    "brain_pct": 35,
    "body_pct": 41.4,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "BAJAJ-AUTO:2027-01-01": {
+   "symbol": "BAJAJ-AUTO",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:25 AM",
+   "alert_time": "11:25 AM",
+   "run_time": "11:25 AM",
+   "alert_epoch": 1798782931,
+   "entry": 10871.0,
+   "entry_slot": 25,
+   "stop": 10784.0,
+   "target1": 10958.0,
+   "brain_pct": 39,
+   "body_pct": 78.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "PHOENIXLTD:2027-01-01": {
+   "symbol": "PHOENIXLTD",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:25 AM",
+   "alert_time": "11:25 AM",
+   "run_time": "11:25 AM",
+   "alert_epoch": 1798782931,
+   "entry": 2414.5,
+   "entry_slot": 25,
+   "stop": 2402.9,
+   "target1": 2426.1,
+   "brain_pct": 41,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
