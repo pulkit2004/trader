@@ -6339,6 +6339,38 @@
    "brain_pct": 51,
    "body_pct": 44.6,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "NESTLEIND:2027-01-01": {
+   "symbol": "NESTLEIND",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "9:45 AM",
+   "alert_time": "9:45 AM",
+   "run_time": "9:45 AM",
+   "alert_epoch": 1798776934,
+   "entry": 1290.4,
+   "entry_slot": 5,
+   "stop": 1283.6,
+   "target1": 1297.2,
+   "brain_pct": 39,
+   "body_pct": 69.2,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "MARICO:2027-01-01": {
+   "symbol": "MARICO",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "9:45 AM",
+   "alert_time": "9:45 AM",
+   "run_time": "9:45 AM",
+   "alert_epoch": 1798776934,
+   "entry": 941.15,
+   "entry_slot": 5,
+   "stop": 937.48,
+   "target1": 944.83,
+   "brain_pct": 57,
+   "body_pct": 52.8,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
