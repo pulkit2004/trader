@@ -8035,6 +8035,38 @@
    "brain_pct": 36,
    "body_pct": 89.3,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HINDCOPPER:2027-01-01": {
+   "symbol": "HINDCOPPER",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:15 PM",
+   "alert_time": "12:15 PM",
+   "run_time": "12:15 PM",
+   "alert_epoch": 1798785928,
+   "entry": 371.3,
+   "entry_slot": 35,
+   "stop": 367.38,
+   "target1": 375.22,
+   "brain_pct": 45,
+   "body_pct": 33.3,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "PIIND:2027-01-01": {
+   "symbol": "PIIND",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:15 PM",
+   "alert_time": "12:15 PM",
+   "run_time": "12:15 PM",
+   "alert_epoch": 1798785928,
+   "entry": 1264.2,
+   "entry_slot": 35,
+   "stop": 1251.95,
+   "target1": 1276.45,
+   "brain_pct": 37,
+   "body_pct": 85.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
