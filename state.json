@@ -8323,6 +8323,22 @@
    "brain_pct": 36,
    "body_pct": 95.2,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ZYDUSLIFE:2027-01-01": {
+   "symbol": "ZYDUSLIFE",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "3:10 PM",
+   "alert_time": "3:10 PM",
+   "run_time": "3:10 PM",
+   "alert_epoch": 1798796433,
+   "entry": 1296.1,
+   "entry_slot": 70,
+   "stop": 1288.15,
+   "target1": 1304.05,
+   "brain_pct": 35,
+   "body_pct": 77.8,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
