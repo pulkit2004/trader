@@ -8067,6 +8067,22 @@
    "brain_pct": 37,
    "body_pct": 85.1,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "JINDALSTEL:2027-01-01": {
+   "symbol": "JINDALSTEL",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:20 PM",
+   "alert_time": "12:20 PM",
+   "run_time": "12:20 PM",
+   "alert_epoch": 1798786232,
+   "entry": 1088.8,
+   "entry_slot": 36,
+   "stop": 1082.7,
+   "target1": 1094.9,
+   "brain_pct": 35,
+   "body_pct": 66.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
