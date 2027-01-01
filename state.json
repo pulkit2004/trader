@@ -8275,6 +8275,38 @@
    "brain_pct": 36,
    "body_pct": 84.4,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ONGC:2027-01-01": {
+   "symbol": "ONGC",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "2:45 PM",
+   "alert_time": "2:45 PM",
+   "run_time": "2:45 PM",
+   "alert_epoch": 1798794929,
+   "entry": 217.35,
+   "entry_slot": 65,
+   "stop": 216.49,
+   "target1": 218.21,
+   "brain_pct": 36,
+   "body_pct": 50.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "HINDZINC:2027-01-01": {
+   "symbol": "HINDZINC",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "2:45 PM",
+   "alert_time": "2:45 PM",
+   "run_time": "2:45 PM",
+   "alert_epoch": 1798794929,
+   "entry": 527.0,
+   "entry_slot": 65,
+   "stop": 524.15,
+   "target1": 529.85,
+   "brain_pct": 34,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
