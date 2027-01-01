@@ -8339,6 +8339,22 @@
    "brain_pct": 35,
    "body_pct": 77.8,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "NAUKRI:2027-01-01": {
+   "symbol": "NAUKRI",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "3:30 PM",
+   "alert_time": "3:30 PM",
+   "run_time": "3:30 PM",
+   "alert_epoch": 1798797645,
+   "entry": 1148.0,
+   "entry_slot": 74,
+   "stop": 1140.6,
+   "target1": 1155.4,
+   "brain_pct": 34,
+   "body_pct": 97.4,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
