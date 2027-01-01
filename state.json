@@ -7763,6 +7763,54 @@
    "brain_pct": 38,
    "body_pct": 48.0,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "BAJFINANCE:2027-01-01": {
+   "symbol": "BAJFINANCE",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:10 AM",
+   "alert_time": "11:10 AM",
+   "run_time": "11:10 AM",
+   "alert_epoch": 1798782032,
+   "entry": 1095.2,
+   "entry_slot": 22,
+   "stop": 1091.25,
+   "target1": 1099.15,
+   "brain_pct": 33,
+   "body_pct": 31.6,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "COFORGE:2027-01-01": {
+   "symbol": "COFORGE",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:10 AM",
+   "alert_time": "11:10 AM",
+   "run_time": "11:10 AM",
+   "alert_epoch": 1798782032,
+   "entry": 2285.7,
+   "entry_slot": 22,
+   "stop": 2275.25,
+   "target1": 2296.15,
+   "brain_pct": 39,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LGEINDIA:2027-01-01": {
+   "symbol": "LGEINDIA",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:10 AM",
+   "alert_time": "11:10 AM",
+   "run_time": "11:10 AM",
+   "alert_epoch": 1798782032,
+   "entry": 1664.3,
+   "entry_slot": 22,
+   "stop": 1657.7,
+   "target1": 1670.9,
+   "brain_pct": 36,
+   "body_pct": 76.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
