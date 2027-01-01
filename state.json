@@ -8227,6 +8227,22 @@
    "brain_pct": 35,
    "body_pct": 46.0,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "BOSCHLTD:2027-01-01": {
+   "symbol": "BOSCHLTD",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "1:40 PM",
+   "alert_time": "1:40 PM",
+   "run_time": "1:40 PM",
+   "alert_epoch": 1798791030,
+   "entry": 2843.4,
+   "entry_slot": 52,
+   "stop": 2828.7,
+   "target1": 2858.1,
+   "brain_pct": 36,
+   "body_pct": 75.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
