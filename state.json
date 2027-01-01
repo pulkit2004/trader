@@ -7427,6 +7427,54 @@
    "brain_pct": 45,
    "body_pct": 48.3,
    "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "ADANIENT:2027-01-01": {
+   "symbol": "ADANIENT",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:30 AM",
+   "alert_time": "10:30 AM",
+   "run_time": "10:30 AM",
+   "alert_epoch": 1798779638,
+   "entry": 2237.1,
+   "entry_slot": 14,
+   "stop": 2229.0,
+   "target1": 2245.2,
+   "brain_pct": 35,
+   "body_pct": 43.5,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
+  },
+  "EXIDEIND:2027-01-01": {
+   "symbol": "EXIDEIND",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:30 AM",
+   "alert_time": "10:30 AM",
+   "run_time": "10:30 AM",
+   "alert_epoch": 1798779638,
+   "entry": 408.75,
+   "entry_slot": 14,
+   "stop": 405.02,
+   "target1": 412.48,
+   "brain_pct": 37,
+   "body_pct": 94.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "LODHA:2027-01-01": {
+   "symbol": "LODHA",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:30 AM",
+   "alert_time": "10:30 AM",
+   "run_time": "10:30 AM",
+   "alert_epoch": 1798779638,
+   "entry": 1252.7,
+   "entry_slot": 14,
+   "stop": 1243.25,
+   "target1": 1262.15,
+   "brain_pct": 42,
+   "body_pct": 50.8,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
