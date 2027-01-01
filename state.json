@@ -7907,6 +7907,22 @@
    "brain_pct": 41,
    "body_pct": 100.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TRENT:2027-01-01": {
+   "symbol": "TRENT",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:30 AM",
+   "alert_time": "11:30 AM",
+   "run_time": "11:30 AM",
+   "alert_epoch": 1798783244,
+   "entry": 3369.8,
+   "entry_slot": 26,
+   "stop": 3359.5,
+   "target1": 3380.1,
+   "brain_pct": 37,
+   "body_pct": 55.7,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
