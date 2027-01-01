@@ -7811,6 +7811,22 @@
    "brain_pct": 36,
    "body_pct": 76.3,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "KEI:2027-01-01": {
+   "symbol": "KEI",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "11:15 AM",
+   "alert_time": "11:15 AM",
+   "run_time": "11:15 AM",
+   "alert_epoch": 1798782312,
+   "entry": 3735.8,
+   "entry_slot": 23,
+   "stop": 3685.75,
+   "target1": 3785.85,
+   "brain_pct": 35,
+   "body_pct": 95.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
