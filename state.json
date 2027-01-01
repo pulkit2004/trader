@@ -7587,6 +7587,38 @@
    "brain_pct": 37,
    "body_pct": 79.9,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "GRASIM:2027-01-01": {
+   "symbol": "GRASIM",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:50 AM",
+   "alert_time": "10:50 AM",
+   "run_time": "10:50 AM",
+   "alert_epoch": 1798780831,
+   "entry": 3128.3,
+   "entry_slot": 18,
+   "stop": 3117.0,
+   "target1": 3139.6,
+   "brain_pct": 41,
+   "body_pct": 67.2,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "CHOLAFIN:2027-01-01": {
+   "symbol": "CHOLAFIN",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:50 AM",
+   "alert_time": "10:50 AM",
+   "run_time": "10:50 AM",
+   "alert_epoch": 1798780831,
+   "entry": 1744.0,
+   "entry_slot": 18,
+   "stop": 1730.05,
+   "target1": 1757.95,
+   "brain_pct": 36,
+   "body_pct": 86.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
