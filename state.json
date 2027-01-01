@@ -8243,6 +8243,22 @@
    "brain_pct": 36,
    "body_pct": 75.5,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TATACAP:2027-01-01": {
+   "symbol": "TATACAP",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "2:00 PM",
+   "alert_time": "2:00 PM",
+   "run_time": "2:00 PM",
+   "alert_epoch": 1798792239,
+   "entry": 342.65,
+   "entry_slot": 56,
+   "stop": 341.25,
+   "target1": 344.05,
+   "brain_pct": 35,
+   "body_pct": 82.5,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
