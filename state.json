@@ -8099,6 +8099,38 @@
    "brain_pct": 36,
    "body_pct": 100.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "IREDA:2027-01-01": {
+   "symbol": "IREDA",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:45 PM",
+   "alert_time": "12:45 PM",
+   "run_time": "12:45 PM",
+   "alert_epoch": 1798787740,
+   "entry": 114.34,
+   "entry_slot": 41,
+   "stop": 113.57,
+   "target1": 115.1,
+   "brain_pct": 35,
+   "body_pct": 73.9,
+   "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TIINDIA:2027-01-01": {
+   "symbol": "TIINDIA",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:45 PM",
+   "alert_time": "12:45 PM",
+   "run_time": "12:45 PM",
+   "alert_epoch": 1798787740,
+   "entry": 1972.6,
+   "entry_slot": 41,
+   "stop": 1959.75,
+   "target1": 1985.45,
+   "brain_pct": 34,
+   "body_pct": 73.3,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
