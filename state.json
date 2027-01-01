@@ -7411,6 +7411,22 @@
    "brain_pct": 33,
    "body_pct": 100.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "TECHM:2027-01-01": {
+   "symbol": "TECHM",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:15 AM",
+   "alert_time": "10:15 AM",
+   "run_time": "10:15 AM",
+   "alert_epoch": 1798778718,
+   "entry": 920.45,
+   "entry_slot": 11,
+   "stop": 917.1,
+   "target1": 923.8,
+   "brain_pct": 45,
+   "body_pct": 48.3,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
