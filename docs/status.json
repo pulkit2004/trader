@@ -1,11 +1,11 @@
 {
- "updated": "01 Jan 2027, 09:15 AM IST",
+ "updated": "01 Jan 2027, 09:19 AM IST",
  "market_open": true,
  "effective_open": true,
  "holiday": false,
  "data_date": "2027-01-01",
  "paper_only": true,
- "updated_epoch": 1798775138,
+ "updated_epoch": 1798775349,
  "live_record": {
   "trades": 19,
   "gross_r": -4.76,
@@ -21,7 +21,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2226.2,
+   "price": 2225.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -31,7 +31,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1841.6,
+   "price": 1836.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -41,7 +41,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 9563.5,
+   "price": 9540.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -51,7 +51,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2429.9,
+   "price": 2431.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -61,7 +61,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1393.3,
+   "price": 1393.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -71,7 +71,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 10799.0,
+   "price": 10780.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -81,7 +81,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1090.7,
+   "price": 1092.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -91,7 +91,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1801.8,
+   "price": 1811.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -101,7 +101,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 401.1,
+   "price": 402.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -111,7 +111,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1954.3,
+   "price": 1959.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -121,7 +121,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1500.3,
+   "price": 1493.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -131,7 +131,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 384.4,
+   "price": 385.75,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -141,7 +141,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1314.8,
+   "price": 1311.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -151,7 +151,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 8486.5,
+   "price": 8485.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -161,7 +161,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 414.2,
+   "price": 414.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -171,7 +171,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3109.0,
+   "price": 3118.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -181,7 +181,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1428.8,
+   "price": 1422.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -191,7 +191,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 841.35,
+   "price": 841.55,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -201,7 +201,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 575.45,
+   "price": 579.15,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -211,7 +211,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 5317.5,
+   "price": 5324.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -221,7 +221,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 902.2,
+   "price": 907.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -231,7 +231,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2111.6,
+   "price": 2104.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -241,7 +241,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1624.9,
+   "price": 1628.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -251,7 +251,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 997.3,
+   "price": 1000.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -261,7 +261,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1091.0,
+   "price": 1087.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -271,7 +271,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 295.1,
+   "price": 295.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -281,7 +281,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 198.15,
+   "price": 199.68,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -291,7 +291,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1292.6,
+   "price": 1301.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -301,7 +301,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 517.15,
+   "price": 515.35,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -311,7 +311,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4163.1,
+   "price": 4177.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -321,7 +321,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3452.8,
+   "price": 3450.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -331,7 +331,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 12928.0,
+   "price": 12938.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -341,7 +341,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1104.0,
+   "price": 1104.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -351,7 +351,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1283.6,
+   "price": 1287.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -361,7 +361,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 313.3,
+   "price": 314.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -371,7 +371,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 215.82,
+   "price": 215.94,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -381,7 +381,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 270.45,
+   "price": 270.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -391,7 +391,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1222.5,
+   "price": 1225.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -401,7 +401,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1695.9,
+   "price": 1700.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -411,7 +411,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1072.0,
+   "price": 1074.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -421,7 +421,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 831.55,
+   "price": 835.05,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -431,7 +431,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2139.9,
+   "price": 2128.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -441,7 +441,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1081.7,
+   "price": 1080.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -451,7 +451,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 244.3,
+   "price": 245.57,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -461,7 +461,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2514.5,
+   "price": 2508.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -471,7 +471,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 919.95,
+   "price": 917.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -481,7 +481,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4700.0,
+   "price": 4700.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -491,7 +491,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3351.3,
+   "price": 3358.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -501,7 +501,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 11494.0,
+   "price": 11509.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -511,7 +511,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 185.83,
+   "price": 184.99,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -521,7 +521,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 7508.0,
+   "price": 7538.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -531,7 +531,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1225.7,
+   "price": 1228.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -541,7 +541,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1049.0,
+   "price": 1052.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -551,7 +551,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 184.94,
+   "price": 185.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -561,7 +561,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 286.65,
+   "price": 287.25,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -571,7 +571,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2830.8,
+   "price": 2827.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -581,7 +581,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1720.6,
+   "price": 1730.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -591,7 +591,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 13058.0,
+   "price": 12983.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -601,7 +601,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 782.7,
+   "price": 782.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -611,7 +611,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3488.5,
+   "price": 3535.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -621,7 +621,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 5368.0,
+   "price": 5401.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -631,7 +631,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 522.35,
+   "price": 525.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -641,7 +641,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1825.0,
+   "price": 1828.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -651,7 +651,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 145.57,
+   "price": 145.17,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -661,7 +661,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 164.22,
+   "price": 164.21,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -671,7 +671,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1580.0,
+   "price": 1583.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -681,7 +681,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 141.83,
+   "price": 141.94,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -691,7 +691,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 20070.0,
+   "price": 20165.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -701,7 +701,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 340.55,
+   "price": 341.15,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -711,7 +711,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 383.45,
+   "price": 383.25,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -721,7 +721,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 5161.5,
+   "price": 5137.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -731,7 +731,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4325.3,
+   "price": 4331.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -741,7 +741,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 195.21,
+   "price": 196.07,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -751,7 +751,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 343.6,
+   "price": 345.35,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -761,7 +761,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 411.85,
+   "price": 412.95,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -771,7 +771,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 318.2,
+   "price": 318.95,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -781,7 +781,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 11716.0,
+   "price": 11732.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -791,7 +791,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 291.0,
+   "price": 291.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -801,7 +801,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4580.0,
+   "price": 4606.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -811,7 +811,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 753.05,
+   "price": 756.25,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -821,7 +821,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 119.77,
+   "price": 120.28,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -831,7 +831,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4195.0,
+   "price": 4216.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -841,7 +841,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 181.49,
+   "price": 180.02,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -851,7 +851,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 833.75,
+   "price": 835.65,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -861,7 +861,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2668.1,
+   "price": 2670.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -871,7 +871,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 30065.0,
+   "price": 30120.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -881,7 +881,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 74.14,
+   "price": 74.13,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -891,7 +891,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1079.2,
+   "price": 1087.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -901,7 +901,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4114.5,
+   "price": 4095.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -911,7 +911,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1846.6,
+   "price": 1856.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -921,7 +921,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2427.6,
+   "price": 2450.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -931,7 +931,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 7229.0,
+   "price": 7270.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -941,7 +941,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 306.3,
+   "price": 306.95,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -951,7 +951,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3291.2,
+   "price": 3303.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -961,7 +961,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3755.7,
+   "price": 3766.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -971,7 +971,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 319.0,
+   "price": 321.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -981,7 +981,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 155.32,
+   "price": 156.28,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -991,7 +991,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 224.89,
+   "price": 226.46,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1001,7 +1001,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 10.1,
+   "price": 10.08,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1011,7 +1011,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1291.7,
+   "price": 1283.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1021,7 +1021,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1277.3,
+   "price": 1286.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1031,7 +1031,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1556.9,
+   "price": 1566.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1041,7 +1041,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 952.85,
+   "price": 961.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1051,7 +1051,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 448.8,
+   "price": 451.25,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1061,7 +1061,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 404.0,
+   "price": 406.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1071,7 +1071,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 14288.0,
+   "price": 14359.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1081,7 +1081,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 133.39,
+   "price": 134.04,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1091,7 +1091,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1090.2,
+   "price": 1097.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1101,7 +1101,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1914.3,
+   "price": 1903.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1111,7 +1111,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4125.0,
+   "price": 4133.6,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1121,7 +1121,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 158.18,
+   "price": 158.68,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1131,7 +1131,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 85.0,
+   "price": 85.29,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1141,7 +1141,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1058.5,
+   "price": 1066.6,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1151,7 +1151,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1812.4,
+   "price": 1822.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1161,7 +1161,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 437.7,
+   "price": 438.35,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1171,7 +1171,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 247.0,
+   "price": 247.26,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1181,7 +1181,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 427.4,
+   "price": 426.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1191,7 +1191,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1550.6,
+   "price": 1559.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1201,7 +1201,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1036.8,
+   "price": 1041.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1211,7 +1211,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2281.9,
+   "price": 2276.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1221,7 +1221,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1584.3,
+   "price": 1593.6,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1231,7 +1231,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 387.05,
+   "price": 387.95,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1241,7 +1241,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 373.45,
+   "price": 374.05,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1251,7 +1251,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 11577.0,
+   "price": 11593.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1261,7 +1261,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 404.35,
+   "price": 406.25,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1271,7 +1271,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 382.65,
+   "price": 382.45,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1281,7 +1281,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 338.95,
+   "price": 339.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1291,7 +1291,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 908.0,
+   "price": 903.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1301,7 +1301,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3905.8,
+   "price": 3928.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1311,7 +1311,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 90.88,
+   "price": 90.54,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1321,7 +1321,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3351.3,
+   "price": 3336.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1331,7 +1331,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1559.0,
+   "price": 1565.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1341,7 +1341,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1759.5,
+   "price": 1770.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1351,7 +1351,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1027.7,
+   "price": 1026.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1361,7 +1361,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 367.25,
+   "price": 369.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1371,7 +1371,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 389.6,
+   "price": 390.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1381,7 +1381,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1732.0,
+   "price": 1740.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1391,7 +1391,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2951.0,
+   "price": 2960.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1401,7 +1401,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 80.16,
+   "price": 80.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1411,7 +1411,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 835.0,
+   "price": 837.6,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1421,7 +1421,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 920.25,
+   "price": 918.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1431,7 +1431,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 424.65,
+   "price": 426.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1441,7 +1441,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 113.28,
+   "price": 113.72,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1451,7 +1451,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 357.3,
+   "price": 358.35,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1461,7 +1461,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1144.7,
+   "price": 1139.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1471,7 +1471,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 5332.0,
+   "price": 5354.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1481,7 +1481,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 482.95,
+   "price": 484.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1491,7 +1491,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 401.2,
+   "price": 402.65,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1501,7 +1501,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3655.1,
+   "price": 3705.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1511,7 +1511,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 687.55,
+   "price": 686.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1521,7 +1521,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 258.4,
+   "price": 260.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1531,7 +1531,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1658.5,
+   "price": 1658.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1541,7 +1541,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 554.0,
+   "price": 553.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1551,7 +1551,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2675.9,
+   "price": 2647.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1561,7 +1561,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 715.05,
+   "price": 713.35,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1571,7 +1571,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 388.4,
+   "price": 389.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1581,7 +1581,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1245.4,
+   "price": 1241.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1591,7 +1591,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2114.0,
+   "price": 2106.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1601,7 +1601,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 134370.0,
+   "price": 135055.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1611,7 +1611,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 261.2,
+   "price": 263.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1621,7 +1621,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2824.4,
+   "price": 2817.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1631,7 +1631,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 938.85,
+   "price": 938.6,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1641,7 +1641,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1397.7,
+   "price": 1407.6,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1651,7 +1651,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 278.55,
+   "price": 275.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1661,7 +1661,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1339.6,
+   "price": 1347.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1671,7 +1671,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2278.9,
+   "price": 2273.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1681,7 +1681,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 3889.4,
+   "price": 3916.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1691,7 +1691,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 76.92,
+   "price": 77.13,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1701,7 +1701,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 210.08,
+   "price": 210.93,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1711,7 +1711,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 63.07,
+   "price": 63.35,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1721,7 +1721,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 279.2,
+   "price": 281.3,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1731,7 +1731,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1706.0,
+   "price": 1711.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1741,7 +1741,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 425.5,
+   "price": 426.95,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1751,7 +1751,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1683.7,
+   "price": 1679.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1761,7 +1761,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 9108.0,
+   "price": 9100.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1771,7 +1771,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1258.5,
+   "price": 1260.4,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1781,7 +1781,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1245.9,
+   "price": 1255.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1791,7 +1791,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 29095.0,
+   "price": 29030.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1801,7 +1801,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 250.0,
+   "price": 247.9,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1821,7 +1821,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2392.8,
+   "price": 2401.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1831,7 +1831,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 687.25,
+   "price": 691.25,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1841,7 +1841,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1650.5,
+   "price": 1656.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1851,7 +1851,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 275.2,
+   "price": 275.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1861,7 +1861,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 4323.0,
+   "price": 4311.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1871,7 +1871,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 171.9,
+   "price": 173.21,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1881,7 +1881,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 517.55,
+   "price": 519.95,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1891,7 +1891,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2460.1,
+   "price": 2465.8,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1901,7 +1901,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 144.19,
+   "price": 144.63,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1911,7 +1911,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 2891.3,
+   "price": 2902.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1921,7 +1921,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 30.56,
+   "price": 30.79,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1931,7 +1931,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 201.14,
+   "price": 200.38,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1941,7 +1941,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1657.2,
+   "price": 1664.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1951,7 +1951,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1951.0,
+   "price": 1964.5,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1961,7 +1961,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 469.7,
+   "price": 471.1,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1971,7 +1971,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1335.7,
+   "price": 1338.2,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1981,7 +1981,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 83.97,
+   "price": 84.21,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -1991,7 +1991,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1068.2,
+   "price": 1078.0,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -2001,7 +2001,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 1825.0,
+   "price": 1845.7,
    "bars_seen": 1,
    "completed_bars": 0
   },
@@ -2011,7 +2011,7 @@
    "state": "waiting",
    "msg": "Not enough completed bars yet today",
    "date": "2027-01-01",
-   "price": 21.0,
+   "price": 21.06,
    "bars_seen": 1,
    "completed_bars": 0
   }
