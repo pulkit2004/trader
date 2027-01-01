@@ -8131,6 +8131,22 @@
    "brain_pct": 34,
    "body_pct": 73.3,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "ADANIENSOL:2027-01-01": {
+   "symbol": "ADANIENSOL",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:50 PM",
+   "alert_time": "12:50 PM",
+   "run_time": "12:50 PM",
+   "alert_epoch": 1798788039,
+   "entry": 1235.7,
+   "entry_slot": 42,
+   "stop": 1227.9,
+   "target1": 1243.5,
+   "brain_pct": 32,
+   "body_pct": 0.0,
+   "msg": "Breakout rejected \u2014 candle body below 50% and brain below the bar"
   }
  }
 }
