@@ -8083,6 +8083,22 @@
    "brain_pct": 35,
    "body_pct": 66.7,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "VOLTAS:2027-01-01": {
+   "symbol": "VOLTAS",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "12:40 PM",
+   "alert_time": "12:40 PM",
+   "run_time": "12:40 PM",
+   "alert_epoch": 1798787433,
+   "entry": 1082.5,
+   "entry_slot": 40,
+   "stop": 1075.1,
+   "target1": 1089.9,
+   "brain_pct": 36,
+   "body_pct": 100.0,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
