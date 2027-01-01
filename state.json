@@ -7539,6 +7539,22 @@
    "brain_pct": 39,
    "body_pct": 84.0,
    "msg": "Breakout rejected \u2014 brain below the bar"
+  },
+  "PREMIERENE:2027-01-01": {
+   "symbol": "PREMIERENE",
+   "date": "2027-01-01",
+   "verdict": "SKIP",
+   "candle_close_time": "10:40 AM",
+   "alert_time": "10:40 AM",
+   "run_time": "10:40 AM",
+   "alert_epoch": 1798780248,
+   "entry": 697.55,
+   "entry_slot": 16,
+   "stop": 690.67,
+   "target1": 704.42,
+   "brain_pct": 32,
+   "body_pct": 79.1,
+   "msg": "Breakout rejected \u2014 brain below the bar"
   }
  }
 }
